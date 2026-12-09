@@ -1,4 +1,4 @@
-# Week 1 Work Plan — Repository Analysis and Project Preparation
+# Week 1: Work Plan — Repository Analysis and Project Preparation
 
 **Project:** Sorting Algorithm Laboratory — Final Round  
 **Student:** Vo Tan Phuc — **Student ID:** 25110052  
