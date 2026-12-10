@@ -1,4 +1,4 @@
-# AI Usage Log
+# AIUsageLog
 
 This log records AI assistance used during development. The student should review each entry, correct anything that is inaccurate, and add dates/details from their own work. Do not claim that AI-generated code was independently authored.
 
