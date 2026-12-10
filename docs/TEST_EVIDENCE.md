@@ -1,27 +1,24 @@
 # Test Evidence
 
-## Evidence status
+## Automated CI evidence
 
-**Status: Awaiting execution evidence.** Source code and test cases are present, but no PASS result is claimed in this document until the workflow or local command has actually completed.
+<badge>Verified on GitHub Actions</badge>
 
-## Automated checks
+A GitHub Actions run completed successfully for the C source tree and the strengthened test suite:
 
-The GitHub Actions workflow is `.github/workflows/ci.yml`. It is configured to:
+- **Workflow:** C build and tests
+- **Run:** [Run #8 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48553348202)
+- **Commit:** `8ba40dc4029c3f523148f8e54d4cb66724e11f56`
+- **Build step:** successful
+- **Correctness-test step:** successful
+- **Bounded benchmark smoke-test step:** successful
+- **Environment:** GitHub-hosted Ubuntu runner
 
-1. Run `make clean all` with GCC warning flags.
-2. Run `make test`.
-3. Run `make benchmark-smoke` with five repetitions and a maximum input size of 1,000.
-
-After the workflow completes, add:
-- GitHub Actions run URL:
-- Commit SHA:
-- Build result:
-- Test result:
-- Smoke benchmark result:
+This is evidence for the code state at the listed commit. Later documentation-only commits do not change the source under test. The latest workflow run should also be checked from the Actions tab before final submission.
 
 ## Local Windows verification
 
-Run these commands in PowerShell from the repository root:
+The GitHub Actions result does not replace testing on the student's Windows machine. Run these commands in PowerShell from the repository root:
 
 ```powershell
 gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Isrc src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c -o sorting_lab.exe
@@ -57,7 +54,7 @@ The current test runner exercises all six algorithms against:
 - A deterministic 256-element pseudo-random array with duplicates
 - Invalid negative-length argument handling
 
-The test runner compares the complete sorted output with a reference insertion-sort result and checks sorted order. These are implemented test cases, not yet proof of successful execution until a run is recorded.
+The test runner compares the complete sorted output with a reference insertion-sort result and checks sorted order.
 
 ## Full benchmark evidence
 
@@ -67,4 +64,4 @@ For the complete matrix with five repetitions:
 - Raw file: `results/benchmark.csv`.
 - Summary file: `results/benchmark.csv.summary.csv`.
 
-Do not attach partial output as if it were the full matrix. Record any interrupted runs and explain them.
+The CI smoke benchmark is not the full experiment matrix. Do not treat it as completion of the required 480-trial experiment. Record partial/interrupted runs honestly.
