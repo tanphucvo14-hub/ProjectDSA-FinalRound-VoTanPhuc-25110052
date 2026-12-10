@@ -21,38 +21,86 @@ static void generate(int *a, int n, int type) {
     else if (type == 2) generateReverseSortedArray(a, n);
     else generateManyDuplicatesArray(a, n);
 }
-int runFullBenchmark(const char *path, int repetitions) {
-    if (repetitions < 1) return 1;
-    FILE *f = fopen(path, "w");
-    if (!f) { perror(path); return 1; }
-    fprintf(f, "algorithm,data_type,size,run,comparisons,moves,time_ms,sorted\n");
-    srand((unsigned int)time(NULL));
+static int compare_double(const void *x, const void *y) {
+    double a = *(const double *)x, b = *(const double *)y;
+    return (a > b) - (a < b);
+}
+static double median_of(double *values, int n) {
+    qsort(values, (size_t)n, sizeof(double), compare_double);
+    if (n % 2) return values[n / 2];
+    return (values[n / 2 - 1] + values[n / 2]) / 2.0;
+}
+
+int runBenchmarkLimited(const char *path, int repetitions, int maxSize) {
+    if (path == NULL || repetitions < 1 || maxSize < 100) {
+        fprintf(stderr, "Invalid benchmark arguments. maxSize must be >= 100 and repetitions >= 1.\n");
+        return 1;
+    }
+    char summaryPath[1024];
+    if (snprintf(summaryPath, sizeof(summaryPath), "%s.summary.csv", path) >= (int)sizeof(summaryPath)) {
+        fprintf(stderr, "Output path is too long.\n"); return 1;
+    }
+    FILE *raw = fopen(path, "w");
+    if (!raw) { perror(path); return 1; }
+    FILE *summary = fopen(summaryPath, "w");
+    if (!summary) { perror(summaryPath); fclose(raw); return 1; }
+
+    unsigned int seed = (unsigned int)time(NULL);
+    srand(seed);
+    fprintf(raw, "algorithm,data_type,size,run,seed,comparisons,moves,cpu_time_ms,sorted\n");
+    fprintf(summary, "algorithm,data_type,size,runs,median_cpu_ms,min_cpu_ms,max_cpu_ms\n");
     int failed = 0;
-    for (int d = 0; d < 4; ++d) {
-        for (int z = 0; z < 4; ++z) {
+    double *times = (double *)malloc((size_t)repetitions * sizeof(double));
+    if (!times) { fprintf(stderr, "Cannot allocate trial-time buffer.\n"); fclose(raw); fclose(summary); return 1; }
+
+    for (int d = 0; d < 4 && !failed; ++d) {
+        for (int z = 0; z < 4 && !failed; ++z) {
             int n = sizes[z];
-            int *base = malloc((size_t)n * sizeof(int));
-            int *work = malloc((size_t)n * sizeof(int));
+            if (n > maxSize) continue;
+            int *base = (int *)malloc((size_t)n * sizeof(int));
+            int *work = (int *)malloc((size_t)n * sizeof(int));
             if (!base || !work) {
-                fprintf(stderr, "Memory allocation failed for n=%d\n", n);
-                free(base); free(work); fclose(f); return 1;
+                fprintf(stderr, "Memory allocation failed for n=%d.\n", n);
+                free(base); free(work); failed = 1; break;
             }
             generate(base, n, d);
-            for (size_t a = 0; a < sizeof(algorithms)/sizeof(algorithms[0]); ++a) {
-                for (int r = 1; r <= repetitions; ++r) {
+            for (size_t a = 0; a < sizeof(algorithms)/sizeof(algorithms[0]) && !failed; ++a) {
+                double minTime = 0.0, maxTime = 0.0;
+                for (int r = 0; r < repetitions; ++r) {
                     copyArray(base, work, n);
                     SortStats s = algorithms[a].fn(work, n);
                     int sorted = isSorted(work, n);
-                    if (!sorted) failed = 1;
-                    fprintf(f, "%s,%s,%d,%d,%lld,%lld,%.6f,%s\n",
-                        algorithms[a].name, types[d], n, r,
-                        s.comparisons, s.moves, s.time_taken, sorted ? "true" : "false");
+                    if (s.error_code != 0 || !sorted) {
+                        fprintf(stderr, "Algorithm failure: %s, %s, n=%d, run=%d, error=%d, sorted=%d\n",
+                            algorithms[a].name, types[d], n, r + 1, s.error_code, sorted);
+                        failed = 1; break;
+                    }
+                    times[r] = s.time_taken;
+                    if (r == 0 || times[r] < minTime) minTime = times[r];
+                    if (r == 0 || times[r] > maxTime) maxTime = times[r];
+                    fprintf(raw, "%s,%s,%d,%d,%u,%llu,%llu,%.6f,true\n",
+                        algorithms[a].name, types[d], n, r + 1, seed,
+                        s.comparisons, s.moves, s.time_taken);
+                }
+                if (!failed) {
+                    double med = median_of(times, repetitions);
+                    fprintf(summary, "%s,%s,%d,%d,%.6f,%.6f,%.6f\n",
+                        algorithms[a].name, types[d], n, repetitions, med, minTime, maxTime);
                 }
             }
             free(base); free(work);
         }
     }
-    fclose(f);
-    printf("Benchmark written to %s (%d repetitions per cell).\n", path, repetitions);
-    return failed;
+    free(times);
+    fclose(raw); fclose(summary);
+    if (failed) {
+        fprintf(stderr, "Benchmark stopped because an error was detected; inspect partial CSV files.\n");
+        return 1;
+    }
+    printf("Raw trials: %s\nSummary statistics: %s\nRandom seed: %u\n", path, summaryPath, seed);
+    return 0;
+}
+
+int runFullBenchmark(const char *csvPath, int repetitions) {
+    return runBenchmarkLimited(csvPath, repetitions, 100000);
 }
