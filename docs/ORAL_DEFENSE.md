@@ -1,7 +1,5 @@
 # Oral / Live Defense Preparation
 
-Use this as a study guide. The student should be able to answer without reading the source line by line.
-
 ## 1. Project objective
 
 - Why compare algorithms rather than simply use one sorting function?
