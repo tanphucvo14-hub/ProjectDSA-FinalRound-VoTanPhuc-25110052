@@ -1,0 +1,27 @@
+# AI Usage Log
+
+This log records AI assistance used during development. The student should review each entry, correct anything that is inaccurate, and add dates/details from their own work. Do not claim that AI-generated code was independently authored.
+
+| Activity | AI assistance | Student responsibility / verification |
+|---|---|---|
+| Project planning and repository documentation | Helped organize the First-Round continuation plan, system design, and progress-report structure | Review requirements, confirm repository contents, and own the final design decisions |
+| C implementation | Generated and revised portions of the six-algorithm source structure, benchmark runner, test runner, and data utilities | Read every function, compile locally, test edge cases, understand counters and complexity, and correct defects |
+| Debugging | Helped diagnose PowerShell's current-directory executable invocation and identify code-level risks such as uncounted pivot comparisons and unchecked Merge Sort allocation failure | Reproduce issues locally and confirm each fix through compiler output and tests |
+| Benchmark design | Helped design repeated trials, raw CSV output, median/minimum/maximum summaries, and a bounded smoke-test mode | Run experiments on the target machine, preserve raw data, document environment, and interpret results independently |
+| Research planning | Helped locate bibliographic information for Musser's paper and formulate a possible empirical comparison | Read the paper, verify the selected claim, conduct the experiment, and cite the source accurately |
+| Technical writing | Helped draft requirement mapping, self-explanation, complexity notes, and defense preparation | Rewrite/confirm explanations in the student's own understanding and ensure all statements match actual implementation/evidence |
+
+## AI-use boundaries
+
+1. AI assistance is disclosed rather than hidden.
+2. AI-generated code is not treated as correct merely because it compiles or looks plausible.
+3. The student must run tests, inspect results, and understand the code before submission.
+4. No benchmark result, test PASS, research verification, or workload metric may be fabricated.
+5. The final submitted explanation must reflect the student's own understanding and comply with the instructor's Academic Integrity & AI Usage Policy.
+
+## Student completion record
+
+- [ ] Review and correct this log.
+- [ ] Add the dates and tools actually used, if the course policy requires them.
+- [ ] Confirm the final policy interpretation with the course instructions.
+- [ ] Be prepared to explain which work was AI-assisted and how it was validated.
