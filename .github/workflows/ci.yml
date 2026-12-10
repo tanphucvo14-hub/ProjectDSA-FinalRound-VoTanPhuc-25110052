@@ -1,0 +1,20 @@
+name: C build and tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build with warnings enabled
+        run: make clean all
+      - name: Run correctness tests
+        run: make test
+      - name: Run bounded benchmark smoke test
+        run: make benchmark-smoke
