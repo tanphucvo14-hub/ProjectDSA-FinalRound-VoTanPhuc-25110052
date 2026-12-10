@@ -39,6 +39,7 @@ Required written deliverables:
 - Problem restatement, design and First-Round continuation summary: [Self-Explanation](docs/SELF_EXPLANATION.md) and [System Design](docs/SYSTEM_DESIGN.md).
 - Self-Explanation for every requirement: [docs/SELF_EXPLANATION.md](docs/SELF_EXPLANATION.md).
 - Complexity analysis and Knuth discussion: [docs/COMPLEXITY_ANALYSIS.md](docs/COMPLEXITY_ANALYSIS.md).
+- Final empirical analysis template: [docs/FINAL_ANALYSIS.md](docs/FINAL_ANALYSIS.md).
 - Test evidence: [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
 - Research reference and verification protocol: [research/selected_paper.md](research/selected_paper.md).
 - AI Usage Log: [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md).
