@@ -6,9 +6,9 @@
 
 | ID | Requirement | Implementation / location | Verification evidence | Status |
 |---|---|---|---|---|
-| R1 | Six algorithms: Insertion, Selection, Bubble (early exit), Quick, Merge, Heap | `src/sorting_algorithms.c/.h` | `make test`; CI workflow | Implemented; awaiting execution evidence |
-| R2 | Four input classes and sizes 100, 1k, 10k, 100k | `src/data_generator.c`, `src/benchmark.c` | Raw benchmark CSV and run configuration | Implemented; full matrix not yet run |
-| R3 | At least five trials per experiment cell; median/min/max | `src/benchmark.c` creates raw CSV and `.summary.csv` | Both CSV files, seed, run count | Implemented; awaiting real run |
+| R1 | Six algorithms: Insertion, Selection, Bubble (early exit), Quick, Merge, Heap | `src/sorting_algorithms.c/.h` | [Successful GitHub Actions run #8](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48553348202) | Implemented; CI test step passed |
+| R2 | Four input classes and sizes 100, 1k, 10k, 100k | `src/data_generator.c`, `src/benchmark.c` | CI smoke test passed up to n=1,000; full CSV pending | Implemented; full matrix not yet run |
+| R3 | At least five trials per experiment cell; median/min/max | `src/benchmark.c` creates raw CSV and `.summary.csv` | CI smoke benchmark passed; full CSV and summary pending | Implemented; full required matrix not yet run |
 | R4 | One peer-reviewed paper and verification of one empirical claim | `research/selected_paper.md` | Citation and proposed reproducible experiment | Paper selected; experiment pending |
 | R5 | Realistic workload of at least 100,000 CSV/log records; wall-clock, peak memory, I/O | Not implemented in current C source | Workload program and captured metrics required | Not implemented |
 | R6 | Complexity analysis and measured constant-factor / operation-count comparison, including Knuth | `docs/COMPLEXITY_ANALYSIS.md` | Completed analysis plus measured data | Theory documented; empirical comparison pending |
