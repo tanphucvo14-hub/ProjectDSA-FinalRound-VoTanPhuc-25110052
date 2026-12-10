@@ -3,42 +3,150 @@
 **Student:** Vo Tan Phuc  
 **Student ID:** 25110052  
 **Course:** Data Structures and Algorithms  
-**Project stage:** Final Round — four-week continuation of the First-Round laboratory
+**Stage:** Final Round — continuation of the First-Round laboratory
 
-## Project overview
+## 1. Project overview
 
-This is the student's working repository for the Final Round. It is intended to extend the First-Round codebase with Merge Sort and Heap Sort and strengthen the experimental methodology.
+This project evaluates six comparison-based sorting algorithms and explains their correctness, theoretical complexity, measured operation counts, runtime behavior, and limitations. It continues the First-Round project rather than treating the Final Round as an unrelated implementation.
 
-First-Round source repository: [DSA-Sorting-Algorithm-Laboratory](https://github.com/Lethanhvinh2007/DSA-Sorting-Algorithm-Laboratory)
+First-Round reference: [DSA-Sorting-Algorithm-Laboratory](https://github.com/Lethanhvinh2007/DSA-Sorting-Algorithm-Laboratory).
 
-The inherited baseline contains Insertion Sort, Selection Sort, Bubble Sort with early exit, and Quick Sort. The Final-Round target is to compare all six algorithms using the same four input classes and input sizes.
+Algorithms in this repository:
+1. Insertion Sort
+2. Selection Sort
+3. Bubble Sort with early exit
+4. Quick Sort (median-of-three pivot, three-way partition)
+5. Merge Sort
+6. Heap Sort
 
-## Final-Round requirements
+Quick Sort's current implementation is a documented change from the earlier two-way Lomuto baseline. Do not describe it as an identical carry-over.
 
-1. Add Merge Sort and Heap Sort and compare all six algorithms on random, nearly sorted, reverse-sorted, and many-duplicates inputs for n = 100, 1,000, 10,000, and 100,000.
-2. Select one peer-reviewed paper on comparison sorting or input-adaptive sorting and verify one empirical claim.
-3. Implement and measure one realistic workload, such as sorting at least 100,000 CSV/log records by a documented key; report wall-clock time, peak memory, and I/O.
-4. Use at least five runs per experiment cell; report median, minimum, and maximum; identify and explain at least one ranking reversal across input types.
-5. Compare measured constant factors and operation counts with theoretical analysis, including Knuth as required by the assignment.
+## 2. Requirements and deliverables
 
-## Project documents
+The project README's Final-Round requirements are mapped in [Requirement Traceability Matrix](docs/REQUIREMENT_TRACEABILITY.md).
 
-- [Week 1 work plan](docs/WEEK1_PLAN.md)
-- [Preliminary system design](docs/SYSTEM_DESIGN.md)
+| Requirement | Current status |
+|---|---|
+| Six algorithms and correctness tests | Implemented; build/test evidence pending |
+| Four input types × four sizes | Implemented in benchmark; full run pending |
+| At least five trials; median/min/max | Implemented in benchmark; measured output pending |
+| Peer-reviewed paper and empirical-claim check | Paper selected; empirical check pending |
+| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Not implemented yet |
+| Complexity and Knuth comparison | Theoretical analysis drafted; measured comparison pending |
+| Ranking reversal analysis | Pending actual benchmark data |
 
-## Planned four-week schedule
+Required written deliverables:
+- Problem restatement, design and First-Round continuation summary: [Self-Explanation](docs/SELF_EXPLANATION.md) and [System Design](docs/SYSTEM_DESIGN.md).
+- Self-Explanation for every requirement: [docs/SELF_EXPLANATION.md](docs/SELF_EXPLANATION.md).
+- Complexity analysis and Knuth discussion: [docs/COMPLEXITY_ANALYSIS.md](docs/COMPLEXITY_ANALYSIS.md).
+- Test evidence: [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
+- Research reference and verification protocol: [research/selected_paper.md](research/selected_paper.md).
+- AI Usage Log: [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md).
+- Oral/live defense preparation: [docs/ORAL_DEFENSE.md](docs/ORAL_DEFENSE.md).
 
-| Week | Focus | Main outputs |
-|---|---|---|
-| 1 | Repository analysis and project preparation | Baseline review, gap analysis, research-paper selection, system design |
-| 2 | Algorithm implementation | Merge Sort, Heap Sort, six-algorithm correctness tests |
-| 3 | Experiments and workload | Repeated benchmark CSV, statistical summaries, real-workload metrics |
-| 4 | Analysis and delivery | Complexity analysis, Knuth comparison, final report, AI usage log, defense preparation |
+**Important:** source code being present does not prove that tests passed. No benchmark result, test PASS, workload metric, or research conclusion should be reported until it has been produced and checked. The official `final_project/README.md` grading rubric was not present in this repository during the current audit; rubric-specific scoring must be reconciled when that file is available.
 
-## Development status
+## 3. Build and run
 
-This repository is initialized with planning and design documents first. Source code, benchmark results, and research conclusions will be added only after they have been implemented, executed, or verified. No Final-Round benchmark results are claimed at this stage.
+### Windows PowerShell (GCC / MinGW)
 
-## Integrity and reproducibility
+From the repository root:
 
-Keep raw measurements, environment details, test evidence, and research references. Distinguish planned work from completed work. Do not fabricate benchmark results or claim that a test passed unless it has been run and checked.
+```powershell
+gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Isrc src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c -o sorting_lab.exe
+
+.\sorting_lab.exe --help
+.\sorting_lab.exe --test
+
+New-Item -ItemType Directory -Force results
+.\sorting_lab.exe --benchmark results/smoke.csv 5 1000
+```
+
+The bounded smoke benchmark uses all four input types and all six algorithms, but limits n to 1,000. It creates:
+- `results/smoke.csv`: raw trial records.
+- `results/smoke.csv.summary.csv`: median, minimum, and maximum CPU time by experiment cell.
+
+For the full required matrix, run:
+
+```powershell
+.\sorting_lab.exe --benchmark results/benchmark.csv 5 100000
+```
+
+**Warning:** Insertion, Selection, and Bubble Sort have quadratic behavior on many inputs. The full matrix includes n=100,000 and can take a long time. Run the smoke test first. Do not stop an incomplete run and then describe it as a full experiment.
+
+### Linux / macOS with Make
+
+```bash
+make
+make test
+make benchmark-smoke
+make benchmark
+```
+
+## 4. Benchmark design
+
+The full experiment matrix is:
+- 6 algorithms
+- 4 input distributions: random, nearly sorted, reverse sorted, many duplicates
+- 4 sizes: 100, 1,000, 10,000, 100,000
+- 5 repetitions per cell
+
+Expected full data volume: 96 experiment cells × 5 repetitions = 480 raw trial rows (plus CSV header), and 96 summary rows (plus header).
+
+The benchmark records comparisons, moves, CPU time in milliseconds, seed, and sortedness validation. It writes raw and summary CSV files separately.
+
+### Measurement definitions and limits
+
+- `comparisons`: key comparisons performed by the algorithm, including Quick Sort's median-of-three pivot comparisons.
+- `moves`: writes to array elements; a swap counts as three writes. This is a project-specific convention, not a hardware instruction count.
+- `cpu_time_ms`: C `clock()` process CPU time. It is **not** wall-clock time.
+- The benchmark reuses the same generated base input within each experiment cell and copies it before each trial to keep algorithm inputs equivalent.
+- The current benchmark does not measure peak memory or a real CSV/log workload. Those are outstanding requirements, not completed features.
+
+## 5. Repository structure
+
+```text
+src/
+  main.c
+  sorting_algorithms.c/.h
+  data_generator.c/.h
+  test_cases.c/.h
+  benchmark.c/.h
+docs/
+  REQUIREMENT_TRACEABILITY.md
+  SELF_EXPLANATION.md
+  COMPLEXITY_ANALYSIS.md
+  TEST_EVIDENCE.md
+  AI_USAGE_LOG.md
+  ORAL_DEFENSE.md
+  SYSTEM_DESIGN.md
+  WEEK1_PLAN.md
+  WEEK1_REPORT.md
+  IMPLEMENTATION_NOTES.md
+research/
+  selected_paper.md
+.github/workflows/
+  ci.yml
+Makefile
+README.md
+```
+
+## 6. Automated checks
+
+GitHub Actions is configured to build with warnings enabled, run correctness tests, and run a bounded smoke benchmark on pushes and pull requests. See the **Actions** tab and record the successful run URL in [TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
+
+A local run is still recommended, especially on the target Windows environment.
+
+## 7. Academic integrity and final submission
+
+The [AI Usage Log](docs/AI_USAGE_LOG.md) records the AI-assisted planning, coding, debugging, and writing performed during development. The student must review the log, understand the code, and comply with the instructor's Academic Integrity & AI Usage Policy.
+
+Before submission:
+1. Reconcile every row in [Requirement Traceability Matrix](docs/REQUIREMENT_TRACEABILITY.md) against the official assignment and rubric.
+2. Run and save actual test evidence.
+3. Run the required experiments and preserve raw data.
+4. Implement the 100,000+ record workload and collect wall-clock, peak-memory, and I/O measurements.
+5. Verify the selected research claim and complete the ranking-reversal analysis.
+6. Complete the report and prepare for the oral/live defense.
+
+Do not fabricate evidence or claim unfinished work is complete.
