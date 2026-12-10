@@ -9,9 +9,15 @@ static double elapsed_ms(clock_t start, clock_t end) {
     return 1000.0 * (double)(end - start) / CLOCKS_PER_SEC;
 }
 
+static SortStats empty_stats(void) {
+    SortStats s = {0, 0, 0.0, 0};
+    return s;
+}
+
 SortStats insertionSort(int a[], int n) {
-    SortStats s = {0, 0, 0.0};
+    SortStats s = empty_stats();
     clock_t t = clock();
+    if (n < 0 || (n > 0 && a == NULL)) { s.error_code = 1; return s; }
     for (int i = 1; i < n; ++i) {
         int key = a[i], j = i - 1;
         while (j >= 0) {
@@ -26,8 +32,9 @@ SortStats insertionSort(int a[], int n) {
 }
 
 SortStats selectionSort(int a[], int n) {
-    SortStats s = {0, 0, 0.0};
+    SortStats s = empty_stats();
     clock_t t = clock();
+    if (n < 0 || (n > 0 && a == NULL)) { s.error_code = 1; return s; }
     for (int i = 0; i < n - 1; ++i) {
         int min = i;
         for (int j = i + 1; j < n; ++j) {
@@ -41,8 +48,9 @@ SortStats selectionSort(int a[], int n) {
 }
 
 SortStats bubbleSort(int a[], int n) {
-    SortStats s = {0, 0, 0.0};
+    SortStats s = empty_stats();
     clock_t t = clock();
+    if (n < 0 || (n > 0 && a == NULL)) { s.error_code = 1; return s; }
     for (int i = 0; i < n - 1; ++i) {
         int changed = 0;
         for (int j = 0; j < n - i - 1; ++j) {
@@ -57,16 +65,22 @@ SortStats bubbleSort(int a[], int n) {
     return s;
 }
 
-/* Median-of-three pivot + three-way partition: duplicate-heavy inputs avoid
-   the quadratic behavior of a two-way Lomuto partition. */
-static int median3(int x, int y, int z) {
-    if (x < y) return (y < z) ? y : ((x < z) ? z : x);
-    return (x < z) ? x : ((y < z) ? z : y);
+static int less_than(int x, int y, SortStats *s) {
+    ++s->comparisons;
+    return x < y;
+}
+static int median3(int x, int y, int z, SortStats *s) {
+    if (less_than(x, y, s)) {
+        if (less_than(y, z, s)) return y;
+        return less_than(x, z, s) ? z : x;
+    }
+    if (less_than(x, z, s)) return x;
+    return less_than(y, z, s) ? z : y;
 }
 static void quick3(int a[], int lo, int hi, SortStats *s) {
     while (lo < hi) {
         int mid = lo + (hi - lo) / 2;
-        int pivot = median3(a[lo], a[mid], a[hi]);
+        int pivot = median3(a[lo], a[mid], a[hi], s);
         int lt = lo, i = lo, gt = hi;
         while (i <= gt) {
             ++s->comparisons;
@@ -81,6 +95,7 @@ static void quick3(int a[], int lo, int hi, SortStats *s) {
                 } else ++i;
             }
         }
+        /* Recurse into the smaller partition; iterate over the larger one. */
         if (lt - lo < hi - gt) {
             quick3(a, lo, lt - 1, s); lo = gt + 1;
         } else {
@@ -89,8 +104,9 @@ static void quick3(int a[], int lo, int hi, SortStats *s) {
     }
 }
 SortStats quickSort(int a[], int n) {
-    SortStats s = {0, 0, 0.0};
+    SortStats s = empty_stats();
     clock_t t = clock();
+    if (n < 0 || (n > 0 && a == NULL)) { s.error_code = 1; return s; }
     if (n > 1) quick3(a, 0, n - 1, &s);
     s.time_taken = elapsed_ms(t, clock());
     return s;
@@ -116,18 +132,25 @@ static void mergeRec(int a[], int tmp[], int left, int right, SortStats *s) {
     merge(a, tmp, left, mid, right, s);
 }
 SortStats mergeSort(int a[], int n) {
-    SortStats s = {0, 0, 0.0};
+    SortStats s = empty_stats();
     clock_t t = clock();
+    if (n < 0 || (n > 0 && a == NULL)) { s.error_code = 1; return s; }
     if (n > 1) {
         int *tmp = (int *)malloc((size_t)n * sizeof(int));
-        if (tmp) { mergeRec(a, tmp, 0, n - 1, &s); free(tmp); }
+        if (tmp == NULL) {
+            s.error_code = 2;
+            s.time_taken = elapsed_ms(t, clock());
+            return s;
+        }
+        mergeRec(a, tmp, 0, n - 1, &s);
+        free(tmp);
     }
     s.time_taken = elapsed_ms(t, clock());
     return s;
 }
 
 static void siftDown(int a[], int root, int size, SortStats *s) {
-    while (root * 2 + 1 < size) {
+    while (root < size / 2) {
         int child = root * 2 + 1;
         if (child + 1 < size) {
             ++s->comparisons;
@@ -140,8 +163,9 @@ static void siftDown(int a[], int root, int size, SortStats *s) {
     }
 }
 SortStats heapSort(int a[], int n) {
-    SortStats s = {0, 0, 0.0};
+    SortStats s = empty_stats();
     clock_t t = clock();
+    if (n < 0 || (n > 0 && a == NULL)) { s.error_code = 1; return s; }
     for (int i = n / 2 - 1; i >= 0; --i) siftDown(a, i, n, &s);
     for (int end = n - 1; end > 0; --end) {
         swap(&a[0], &a[end]); s.moves += 3;
