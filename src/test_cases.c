@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "sorting_algorithms.h"
 #include "data_generator.h"
@@ -13,39 +14,65 @@ static const Algorithm algorithms[] = {
 };
 #define ALGORITHM_COUNT (sizeof(algorithms) / sizeof(algorithms[0]))
 
-static int checkCase(const int *input, int n, const char *label) {
-    int expected[16], actual[16];
-    if (n > 16) return 0;
-    memcpy(expected, input, (size_t)n * sizeof(int));
-    /* Expected is sorted with a simple reference insertion sort. */
+static void referenceSort(int a[], int n) {
     for (int i = 1; i < n; ++i) {
-        int key = expected[i], j = i - 1;
-        while (j >= 0 && expected[j] > key) { expected[j + 1] = expected[j]; --j; }
-        expected[j + 1] = key;
+        int key = a[i], j = i - 1;
+        while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; --j; }
+        a[j + 1] = key;
     }
+}
+static int checkCase(const int *input, int n, const char *label) {
+    int expected[256], actual[256];
+    if (n < 0 || n > 256) return 0;
+    memcpy(expected, input, (size_t)n * sizeof(int));
+    referenceSort(expected, n);
     int ok = 1;
     for (size_t a = 0; a < ALGORITHM_COUNT; ++a) {
         memcpy(actual, input, (size_t)n * sizeof(int));
-        algorithms[a].fn(actual, n);
-        if (memcmp(actual, expected, (size_t)n * sizeof(int)) != 0 || !isSorted(actual, n)) {
-            printf("FAIL: %s / %s\n", algorithms[a].name, label);
+        SortStats stats = algorithms[a].fn(actual, n);
+        if (stats.error_code != 0 ||
+            memcmp(actual, expected, (size_t)n * sizeof(int)) != 0 ||
+            !isSorted(actual, n)) {
+            printf("FAIL: %s / %s (error=%d)\n",
+                algorithms[a].name, label, stats.error_code);
             ok = 0;
         }
     }
     return ok;
 }
+static int checkInvalidArguments(void) {
+    int failures = 0;
+    for (size_t a = 0; a < ALGORITHM_COUNT; ++a) {
+        SortStats stats = algorithms[a].fn(NULL, -1);
+        if (stats.error_code == 0) {
+            printf("FAIL: %s accepted negative length\n", algorithms[a].name);
+            ++failures;
+        }
+    }
+    return failures == 0;
+}
 int runAllTests(void) {
     const int empty[1] = {0}, one[] = {7}, sorted[] = {1,2,3,4,5};
     const int reverse[] = {5,4,3,2,1}, duplicates[] = {3,3,3,3,3};
     const int mixed[] = {5,2,4,6,1,3}, negatives[] = {-4,0,9,-2,9,1};
-    int passed = 0, total = 7;
+    int randomData[256];
+    unsigned int seed = 20261210U;
+    srand(seed);
+    for (int i = 0; i < 256; ++i) randomData[i] = (rand() % 101) - 50;
+
+    int passed = 0, total = 9;
     passed += checkCase(empty, 0, "empty");
     passed += checkCase(one, 1, "single");
-    passed += checkCase(sorted, 5, "sorted");
-    passed += checkCase(reverse, 5, "reverse");
-    passed += checkCase(duplicates, 5, "duplicates");
-    passed += checkCase(mixed, 6, "mixed");
+    passed += checkCase(sorted, 5, "already sorted");
+    passed += checkCase(reverse, 5, "reverse sorted");
+    passed += checkCase(duplicates, 5, "all duplicates");
+    passed += checkCase(mixed, 6, "mixed values");
     passed += checkCase(negatives, 6, "negative values");
-    printf("\nUnit tests: %d/%d cases passed across %zu algorithms.\n", passed, total, ALGORITHM_COUNT);
+    passed += checkCase(randomData, 256, "deterministic random / duplicate values");
+    passed += checkInvalidArguments();
+
+    printf("\nUnit tests: %d/%d test groups passed across %zu algorithms.\n",
+        passed, total, ALGORITHM_COUNT);
+    printf("Deterministic random-test seed: %u\n", seed);
     return passed == total ? 0 : 1;
 }
