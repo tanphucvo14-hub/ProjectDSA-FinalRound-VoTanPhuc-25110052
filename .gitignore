@@ -1,0 +1,8 @@
+# Build output
+sorting_lab
+*.o
+*.exe
+
+# Generated experiment output (commit selected final datasets deliberately)
+results/*.csv
+results/*.log
