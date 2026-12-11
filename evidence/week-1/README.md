@@ -2,11 +2,11 @@
 
 This folder stores evidence that can be independently opened and verified.
 
-## Latest GitHub Actions verification
+## GitHub Actions verification recorded
 
 - Workflow: **C build and tests**
-- Run: [Run #26 — success](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724392960)
-- Tested commit: [d0e2b17](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/d0e2b17527515ecca671d7f172803bfb1f1ca124)
+- Run: [Run #30 — success](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724672317)
+- Tested commit: [2543ed3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/2543ed3527515ecca671d7f172803bfb1f1ca124)
 - Job: `build-and-test`
 - Environment: GitHub-hosted Ubuntu runner
 - Result: all build-and-test steps completed successfully.
