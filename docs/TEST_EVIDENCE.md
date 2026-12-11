@@ -1,20 +1,24 @@
 # Test Evidence
 
-## Automated CI evidence
-
-<badge>Verified on GitHub Actions</badge>
-
-A GitHub Actions run completed successfully for the C source tree and the strengthened test suite:
+## Latest automated CI evidence
 
 - **Workflow:** C build and tests
-- **Run:** [Run #8 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48553348202)
-- **Commit:** `8ba40dc4029c3f523148f8e54d4cb66724e11f56`
-- **Build step:** successful
-- **Correctness-test step:** successful
-- **Bounded benchmark smoke-test step:** successful
+- **Run:** [Run #23 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48555964112)
+- **Tested commit:** [08d706643bf10e46c617582c00371127c4a20d74](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/08d706643bf10e46c617582c00371127c4a20d74)
+- **Job:** `build-and-test`
 - **Environment:** GitHub-hosted Ubuntu runner
+- **Overall result:** success
 
-This is evidence for the code state at the listed commit. Later documentation-only commits do not change the source under test. The latest workflow run should also be checked from the Actions tab before final submission.
+The following workflow steps all completed successfully:
+
+1. Check out repository.
+2. Build with warnings enabled (`make clean all`).
+3. Run correctness tests (`make test`).
+4. Run bounded benchmark smoke test (`make benchmark-smoke`).
+
+The run is independently accessible from the GitHub Actions link above. A concise evidence index is also stored in [evidence/week-1/README.md](../evidence/week-1/README.md).
+
+**Scope limitation:** this CI run verifies compilation, the automated correctness-test command, and a bounded smoke benchmark. It does not prove that the complete 480-trial benchmark, the 100,000-record real-world workload, peak-memory measurement, or local Windows verification has been completed.
 
 ## Local Windows verification
 
@@ -44,6 +48,7 @@ _Pending student evidence._
 ## Test coverage implemented
 
 The current test runner exercises all six algorithms against:
+
 - Empty input
 - One element
 - Already sorted values
@@ -59,9 +64,10 @@ The test runner compares the complete sorted output with a reference insertion-s
 ## Full benchmark evidence
 
 For the complete matrix with five repetitions:
+
 - Expected raw data rows: 480 (plus header).
 - Expected summary rows: 96 (plus header).
 - Raw file: `results/benchmark.csv`.
 - Summary file: `results/benchmark.csv.summary.csv`.
 
-The CI smoke benchmark is not the full experiment matrix. Do not treat it as completion of the required 480-trial experiment. Record partial/interrupted runs honestly.
+The CI smoke benchmark is not the full experiment matrix. Do not treat it as completion of the required 480-trial experiment. Record partial or interrupted runs honestly.
