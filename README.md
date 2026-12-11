@@ -138,7 +138,7 @@ README.md
 
 ## 6. Automated checks
 
-GitHub Actions is configured to build with warnings enabled, run correctness tests, and run a bounded smoke benchmark on pushes and pull requests. The latest checked run is [Run #26 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724392960) for commit [d0e2b17](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/d0e2b17527515ecca671d7f172803bfb1f1ca124). See [Test Evidence](docs/TEST_EVIDENCE.md) and the [Week 1 evidence index](evidence/week-1/README.md).
+GitHub Actions is configured to build with warnings enabled, run correctness tests, and run a bounded smoke benchmark on pushes and pull requests. The verified CI run is [Run #30 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724672317) for commit [2543ed3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/2543ed317a48355058453f13e4ba5acf05ac4d85). See [Test Evidence](docs/TEST_EVIDENCE.md) and the [Week 1 evidence index](evidence/week-1/README.md).
 
 This CI result is not a substitute for local Windows verification or the full benchmark matrix.
 
