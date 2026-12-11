@@ -3,8 +3,8 @@
 ## Latest automated CI evidence
 
 - **Workflow:** C build and tests
-- **Run:** [Run #23 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48555964112)
-- **Tested commit:** [08d706643bf10e46c617582c00371127c4a20d74](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/08d706643bf10e46c617582c00371127c4a20d74)
+- **Run:** [Run #26 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724392960)
+- **Tested commit:** [d0e2b17527515ecca671d7f172803bfb1f1ca124](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/d0e2b17527515ecca671d7f172803bfb1f1ca124)
 - **Job:** `build-and-test`
 - **Environment:** GitHub-hosted Ubuntu runner
 - **Overall result:** success
@@ -16,7 +16,7 @@ The following workflow steps all completed successfully:
 3. Run correctness tests (`make test`).
 4. Run bounded benchmark smoke test (`make benchmark-smoke`).
 
-The run is independently accessible from the GitHub Actions link above. A concise evidence index is also stored in [evidence/week-1/README.md](../evidence/week-1/README.md).
+The run is independently accessible from the GitHub Actions link above. A concise evidence index, including the seven commit links cited in the Week 1 report, is stored in [evidence/week-1/README.md](../evidence/week-1/README.md).
 
 **Scope limitation:** this CI run verifies compilation, the automated correctness-test command, and a bounded smoke benchmark. It does not prove that the complete 480-trial benchmark, the 100,000-record real-world workload, peak-memory measurement, or local Windows verification has been completed.
 
