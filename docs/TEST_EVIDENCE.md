@@ -1,10 +1,10 @@
 # Test Evidence
 
-## Latest automated CI evidence
+## Automated CI evidence
 
 - **Workflow:** C build and tests
-- **Run:** [Run #26 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724392960)
-- **Tested commit:** [d0e2b17527515ecca671d7f172803bfb1f1ca124](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/d0e2b17527515ecca671d7f172803bfb1f1ca124)
+- **Run:** [Run #30 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724672317)
+- **Tested commit:** [2543ed317a48355058453f13e4ba5acf05ac4d85](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/2543ed317a48355058453f13e4ba5acf05ac4d85)
 - **Job:** `build-and-test`
 - **Environment:** GitHub-hosted Ubuntu runner
 - **Overall result:** success
