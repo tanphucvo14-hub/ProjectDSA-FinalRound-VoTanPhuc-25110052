@@ -1,184 +1,64 @@
-# Week 1 Report — Repository Analysis and Project Preparation
+# Week 1 — Repository Technical Snapshot
+
+> This file is a supplementary technical snapshot stored in GitHub. The official Week 1 report is the Markdown content submitted through the course website; this file does not replace that submission.
 
 **Project:** Sorting Algorithm Laboratory — Final Round  
 **Student:** Vo Tan Phuc  
 **Student ID:** 25110052  
 **Course:** Data Structures and Algorithms  
-**Reporting period:** Week 1  
-**Repository:** [ProjectDSA-FinalRound-VoTanPhuc-25110052](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052)  
-**Status:** Initial preparation and documentation completed; local verification and research selection remain in progress.
+**Repository:** [ProjectDSA-FinalRound-VoTanPhuc-25110052](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052)
 
----
+## 1. Work available in the repository
 
-## 1. Overview
-
-The first week focused on establishing the foundation for the Final-Round project. Instead of rewriting the First-Round program, the project will preserve the existing implementation as a baseline and extend it to meet the new requirements.
-
-The main objectives were to organize the working repository, review the inherited sorting laboratory, identify the differences between the First-Round baseline and the Final-Round requirements, and prepare a preliminary system design for the next stages.
-
-## 2. Work completed
-
-### 2.1 Repository initialization and documentation
-
-The Final-Round GitHub repository was confirmed and organized as the main workspace for future development.
-
-The following documentation files are available:
-
-| File | Purpose |
-|---|---|
-| `README.md` | Introduces the project, scope, requirements, and four-week schedule |
-| `docs/WEEK1_PLAN.md` | Defines Week 1 tasks, evidence requirements, risks, and next steps |
-| `docs/SYSTEM_DESIGN.md` | Describes the proposed architecture, modules, benchmark process, and workload pipeline |
-
-The First-Round repository is retained as the reference source. The Final-Round repository will contain the extensions, experiments, and final documentation.
-
-### 2.2 First-Round baseline review
-
-The inherited project is a C-based sorting algorithm laboratory. The reviewed baseline describes four sorting algorithms:
+The current source tree contains six sorting algorithms:
 
 1. Insertion Sort
 2. Selection Sort
-3. Bubble Sort with early termination
-4. Quick Sort, using Median-of-Three pivot selection and a Lomuto partition implementation
+3. Bubble Sort with early exit
+4. Quick Sort using median-of-three pivot selection and three-way partitioning
+5. Merge Sort
+6. Heap Sort
 
-The existing experiment setup includes four input categories:
+The C project is organized into sorting, data generation, test-case, benchmark, and command-line modules under `src/`. Supporting design, complexity, requirement-traceability, self-explanation, research, and AI-use documents are stored under `docs/` and `research/`.
 
-- Random data
-- Nearly sorted data
-- Reverse sorted data
-- Data containing many duplicate values
+## 2. Automated correctness checks
 
-It also defines four input sizes: **100, 1,000, 10,000, and 100,000** elements.
+The test runner applies all six algorithms to representative cases: empty input, one element, sorted input, reverse-sorted input, duplicate values, mixed values, negative and positive values, deterministic pseudo-random values, and invalid negative-length input. Each valid case is checked against a reference sorted result and for sorted order.
 
-The existing project includes a statistics structure for comparisons, moves, and elapsed time, along with command-line modes for hand-trace tests, edge-case tests, and benchmarking. Benchmark output is written to CSV.
+The latest recorded GitHub Actions verification is [Run #33 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724763242), associated with commit [1987a13](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/1987a13513afbbe5d5a4b187f9a4b4e31694f972). The workflow completed:
+- Build with warnings enabled.
+- Automated correctness-test command.
+- Bounded benchmark smoke test.
 
-These observations describe the inherited source baseline. They do not, by themselves, prove that the program has been compiled or that its tests have been rerun successfully in the local development environment.
+This CI result is evidence of the automated checks on GitHub's Ubuntu runner. It is not evidence of a complete 480-trial experiment or a local Windows run.
 
-### 2.3 Gap analysis
+## 3. Complexity and experimental preparation
 
-The main differences between the inherited baseline and the Final-Round target are summarized below.
+The repository contains theoretical time/space complexity analysis and a discussion of operation-count conventions and Knuth's sorting analysis. The benchmark module supports four input distributions, six algorithms, four input sizes, repeated trials, and raw/summary CSV output.
 
-| Area | First-Round baseline | Final-Round target |
-|---|---|---|
-| Sorting algorithms | 4 algorithms | 6 algorithms, adding Merge Sort and Heap Sort |
-| Input categories | 4 categories | Retain the same 4 categories for fair comparison |
-| Input sizes | 4 sizes | Retain 100, 1,000, 10,000, and 100,000 |
-| Benchmark repetitions | Existing loop runs one trial per cell | At least 5 trials per experiment cell |
-| Statistical reporting | No repeated-trial summary in the inspected loop | Report median, minimum, and maximum |
-| Operation metrics | Comparisons and moves | Define and document comparable counters |
-| Real-world workload | Not established in the inspected benchmark module | Sort at least 100,000 CSV/log records by a documented key |
-| Resource measurement | Not established for the workload | Report wall-clock time, peak memory, and I/O |
-| Research verification | Not included in the baseline implementation | Select a peer-reviewed paper and verify one empirical claim |
-| Theoretical analysis | Existing algorithm descriptions | Analyze complexity and compare measured operation counts with theory, including Knuth as required |
+The planned complete experiment comprises 96 algorithm/input/size combinations and five repetitions per combination, for 480 trial records. The complete benchmark results must be generated and preserved before reporting measured comparisons.
 
-This analysis indicates that the Final Round requires more than adding two algorithms. It also requires a more rigorous and reproducible experimental process.
+## 4. Verified commit history cited for Week 1
 
-### 2.4 Preliminary system design
+The seven commit references below were individually resolved in this repository:
 
-A preliminary logical architecture was documented. It retains the existing CLI, sorting, data-generation, benchmark, and test modules, while proposing additional components for real-world workload processing and measurement.
+1. [3ccb40f](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/3ccb40fc5d612208fae59b45d0556c279d7c959c) — sorting algorithm implementation.
+2. [23d48c4](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/23d48c45cb378b8163ec99d868f713e4d59e362d) — complexity analysis.
+3. [902ad10](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/902ad10def8ef9301b0a314e7ae020269915d31e) — automated test cases.
+4. [5422d58](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/5422d58173775ec4b075602eda903cb22122be34) — deterministic random and invalid-input tests.
+5. [04a1dd1](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/04a1dd1e9df7453030c58a6034926de7ccfce093) — preliminary system design.
+6. [a070ac7](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/a070ac7c38058faa7443781fa917001215564592) — self-explanation document.
+7. [6011fb5](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/6011fb5c309dc83a53e3e0838ab2dc6767de6f09) — AI usage log.
 
-The intended workflow is:
+## 5. Remaining work and evidence boundaries
 
-1. Generate or load an input dataset.
-2. Prepare equivalent input copies for each algorithm.
-3. Execute the selected sorting algorithm.
-4. Validate sorted order and preservation of input elements.
-5. Record operation counters and timing.
-6. Repeat each experiment at least five times.
-7. Export raw measurements and calculate summary statistics.
+The following items are not claimed as complete:
 
-The proposed design also separates algorithm-only timing from end-to-end workload timing. This distinction is important because data generation, copying, parsing, and file writing can otherwise distort the comparison.
+- Local Windows build and test output.
+- Full benchmark execution and preservation of all 480 raw trial records.
+- Real-world CSV/log workload of at least 100,000 records.
+- Wall-clock, peak-memory, and I/O measurements for that workload.
+- Empirical verification of the selected research claim.
+- Final measured ranking and ranking-reversal analysis.
 
-## 3. Experimental scope and planning calculations
-
-The planned benchmark covers:
-
-- 6 algorithms
-- 4 input categories
-- 4 input sizes
-- At least 5 repetitions per experiment cell
-
-Therefore, the experiment contains:
-
-[
-6 \times 4 \times 4 = 96 \text{ experiment cells}
-]
-
-At five repetitions per cell, at least:
-
-[
-96 \times 5 = 480 \text{ trial records}
-]
-
-will be collected.
-
-For each experiment cell, the report will include the median, minimum, and maximum. Raw trial-level data will be preserved in CSV so that the analysis can be checked and reproduced.
-
-## 4. Issues and considerations identified
-
-Several technical issues need attention before the main experiments begin.
-
-### 4.1 Operation-counter definitions
-
-The inherited `moves` metric may combine different operations, such as shifts and swaps. These operations are not necessarily equivalent. The Final-Round implementation must define what counts as a comparison, swap, or move and apply the definitions consistently.
-
-### 4.2 Nearly sorted input generation
-
-The inspected generator creates an ascending array and performs approximately 5% random swaps. This definition should be retained and documented, or changed only with a clear justification before benchmark data is collected.
-
-### 4.3 Timing reliability
-
-Short sorting runs may be affected by timer resolution and measurement overhead. Repeated trials and a clearly documented timing boundary are necessary. The real-world workload must also use wall-clock timing.
-
-### 4.4 Correctness and reproducibility
-
-Every algorithm must be checked for sorted output and preservation of the original elements. The experiment records should include relevant environment information, such as compiler, optimization flags, operating system, CPU, memory, random seed, and input-generation procedure.
-
-### 4.5 Research-paper selection
-
-A peer-reviewed paper and a specific empirical claim still need to be selected and verified. No research claim is treated as confirmed in this report.
-
-## 5. Outstanding work
-
-The following tasks remain to be completed. Their status should be updated only after evidence has been collected.
-
-| Task | Status |
-|---|---|
-| Final-Round repository and initial documentation | Completed |
-| Preliminary review of inherited algorithms and benchmark structure | Completed at source-review level |
-| Local compilation of the inherited program | Pending verification |
-| Execution and verification of hand-trace tests | Pending verification |
-| Audit and execution of edge-case tests | Pending verification |
-| Small baseline benchmark and CSV inspection | Pending verification |
-| Record compiler and hardware environment | Pending |
-| Select a peer-reviewed research paper | Pending |
-| Select one empirical claim and define its verification method | Pending |
-| Confirm final counter definitions and algorithm interfaces | Pending |
-
-## 6. Plan for Week 2
-
-Week 2 will focus on implementation and correctness:
-
-1. Compile and verify the inherited program locally before modifying it.
-2. Review the existing function signatures and statistics interface.
-3. Implement Merge Sort and Heap Sort using the project's established coding conventions.
-4. Integrate both algorithms into the CLI and test framework.
-5. Run correctness tests for all six algorithms, including relevant edge cases.
-6. Finalize the definitions of comparisons, swaps, and moves before collecting benchmark data.
-
-The benchmark expansion should begin only after all six algorithms pass the required correctness checks.
-
-## 7. Conclusion
-
-Week 1 established the documentation and preliminary technical direction for the Final-Round Sorting Algorithm Laboratory. The inherited project provides a useful foundation with four sorting algorithms, multiple input categories, benchmark functionality, and CSV output. The gap analysis clarified the additional requirements: two new algorithms, repeated experiments, statistical summaries, research verification, and a realistic data-processing workload.
-
-The next priority is to verify the inherited program in the local environment, then implement and test Merge Sort and Heap Sort. Experimental results and research conclusions will be added only after they have been produced and checked.
-
----
-
-## References and project links
-
-- [Final-Round working repository](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052)
-- [First-Round source repository](https://github.com/Lethanhvinh2007/DSA-Sorting-Algorithm-Laboratory)
-- [Week 1 work plan](WEEK1_PLAN.md)
-- [Preliminary system design](SYSTEM_DESIGN.md)
+The evidence index and test instructions are available in [evidence/week-1/README.md](../evidence/week-1/README.md) and [docs/TEST_EVIDENCE.md](TEST_EVIDENCE.md). Add screenshots, terminal logs, and generated CSV files only after actually producing them. Do not replace pending items with estimates or fabricated evidence.
