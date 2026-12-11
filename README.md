@@ -27,7 +27,7 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 
 | Requirement | Current status |
 |---|---|
-| Six algorithms and correctness tests | Implemented; build/test evidence pending |
+| Six algorithms and correctness tests | Implemented; latest CI build and correctness-test job passed |
 | Four input types × four sizes | Implemented in benchmark; full run pending |
 | At least five trials; median/min/max | Implemented in benchmark; measured output pending |
 | Peer-reviewed paper and empirical-claim check | Paper selected; empirical check pending |
@@ -41,6 +41,7 @@ Required written deliverables:
 - Complexity analysis and Knuth discussion: [docs/COMPLEXITY_ANALYSIS.md](docs/COMPLEXITY_ANALYSIS.md).
 - Final empirical analysis template: [docs/FINAL_ANALYSIS.md](docs/FINAL_ANALYSIS.md).
 - Test evidence: [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
+- Week 1 evidence index: [evidence/week-1/README.md](evidence/week-1/README.md).
 - Research reference and verification protocol: [research/selected_paper.md](research/selected_paper.md).
 - AI Usage Log: [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md).
 - Oral/live defense preparation: [docs/ORAL_DEFENSE.md](docs/ORAL_DEFENSE.md).
@@ -124,6 +125,9 @@ docs/
   WEEK1_PLAN.md
   WEEK1_REPORT.md
   IMPLEMENTATION_NOTES.md
+evidence/
+  week-1/
+    README.md
 research/
   selected_paper.md
 .github/workflows/
@@ -134,9 +138,9 @@ README.md
 
 ## 6. Automated checks
 
-GitHub Actions is configured to build with warnings enabled, run correctness tests, and run a bounded smoke benchmark on pushes and pull requests. See the **Actions** tab and record the successful run URL in [TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
+GitHub Actions is configured to build with warnings enabled, run correctness tests, and run a bounded smoke benchmark on pushes and pull requests. The latest checked run is [Run #23 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48555964112) for commit [08d7066](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/08d706643bf10e46c617582c00371127c4a20d74). See [Test Evidence](docs/TEST_EVIDENCE.md) and the [Week 1 evidence index](evidence/week-1/README.md).
 
-A local run is still recommended, especially on the target Windows environment.
+This CI result is not a substitute for local Windows verification or the full benchmark matrix.
 
 ## 7. Academic integrity and final submission
 
