@@ -23,7 +23,7 @@ Quick Sort's current implementation is a documented change from the earlier two-
 
 ## 2. Requirements and deliverables
 
-The project README's Final-Round requirements are mapped in [Requirement Traceability Matrix](docs/REQUIREMENT_TRACEABILITY.md).
+The project README's Final-Round requirements are mapped in [Requirement Traceability Matrix](docs/REQUIREMENT%20TRACEABILITY.md).
 
 | Requirement | Current status |
 |---|---|
@@ -36,15 +36,15 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Ranking reversal analysis | Pending actual benchmark data |
 
 Required written deliverables:
-- Problem restatement, design and First-Round continuation summary: [Self-Explanation](docs/SELF_EXPLANATION.md) and [System Design](docs/SYSTEM_DESIGN.md).
-- Self-Explanation for every requirement: [docs/SELF_EXPLANATION.md](docs/SELF_EXPLANATION.md).
-- Complexity analysis and Knuth discussion: [docs/COMPLEXITY_ANALYSIS.md](docs/COMPLEXITY_ANALYSIS.md).
-- Final empirical analysis template: [docs/FINAL_ANALYSIS.md](docs/FINAL_ANALYSIS.md).
+- Problem restatement, design and First-Round continuation summary: [Self-Explanation](docs/SELF%20EXPLANATION.md) and [System Design](docs/SYSTEM_DESIGN.md).
+- Self-Explanation for every requirement: [docs/SELF%20EXPLANATION.md](docs/SELF%20EXPLANATION.md).
+- Complexity analysis and Knuth discussion: [docs/COMPLEXITY%20ANALYSIS.md](docs/COMPLEXITY%20ANALYSIS.md).
+- Final empirical analysis template: [docs/FINAL%20ANALYSIS.md](docs/FINAL%20ANALYSIS.md).
 - Test evidence: [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
 - Week 1 evidence index: [evidence/week-1/README.md](evidence/week-1/README.md).
-- Research reference and verification protocol: [research/selected_paper.md](research/selected_paper.md).
-- AI Usage Log: [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md).
-- Oral/live defense preparation: [docs/ORAL_DEFENSE.md](docs/ORAL_DEFENSE.md).
+- Research reference and verification protocol: [research/Selected%20Paper.md](research/Selected%20Paper.md).
+- AI Usage Log: [docs/AI%20USAGE_LOG.md](docs/AI%20USAGE_LOG.md).
+- Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md).
 
 **Important:** source code being present does not prove that tests passed. No benchmark result, test PASS, workload metric, or research conclusion should be reported until it has been produced and checked. The official `final_project/README.md` grading rubric was not present in this repository during the current audit; rubric-specific scoring must be reconciled when that file is available.
 
@@ -115,21 +115,21 @@ src/
   test_cases.c/.h
   benchmark.c/.h
 docs/
-  REQUIREMENT_TRACEABILITY.md
-  SELF_EXPLANATION.md
-  COMPLEXITY_ANALYSIS.md
+  REQUIREMENT TRACEABILITY.md
+  SELF EXPLANATION.md
+  COMPLEXITY ANALYSIS.md
   TEST_EVIDENCE.md
-  AI_USAGE_LOG.md
-  ORAL_DEFENSE.md
+  AI USAGE_LOG.md
+  ORAL DEFENSE.md
   SYSTEM_DESIGN.md
   WEEK1_PLAN.md
   WEEK1_REPORT.md
-  IMPLEMENTATION_NOTES.md
+  IMPLEMENTATION NOTES.md
 evidence/
   week-1/
     README.md
 research/
-  selected_paper.md
+  Selected Paper.md
 .github/workflows/
   ci.yml
 Makefile
@@ -144,10 +144,10 @@ This CI result is not a substitute for local Windows verification or the full be
 
 ## 7. Academic integrity and final submission
 
-The [AI Usage Log](docs/AI_USAGE_LOG.md) records the AI-assisted planning, coding, debugging, and writing performed during development. The student must review the log, understand the code, and comply with the instructor's Academic Integrity & AI Usage Policy.
+The [AI Usage Log](docs/AI%20USAGE_LOG.md) records the AI-assisted planning, coding, debugging, and writing performed during development. The student must review the log, understand the code, and comply with the instructor's Academic Integrity & AI Usage Policy.
 
 Before submission:
-1. Reconcile every row in [Requirement Traceability Matrix](docs/REQUIREMENT_TRACEABILITY.md) against the official assignment and rubric.
+1. Reconcile every row in [Requirement Traceability Matrix](docs/REQUIREMENT%20TRACEABILITY.md) against the official assignment and rubric.
 2. Run and save actual test evidence.
 3. Run the required experiments and preserve raw data.
 4. Implement the 100,000+ record workload and collect wall-clock, peak-memory, and I/O measurements.
