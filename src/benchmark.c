@@ -111,5 +111,5 @@ int runBenchmarkLimited(const char *path, int repetitions, int maxSize) {
 }
 
 int runFullBenchmark(const char *csvPath, int repetitions) {
-    return runBenchmarkLimited(csvPath, repetitions, 100000);
+    return runBenchmarkLimited(csvPath, repetitions, 1000);
 }
