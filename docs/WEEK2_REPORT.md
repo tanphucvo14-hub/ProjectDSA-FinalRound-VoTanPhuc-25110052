@@ -7,7 +7,23 @@
 **Reporting period:** [Enter actual start and end dates]  
 **Actual working time:** [Enter the hours actually spent; do not automatically use the 12-hour estimate]
 
-## 1. Work completed
+## 1. Suggested time allocation (planning reference)
+
+The following 12-hour allocation is a planning estimate, not a verified timesheet. Replace it with the actual time spent before submitting the report.
+
+| Activity | Suggested time |
+|---|---:|
+| Review Merge Sort | 1 hour |
+| Review Heap Sort | 1 hour |
+| Verify six-algorithm integration | 1.5 hours |
+| Test four generated input distributions | 2 hours |
+| Verify correctness and invalid-input handling | 1.5 hours |
+| Review comparison and movement counters | 1.5 hours |
+| Run bounded benchmark and inspect CSV output | 2 hours |
+| Update documentation and evidence | 1.5 hours |
+| **Total planning estimate** | **12 hours** |
+
+## 2. Work completed
 
 Week 2 focused on reviewing the six-algorithm implementation, strengthening correctness verification, and improving the reliability of benchmark results.
 
@@ -28,7 +44,7 @@ Week 2 focused on reviewing the six-algorithm implementation, strengthening corr
 - [679aa2a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/679aa2a23254bcb9d6fee406265f36868b1335b7) — link Week 2 evidence from the project README.
 - [90fc9a0](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/90fc9a06a4ddfc2cc9aca569e6c7d01b85309e3a) — retain smoke benchmark CSVs as GitHub Actions artifacts.
 
-## 2. Verification status
+## 3. Verification status
 
 - **Automated CI:** [Run #45 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50224688823). The build, correctness tests, bounded benchmark, and artifact upload passed on the GitHub-hosted Ubuntu runner.
 - **Correctness result:** 10/10 test groups passed across all six algorithms.
@@ -40,7 +56,7 @@ Week 2 focused on reviewing the six-algorithm implementation, strengthening corr
 
 The expanded unit-test summary was confirmed by GitHub Actions: 10/10 test groups passed across six algorithms. This confirms the CI environment only; local Windows verification remains pending.
 
-## 3. Next week's plan
+## 4. Next week's plan
 
 1. Run the complete benchmark matrix: six algorithms, four input distributions, four input sizes, and at least five repetitions per cell. Preserve all raw and summary CSV files.
 2. Design and implement the realistic CSV/log record workload with at least 100,000 records, a documented sorting key, and correctness/preservation checks.
@@ -48,6 +64,6 @@ The expanded unit-test summary was confirmed by GitHub Actions: 10/10 test group
 4. Read the selected peer-reviewed paper and conduct the planned empirical check without claiming to reproduce an algorithm that is not implemented.
 5. Analyze actual measurements, including at least one ranking reversal if the collected data supports it. Do not invent a reversal.
 
-## 4. Self-review
+## 5. Self-review
 
 The main improvement in Week 2 is stronger correctness assurance: benchmark results are now checked against a reference output rather than relying only on the fact that the result appears sorted. The remaining major challenges are collecting the full benchmark dataset and implementing the realistic record-level workload. These will be addressed in Week 3, with raw evidence retained in the repository.
