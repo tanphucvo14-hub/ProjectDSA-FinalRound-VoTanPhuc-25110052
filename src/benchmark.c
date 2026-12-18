@@ -14,7 +14,7 @@ static const Algorithm algorithms[] = {
     {"Merge", mergeSort}, {"Heap", heapSort}
 };
 static const char *types[] = {"random", "nearly_sorted", "reverse_sorted", "many_duplicates"};
-static const int sizes[] = {100, 1000, 10000, 100000};
+static const int sizes[] = {100, 250, 500, 1000};
 
 static void generate(int *a, int n, int type) {
     if (type == 0) generateRandomArray(a, n, 1000000);
