@@ -50,14 +50,15 @@ Week 2 focused on reviewing the six-algorithm implementation, strengthening corr
 - **Smoke benchmark output:** raw and summary CSV files were preserved in the `week2-smoke-benchmark` workflow artifact (30-day retention).
 - **Local Windows build and tests:** pending actual execution and terminal evidence.
 - **Bounded benchmark smoke test:** [Pending actual execution and CSV evidence.]
-- **Full 480-trial safe benchmark:** configured as a dedicated GitHub Actions workflow; see [Full safe benchmark run](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/workflows/full-safe-benchmark.yml). Record its final result after completion.
+- **Full 480-trial safe benchmark:** completed successfully in [GitHub Actions run #1](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513). The workflow verified 480 raw trials, 96 summary groups, six algorithms, four input distributions, four sizes (100, 250, 500, 1,000), and five repetitions per combination. Random seed: `1797568923`.
+- **Benchmark CSV evidence:** [Download the raw and summary CSV artifact](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513/artifacts/17195337243) (90-day retention).
 - **100,000+ record CSV/log workload and resource measurements:** Not completed in this reporting period.
 
 The expanded unit-test summary was confirmed by GitHub Actions: 10/10 test groups passed across six algorithms. This confirms the CI environment only; local Windows verification remains pending.
 
 ## 4. Next week's plan
 
-1. Run the 480-trial safe benchmark matrix: six algorithms, four input distributions, four input sizes (100, 250, 500, and 1,000), and five repetitions per cell. Preserve all raw and summary CSV files. A separate large-input experiment can be planned for algorithms with suitable asymptotic complexity.
+1. Analyze the completed 480-trial benchmark using the raw and summary CSV files; compare comparison counts, moves, and median CPU times across distributions and sizes. Record limitations of the GitHub-hosted runner.
 2. Design and implement the realistic CSV/log record workload with at least 100,000 records, a documented sorting key, and correctness/preservation checks.
 3. Measure wall-clock time, peak memory, and I/O for the realistic workload using a documented method and environment.
 4. Read the selected peer-reviewed paper and conduct the planned empirical check without claiming to reproduce an algorithm that is not implemented.
