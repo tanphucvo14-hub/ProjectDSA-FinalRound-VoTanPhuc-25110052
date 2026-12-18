@@ -8,6 +8,13 @@ This folder records Week 2 repository changes and verification evidence. Do not 
 2. [52e1660](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/52e1660a5c5e17d161d7f3ffb7e864eb249440d5) — make the benchmark compare each algorithm's output against a separately sorted reference array, checking both sorted order and element preservation.
 3. [f865dd3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/f865dd3125289461cb8a3e6822188321ca94bb85) — include the element-preservation result in benchmark failure diagnostics.
 
+## Safe benchmark implementation commits
+
+- [7c9aef4](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/7c9aef4526e4dca440d9ff30ccd69ce9dcb3ce27) — change the four dataset sizes to 100, 250, 500, and 1,000.
+- [1d07493](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/1d074938861c8201da824ee16476f06c1d544f12) — make the full-benchmark entry point use the safe maximum size.
+- [9eca4a6](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/9eca4a6c5e696d9b70a67c648dc1395db27403c4) — add the `benchmark-full-safe` Make target.
+- [f4754ae](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/f4754ae6d206b0d4bac8743f42a91fcd655e22e7) — add the dedicated workflow and CSV validation.
+
 ## What the automated tests now cover
 
 - Six algorithms: Insertion, Selection, Bubble (early exit), Quick, Merge, and Heap.
