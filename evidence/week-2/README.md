@@ -18,7 +18,8 @@ This folder records Week 2 repository changes and verification evidence. Do not 
 
 ## CI and local evidence
 
-- **GitHub Actions:** pending for the latest Week 2 commits. Add the run URL and result after the workflow finishes.
+- **GitHub Actions:** [Run #45 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50224688823), tested commit [90fc9a0](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/90fc9a06a4ddfc2cc9aca569e6c7d01b85309e3a). Build, correctness tests, bounded benchmark, and artifact upload all succeeded.
+- **Smoke benchmark artifact:** open the [Run #45 page](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50224688823) and download `week2-smoke-benchmark`; it contains the raw and summary CSV files. Artifact retention is 30 days.
 - **Local Windows build/test:** pending student execution.
 - **Bounded smoke benchmark:** pending student execution.
 - **Full 480-trial benchmark:** not claimed complete.
