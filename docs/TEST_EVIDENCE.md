@@ -62,6 +62,17 @@ The current test runner exercises all six algorithms against:
 The test runner compares the complete sorted output with a reference insertion-sort result and checks sorted order.
 
 
+## Week 2 CI verification
+
+- **Workflow run:** [Run #41 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50224610306)
+- **Verified commit:** [222c029](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/222c029d7e47cb93982c37a165145dd9706ce136)
+- **Environment:** GitHub-hosted Ubuntu 26.04 runner
+- **Build:** `make clean all` completed successfully with the configured warning flags.
+- **Correctness tests:** `make test` completed successfully; log reports **10/10 test groups passed across 6 algorithms**.
+- **Bounded benchmark:** `make benchmark-smoke` completed successfully and generated `results/smoke.csv` and `results/smoke.csv.summary.csv`.
+
+This is a successful CI verification of the expanded unit tests and bounded benchmark. The smoke benchmark is limited to input sizes up to 1,000; it is not the full 480-trial matrix, a local Windows test, or the real-world 100,000-record workload.
+
 ## Week 2 test improvements
 
 The Week 2 test runner was extended in the following commits:
