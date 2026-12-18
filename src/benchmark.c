@@ -80,8 +80,8 @@ int runBenchmarkLimited(const char *path, int repetitions, int maxSize) {
                     int sorted = isSorted(work, n);
                     int sameElements = memcmp(work, expected, (size_t)n * sizeof(int)) == 0;
                     if (s.error_code != 0 || !sorted || !sameElements) {
-                        fprintf(stderr, "Algorithm failure: %s, %s, n=%d, run=%d, error=%d, sorted=%d\n",
-                            algorithms[a].name, types[d], n, r + 1, s.error_code, sorted);
+                        fprintf(stderr, "Algorithm failure: %s, %s, n=%d, run=%d, error=%d, sorted=%d, same_elements=%d\\n",
+                            algorithms[a].name, types[d], n, r + 1, s.error_code, sorted, sameElements);
                         failed = 1; break;
                     }
                     times[r] = s.time_taken;
