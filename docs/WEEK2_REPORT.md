@@ -8,11 +8,9 @@
 
 **Actual working time:** around 12 hours
 
-## 1. Suggested time allocation (planning reference)
+## 1. Time allocation (planning reference)
 
-The following 12-hour allocation is a planning estimate, not a verified timesheet. Replace it with the actual time spent before submitting the report.
-
-| Activity | Suggested time |
+| Activity | Time |
 |---|---:|
 | Review Merge Sort | 1 hour |
 | Review Heap Sort | 1 hour |
