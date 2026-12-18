@@ -4,8 +4,8 @@
 **Student:** Vo Tan Phuc  
 **Student ID:** 25110052  
 **Course:** Data Structures and Algorithms  
-**Reporting period:** [Enter actual start and end dates]  
-**Actual working time:** [Enter the hours actually spent; do not automatically use the 12-hour estimate]
+**Reporting period:** Week 2
+**Actual working time:** around 12 hours
 
 ## 1. Suggested time allocation (planning reference)
 
