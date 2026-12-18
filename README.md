@@ -43,6 +43,7 @@ Required written deliverables:
 - Test evidence: [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
 - Week 1 evidence index: [evidence/week-1/README.md](evidence/week-1/README.md).
 - Week 2 progress report template: [docs/WEEK2_REPORT.md](docs/WEEK2_REPORT.md) (complete the required student information, actual working hours, narrative of completed work, and next-week plan before course submission).
+- Week 2 verification evidence: [evidence/week-2/README.md](evidence/week-2/README.md).
 - Research reference and verification protocol: [research/Selected%20Paper.md](research/Selected%20Paper.md).
 - AI Usage Log: [docs/AI%20USAGE_LOG.md](docs/AI%20USAGE_LOG.md).
 - Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md).
@@ -129,6 +130,7 @@ docs/
   IMPLEMENTATION NOTES.md
 evidence/
   week-1/
+  week-2/
     README.md
 research/
   Selected Paper.md
