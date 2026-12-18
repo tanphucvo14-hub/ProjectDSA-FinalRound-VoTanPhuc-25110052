@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
         puts("  sorting_lab.exe --test");
         puts("  sorting_lab.exe --benchmark <raw.csv> <repetitions> [max_size]");
         puts("  sorting_lab.exe --all");
-        puts("max_size: 100, 1000, 10000, or 100000 (default: 100000)");
+        puts("max_size: 100, 250, 500, or 1000 (default: 1000)");
         return 0;
     }
     if (strcmp(argv[1], "--test") == 0) return runAllTests();
