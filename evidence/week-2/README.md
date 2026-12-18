@@ -28,7 +28,18 @@ The full benchmark matrix uses the safe input sizes **100, 250, 500, and 1,000**
 - Run: [Workflow run #1](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513).
 - Artifact name: `week2-full-safe-benchmark` (90-day retention).
 
-The workflow independently verifies row counts, the six algorithm names, four distributions, four sizes, and the `sorted=true` flag before uploading the CSV files. Do not describe the benchmark as complete until the workflow succeeds and the artifact is available.
+The workflow independently verifies row counts, the six algorithm names, four distributions, four sizes, and the `sorted=true` flag before uploading the CSV files.
+
+### Completed run result
+
+- **Status:** Success — [Workflow run #1](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513).
+- **Commit tested:** `f4754ae6d206b0d4bac8743f42a91fcd655e22e7`.
+- **Correctness tests:** 10/10 test groups passed across six algorithms.
+- **Benchmark:** 480 raw trials and 96 summary groups verified successfully.
+- **Random seed:** `1797568923`.
+- **Artifact:** [Download week2-full-safe-benchmark](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513/artifacts/17195337243). Includes both raw and summary CSV files; retained for 90 days.
+
+The benchmark run completed in the GitHub-hosted Ubuntu environment. CPU timings are environment-specific and should be interpreted as measurements from this runner, not as universal performance guarantees.
 
 ## CI and local evidence
 
