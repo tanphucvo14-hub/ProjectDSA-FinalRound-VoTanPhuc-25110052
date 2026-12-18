@@ -5,7 +5,6 @@
 **Student ID:** 25110052  
 **Course:** Data Structures and Algorithms  
 **Reporting period:** Week 2
-
 **Actual working time:** around 12 hours
 
 ## 1. Suggested time allocation (planning reference)
