@@ -61,6 +61,19 @@ The current test runner exercises all six algorithms against:
 
 The test runner compares the complete sorted output with a reference insertion-sort result and checks sorted order.
 
+
+## Week 2 test improvements
+
+The Week 2 test runner was extended in the following commits:
+
+- [b8cf93a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/b8cf93a9571c23b537d98f4a308fe627572dfc1b): adds generated random, nearly-sorted, reverse-sorted, and duplicate-heavy cases for all six algorithms; checks negative lengths, NULL with positive length, and NULL with zero length.
+- [52e1660](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/52e1660a5c5e17d161d7f3ffb7e864eb249440d5): adds an independent `qsort` reference copy to the benchmark and verifies exact element preservation as well as sorted order.
+- [f865dd3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/f865dd3125289461cb8a3e6822188321ca94bb85): improves benchmark failure diagnostics to report whether the output preserved the input elements.
+
+The expanded unit-test runner is expected to report 10/10 test groups across six algorithms when all checks pass. This expected count is not itself a test result; the latest GitHub Actions run and/or local terminal output must be checked before reporting PASS.
+
+See [Week 2 Evidence](../evidence/week-2/README.md) for the change list and commands.
+
 ## Full benchmark evidence
 
 For the complete matrix with five repetitions:
