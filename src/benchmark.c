@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 #include "benchmark.h"
 #include "sorting_algorithms.h"
@@ -20,6 +21,10 @@ static void generate(int *a, int n, int type) {
     else if (type == 1) generateNearlySortedArray(a, n);
     else if (type == 2) generateReverseSortedArray(a, n);
     else generateManyDuplicatesArray(a, n);
+}
+static int compare_int(const void *x, const void *y) {
+    int a = *(const int *)x, b = *(const int *)y;
+    return (a > b) - (a < b);
 }
 static int compare_double(const void *x, const void *y) {
     double a = *(const double *)x, b = *(const double *)y;
@@ -59,18 +64,22 @@ int runBenchmarkLimited(const char *path, int repetitions, int maxSize) {
             if (n > maxSize) continue;
             int *base = (int *)malloc((size_t)n * sizeof(int));
             int *work = (int *)malloc((size_t)n * sizeof(int));
-            if (!base || !work) {
+            int *expected = (int *)malloc((size_t)n * sizeof(int));
+            if (!base || !work || !expected) {
                 fprintf(stderr, "Memory allocation failed for n=%d.\n", n);
-                free(base); free(work); failed = 1; break;
+                free(base); free(work); free(expected); failed = 1; break;
             }
             generate(base, n, d);
+            copyArray(base, expected, n);
+            qsort(expected, (size_t)n, sizeof(int), compare_int);
             for (size_t a = 0; a < sizeof(algorithms)/sizeof(algorithms[0]) && !failed; ++a) {
                 double minTime = 0.0, maxTime = 0.0;
                 for (int r = 0; r < repetitions; ++r) {
                     copyArray(base, work, n);
                     SortStats s = algorithms[a].fn(work, n);
                     int sorted = isSorted(work, n);
-                    if (s.error_code != 0 || !sorted) {
+                    int sameElements = memcmp(work, expected, (size_t)n * sizeof(int)) == 0;
+                    if (s.error_code != 0 || !sorted || !sameElements) {
                         fprintf(stderr, "Algorithm failure: %s, %s, n=%d, run=%d, error=%d, sorted=%d\n",
                             algorithms[a].name, types[d], n, r + 1, s.error_code, sorted);
                         failed = 1; break;
@@ -88,7 +97,7 @@ int runBenchmarkLimited(const char *path, int repetitions, int maxSize) {
                         algorithms[a].name, types[d], n, repetitions, med, minTime, maxTime);
                 }
             }
-            free(base); free(work);
+            free(base); free(work); free(expected);
         }
     }
     free(times);
