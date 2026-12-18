@@ -1,0 +1,66 @@
+name: Full safe benchmark (480 trials)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/full-safe-benchmark.yml"
+      - "src/benchmark.c"
+      - "src/main.c"
+      - "src/sorting_algorithms.c"
+      - "src/data_generator.c"
+      - "Makefile"
+
+permissions:
+  contents: read
+
+jobs:
+  full-safe-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build with warnings enabled
+        run: make clean all
+
+      - name: Run correctness tests
+        run: make test
+
+      - name: Run full safe benchmark matrix
+        run: make benchmark-full-safe
+
+      - name: Verify CSV trial counts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+
+          raw_path = Path("results/full-safe.csv")
+          summary_path = Path("results/full-safe.csv.summary.csv")
+          with raw_path.open(newline="") as f:
+              raw = list(csv.DictReader(f))
+          with summary_path.open(newline="") as f:
+              summary = list(csv.DictReader(f))
+          assert len(raw) == 480, f"Expected 480 trials, found {len(raw)}"
+          assert len(summary) == 96, f"Expected 96 summary groups, found {len(summary)}"
+          assert all(row["sorted"] == "true" for row in raw)
+          assert len({row["algorithm"] for row in raw}) == 6
+          assert len({row["data_type"] for row in raw}) == 4
+          assert {int(row["size"]) for row in raw} == {100, 250, 500, 1000}
+          print(f"Verified {len(raw)} raw trials and {len(summary)} summary groups.")
+          print("Algorithms: 6 | Distributions: 4 | Sizes: 4 | Repetitions: 5")
+          PY
+
+      - name: Upload full benchmark evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: week2-full-safe-benchmark
+          path: |
+            results/full-safe.csv
+            results/full-safe.csv.summary.csv
+          if-no-files-found: error
+          retention-days: 90
