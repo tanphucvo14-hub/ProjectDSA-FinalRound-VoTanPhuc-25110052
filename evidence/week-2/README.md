@@ -16,6 +16,20 @@ This folder records Week 2 repository changes and verification evidence. Do not 
 - Invalid inputs for each algorithm: negative length, NULL with positive length, and NULL with zero length (the last is expected to be accepted as an empty array).
 - Benchmark verification against a qsort-generated reference result, not only a monotonic-order check.
 
+## Full safe benchmark protocol
+
+The full benchmark matrix uses the safe input sizes **100, 250, 500, and 1,000**, with **5 repetitions** for each combination of six algorithms and four input distributions:
+
+- Expected raw trial rows: **480**.
+- Expected summary groups: **96**.
+- Expected raw CSV: `results/full-safe.csv`.
+- Expected summary CSV: `results/full-safe.csv.summary.csv`.
+- Workflow: [Full safe benchmark (480 trials)](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/workflows/full-safe-benchmark.yml).
+- Run: [Workflow run #1](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513).
+- Artifact name: `week2-full-safe-benchmark` (90-day retention).
+
+The workflow independently verifies row counts, the six algorithm names, four distributions, four sizes, and the `sorted=true` flag before uploading the CSV files. Do not describe the benchmark as complete until the workflow succeeds and the artifact is available.
+
 ## CI and local evidence
 
 - **GitHub Actions:** [Run #45 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50224688823), tested commit [90fc9a0](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/90fc9a06a4ddfc2cc9aca569e6c7d01b85309e3a). Build, correctness tests, bounded benchmark, and artifact upload all succeeded.
