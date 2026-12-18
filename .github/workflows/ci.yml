@@ -18,3 +18,13 @@ jobs:
         run: make test
       - name: Run bounded benchmark smoke test
         run: make benchmark-smoke
+
+      - name: Upload smoke benchmark CSV evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: week2-smoke-benchmark
+          path: |
+            results/smoke.csv
+            results/smoke.csv.summary.csv
+          if-no-files-found: error
+          retention-days: 30
