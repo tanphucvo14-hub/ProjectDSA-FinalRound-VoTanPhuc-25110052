@@ -42,6 +42,9 @@ Week 2 focused on reviewing the six-algorithm implementation, strengthening corr
 - [fcb31b4](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/fcb31b4d0d677df427cabb5e8b2331375772e57a) — add the Week 2 evidence index.
 - [679aa2a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/679aa2a23254bcb9d6fee406265f36868b1335b7) — link Week 2 evidence from the project README.
 - [90fc9a0](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/90fc9a06a4ddfc2cc9aca569e6c7d01b85309e3a) — retain smoke benchmark CSVs as GitHub Actions artifacts.
+- [7c9aef4](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/7c9aef4526e4dca440d9ff30ccd69ce9dcb3ce27) — set the safe benchmark size matrix.
+- [9eca4a6](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/9eca4a6c5e696d9b70a67c648dc1395db27403c4) — add the reproducible safe benchmark Make target.
+- [f4754ae](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/f4754ae6d206b0d4bac8743f42a91fcd655e22e7) — add the full safe benchmark workflow.
 
 ## 3. Verification status
 
