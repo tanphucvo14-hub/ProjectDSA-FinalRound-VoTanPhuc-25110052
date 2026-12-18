@@ -1,45 +1,50 @@
 # Week 2 Progress Report
 
-> Complete every bracketed field with your actual work and evidence before submitting this report on the course website. Do not estimate hours or claim work that was not completed. This repository copy is a supporting record; paste the completed Markdown content into the course website if that is the required submission method.
+**Project:** Sorting Algorithm Laboratory — Final Round  
+**Student:** Vo Tan Phuc  
+**Student ID:** 25110052  
+**Course:** Data Structures and Algorithms  
+**Reporting period:** [Enter actual start and end dates]  
+**Actual working time:** [Enter the hours actually spent; do not automatically use the 12-hour estimate]
 
-## 1. Student information
+## 1. Work completed
 
-- **Full name:** Võ Tấn Phúc
-- **Student ID:** 25110052
-- **Course:** Data Structures and Algorithms
-- **Project:** Sorting Algorithm Laboratory — Final Round
-- **Reporting period:** [DD/MM/YYYY – DD/MM/YYYY]
-- **Total working time this week:** [actual total] hours
+Week 2 focused on reviewing the six-algorithm implementation, strengthening correctness verification, and improving the reliability of benchmark results.
 
-## 2. Work completed this week
-
-During this reporting period, I spent **[actual total] hours** continuing the Final-Round Sorting Algorithm Laboratory. My main focus was **[briefly state the actual main focus]**.
-
-I completed the following work:
-
-1. **[Task / feature 1]:** [Explain in complete sentences what you personally changed or completed, why it was needed, and the files/modules affected.]
-2. **[Task / feature 2]:** [Describe the implementation, testing, analysis, or documentation work actually performed.]
-3. **[Task / feature 3]:** [Describe any issue encountered, how it was addressed, and the current result.]
-
-I verified the completed work by **[state the commands/tests/review actually performed and their real outcomes]**. Any unfinished work or limitation is recorded as **[state honestly, or write “No additional issue” only if accurate]**.
+1. **Merge Sort and Heap Sort review:** Reviewed the Merge Sort merge procedure, temporary-buffer allocation handling, Max Heap construction, and sift-down operation. Both algorithms are already present in `src/sorting_algorithms.c`; this week's work is a review and verification activity, not a claim that these files were newly created this week.
+2. **Six-algorithm integration:** Confirmed that Insertion Sort, Selection Sort, Bubble Sort, Quick Sort, Merge Sort, and Heap Sort are registered through the common algorithm interface used by the test runner and benchmark.
+3. **Four-distribution correctness testing:** Extended the automated test runner so all six algorithms are checked against random, nearly-sorted, reverse-sorted, and duplicate-heavy generated inputs.
+4. **Invalid-input handling:** Added checks for negative array lengths, NULL pointers with positive lengths, and NULL pointers with zero length for every algorithm.
+5. **Benchmark correctness validation:** Improved the benchmark so each algorithm's output is checked for sorted order and compared element-by-element with an independently sorted reference array. This helps detect lost or duplicated values that a sortedness-only check could miss.
+6. **Documentation and evidence:** Added a Week 2 evidence index and updated the test-evidence documentation with the new test scope and commit references.
 
 ### Commit evidence
 
-- [Short commit ID](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/REPLACE_WITH_FULL_SHA) — [what this commit changed]
-- [Short commit ID](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/REPLACE_WITH_FULL_SHA) — [what this commit changed]
+- [b8cf93a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/b8cf93a9571c23b537d98f4a308fe627572dfc1b) — extend correctness tests to four generated distributions and invalid arguments.
+- [52e1660](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/52e1660a5c5e17d161d7f3ffb7e864eb249440d5) — validate benchmark output against a sorted reference and verify element preservation.
+- [f865dd3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/f865dd3125289461cb8a3e6822188321ca94bb85) — improve benchmark failure diagnostics.
+- [222c029](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/222c029d7e47cb93982c37a165145dd9706ce136) — document Week 2 test improvements.
+- [fcb31b4](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/fcb31b4d0d677df427cabb5e8b2331375772e57a) — add the Week 2 evidence index.
+- [679aa2a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/679aa2a23254bcb9d6fee406265f36868b1335b7) — link Week 2 evidence from the project README.
 
-> Keep only commits that belong to this reporting period and that you can explain. Replace each placeholder URL with the corresponding full commit SHA.
+## 2. Verification status
 
-## 3. Plan for next week
+- **Automated CI:** [Check the Week 2 GitHub Actions run](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions). Record its final result and tested commit after it finishes.
+- **Local Windows build and tests:** [Pending actual execution and terminal evidence.]
+- **Bounded benchmark smoke test:** [Pending actual execution and CSV evidence.]
+- **Full 480-trial benchmark:** Not claimed complete.
+- **100,000+ record CSV/log workload and resource measurements:** Not completed in this reporting period.
 
-Next week, I plan to continue the Final-Round project by focusing on:
+The expected expanded unit-test summary is 10/10 test groups across six algorithms. This is an expected result only; report it as PASS only after confirming the actual CI or local test output.
 
-1. **[Priority 1]:** [Specific task and expected deliverable.]
-2. **[Priority 2]:** [Specific task and expected deliverable.]
-3. **[Priority 3]:** [Specific task and expected deliverable.]
+## 3. Next week's plan
 
-The expected evidence will include **[tests, screenshots, logs, benchmark output, or documentation links that you intend to produce]**. I will report results only after the work has been completed and verified.
+1. Run the complete benchmark matrix: six algorithms, four input distributions, four input sizes, and at least five repetitions per cell. Preserve all raw and summary CSV files.
+2. Design and implement the realistic CSV/log record workload with at least 100,000 records, a documented sorting key, and correctness/preservation checks.
+3. Measure wall-clock time, peak memory, and I/O for the realistic workload using a documented method and environment.
+4. Read the selected peer-reviewed paper and conduct the planned empirical check without claiming to reproduce an algorithm that is not implemented.
+5. Analyze actual measurements, including at least one ranking reversal if the collected data supports it. Do not invent a reversal.
 
 ## 4. Self-review
 
-The most important progress this week was **[brief reflection on the actual outcome]**. The main remaining challenge is **[challenge or limitation]**, and I will address it by **[practical next action]**.
+The main improvement in Week 2 is stronger correctness assurance: benchmark results are now checked against a reference output rather than relying only on the fact that the result appears sorted. The remaining major challenges are collecting the full benchmark dataset and implementing the realistic record-level workload. These will be addressed in Week 3, with raw evidence retained in the repository.
