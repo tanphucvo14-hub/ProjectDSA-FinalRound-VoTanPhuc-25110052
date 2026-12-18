@@ -26,16 +26,19 @@ Week 2 focused on reviewing the six-algorithm implementation, strengthening corr
 - [222c029](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/222c029d7e47cb93982c37a165145dd9706ce136) — document Week 2 test improvements.
 - [fcb31b4](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/fcb31b4d0d677df427cabb5e8b2331375772e57a) — add the Week 2 evidence index.
 - [679aa2a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/679aa2a23254bcb9d6fee406265f36868b1335b7) — link Week 2 evidence from the project README.
+- [90fc9a0](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/90fc9a06a4ddfc2cc9aca569e6c7d01b85309e3a) — retain smoke benchmark CSVs as GitHub Actions artifacts.
 
 ## 2. Verification status
 
-- **Automated CI:** [Check the Week 2 GitHub Actions run](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions). Record its final result and tested commit after it finishes.
-- **Local Windows build and tests:** [Pending actual execution and terminal evidence.]
+- **Automated CI:** [Run #45 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50224688823). The build, correctness tests, bounded benchmark, and artifact upload passed on the GitHub-hosted Ubuntu runner.
+- **Correctness result:** 10/10 test groups passed across all six algorithms.
+- **Smoke benchmark output:** raw and summary CSV files were preserved in the `week2-smoke-benchmark` workflow artifact (30-day retention).
+- **Local Windows build and tests:** pending actual execution and terminal evidence.
 - **Bounded benchmark smoke test:** [Pending actual execution and CSV evidence.]
 - **Full 480-trial benchmark:** Not claimed complete.
 - **100,000+ record CSV/log workload and resource measurements:** Not completed in this reporting period.
 
-The expected expanded unit-test summary is 10/10 test groups across six algorithms. This is an expected result only; report it as PASS only after confirming the actual CI or local test output.
+The expanded unit-test summary was confirmed by GitHub Actions: 10/10 test groups passed across six algorithms. This confirms the CI environment only; local Windows verification remains pending.
 
 ## 3. Next week's plan
 
