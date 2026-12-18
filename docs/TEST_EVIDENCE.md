@@ -73,6 +73,15 @@ The test runner compares the complete sorted output with a reference insertion-s
 
 This is a successful CI verification of the expanded unit tests and bounded benchmark. The smoke benchmark is limited to input sizes up to 1,000; it is not the full 480-trial matrix, a local Windows test, or the real-world 100,000-record workload.
 
+## Latest Week 2 CI run and retained CSV artifact
+
+- **Workflow run:** [Run #45 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50224688823)
+- **Tested commit:** [90fc9a0](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/90fc9a06a4ddfc2cc9aca569e6c7d01b85309e3a)
+- **Result:** build, 10/10 correctness test groups across six algorithms, bounded benchmark smoke test, and artifact upload all succeeded.
+- **CSV artifact:** download `week2-smoke-benchmark` from the workflow run page. It contains `results/smoke.csv` and `results/smoke.csv.summary.csv`; GitHub retains it for 30 days.
+
+This artifact is from the bounded CI smoke benchmark only, not the full 480-trial experiment.
+
 ## Week 2 test improvements
 
 The Week 2 test runner was extended in the following commits:
