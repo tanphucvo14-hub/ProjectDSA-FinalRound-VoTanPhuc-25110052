@@ -42,6 +42,7 @@ Required written deliverables:
 - Final empirical analysis template: [docs/FINAL%20ANALYSIS.md](docs/FINAL%20ANALYSIS.md).
 - Test evidence: [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
 - Week 1 evidence index: [evidence/week-1/README.md](evidence/week-1/README.md).
+- Week 2 progress report template: [docs/WEEK2_REPORT.md](docs/WEEK2_REPORT.md) (complete the required student information, actual working hours, narrative of completed work, and next-week plan before course submission).
 - Research reference and verification protocol: [research/Selected%20Paper.md](research/Selected%20Paper.md).
 - AI Usage Log: [docs/AI%20USAGE_LOG.md](docs/AI%20USAGE_LOG.md).
 - Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md).
@@ -124,6 +125,7 @@ docs/
   SYSTEM_DESIGN.md
   WEEK1_PLAN.md
   WEEK1_REPORT.md
+  WEEK2_REPORT.md
   IMPLEMENTATION NOTES.md
 evidence/
   week-1/
