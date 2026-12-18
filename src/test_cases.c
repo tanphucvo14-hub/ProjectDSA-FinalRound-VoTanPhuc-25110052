@@ -43,14 +43,40 @@ static int checkCase(const int *input, int n, const char *label) {
 static int checkInvalidArguments(void) {
     int failures = 0;
     for (size_t a = 0; a < ALGORITHM_COUNT; ++a) {
-        SortStats stats = algorithms[a].fn(NULL, -1);
-        if (stats.error_code == 0) {
+        SortStats negative = algorithms[a].fn(NULL, -1);
+        SortStats nullPositive = algorithms[a].fn(NULL, 1);
+        SortStats nullEmpty = algorithms[a].fn(NULL, 0);
+        if (negative.error_code == 0) {
             printf("FAIL: %s accepted negative length\n", algorithms[a].name);
+            ++failures;
+        }
+        if (nullPositive.error_code == 0) {
+            printf("FAIL: %s accepted NULL with positive length\n", algorithms[a].name);
+            ++failures;
+        }
+        if (nullEmpty.error_code != 0) {
+            printf("FAIL: %s rejected NULL with zero length\n", algorithms[a].name);
             ++failures;
         }
     }
     return failures == 0;
 }
+
+static int checkGeneratedDistributions(void) {
+    int data[256];
+    int ok = 1;
+    srand(20261211U);
+    generateRandomArray(data, 256, 1000000);
+    ok &= checkCase(data, 256, "random distribution");
+    generateNearlySortedArray(data, 256);
+    ok &= checkCase(data, 256, "nearly-sorted distribution");
+    generateReverseSortedArray(data, 256);
+    ok &= checkCase(data, 256, "reverse-sorted distribution");
+    generateManyDuplicatesArray(data, 256);
+    ok &= checkCase(data, 256, "many-duplicates distribution");
+    return ok;
+}
+
 int runAllTests(void) {
     const int empty[1] = {0}, one[] = {7}, sorted[] = {1,2,3,4,5};
     const int reverse[] = {5,4,3,2,1}, duplicates[] = {3,3,3,3,3};
@@ -60,7 +86,7 @@ int runAllTests(void) {
     srand(seed);
     for (int i = 0; i < 256; ++i) randomData[i] = (rand() % 101) - 50;
 
-    int passed = 0, total = 9;
+    int passed = 0, total = 10;
     passed += checkCase(empty, 0, "empty");
     passed += checkCase(one, 1, "single");
     passed += checkCase(sorted, 5, "already sorted");
@@ -69,10 +95,12 @@ int runAllTests(void) {
     passed += checkCase(mixed, 6, "mixed values");
     passed += checkCase(negatives, 6, "negative values");
     passed += checkCase(randomData, 256, "deterministic random / duplicate values");
+    passed += checkGeneratedDistributions();
     passed += checkInvalidArguments();
 
     printf("\nUnit tests: %d/%d test groups passed across %zu algorithms.\n",
         passed, total, ALGORITHM_COUNT);
     printf("Deterministic random-test seed: %u\n", seed);
+    printf("Generated-distribution seed: 20261211\n");
     return passed == total ? 0 : 1;
 }
