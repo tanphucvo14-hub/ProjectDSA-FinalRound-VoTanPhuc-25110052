@@ -1,11 +1,11 @@
 # Week 3 — 100,000-Record CSV Workload: Initial Results
 
-**Workflow:** [CI run 51095010652](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095010652)  
-**Commit tested:** [963e150](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/963e1501802f58d4ad8cb16acdfd8b9792b5237e)  
-**Artifact:** [week3-record-workload, artifact 17563045375](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095010652/artifacts/17563045375)  
-**Artifact digest:** `sha256:e48e835ab3f0757e7c79a5447d8e6e6dc3ed8b47f4d6364b18857ce19b5134e6`  
+**Workflow:** [CI run 51095445720](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095010652)  
+**Commit tested:** [ea7344d](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/ea7344d016330245d500f5ef3d2f9d49180b0070)  
+**Artifact:** [week3-record-workload, artifact 17562054200](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095010652/artifacts/17563045375)  
+**Artifact digest:** `sha256:3d08bb979ade190abe1b19255daa1c8180c778bca6746a10bd50182bf6961e64`  
 **Retention expiry:** 22 March 2027  
-**Status:** Initial CI execution succeeded; environment metadata and local-machine replication remain follow-up tasks.
+**Status:** CI build, correctness tests, smoke benchmark, environment capture, and 100,000-record workload all succeeded; local-machine replication remains a follow-up task.
 
 ## 1. Workload design
 
@@ -47,13 +47,13 @@ The following values are from the three repetitions on the GitHub-hosted `ubuntu
 
 | Algorithm | Median read | Median sort | Median write | Median total | Min total | Max total |
 |---|---:|---:|---:|---:|---:|---:|
-| Quick Sort | 27.421 | 8.059 | 10.582 | 46.558 | 43.492 | 46.982 |
-| Merge Sort | 22.335 | 7.895 | 10.543 | 41.381 | 41.092 | 42.226 |
-| Heap Sort | 22.282 | 9.363 | 10.684 | 42.802 | 42.503 | 43.234 |
+| Quick Sort | 37.701 | 9.771 | 12.786 | 60.965 | 57.732 | 63.446 |
+| Merge Sort | 38.926 | 9.588 | 13.028 | 62.805 | 62.199 | 64.651 |
+| Heap Sort | 36.753 | 11.371 | 12.972 | 62.432 | 58.837 | 63.143 |
 
-The sort-phase medians are close for Quick and Merge Sort in this run (8.059 ms versus 7.895 ms). Heap Sort's median sort phase is 9.363 ms. These are measurements from one CI environment and one generated dataset; three repetitions are preliminary evidence, not enough to claim a universal winner.
+The sort-phase medians are close for Quick and Merge Sort in this run (9.771 ms versus 9.588 ms); Heap Sort's median sort phase is 11.371 ms. These are measurements from one CI environment and one generated dataset; three repetitions are preliminary evidence, not enough to claim a universal winner.
 
-The total-time ranking should not be interpreted as a pure algorithm ranking. Quick Sort's median read phase was about 5 ms higher than the other two in this run, while its sort-phase time was close to Merge Sort. File reading, parsing, memory allocation, validation, and writing materially contribute to end-to-end time.
+The total-time ranking should not be interpreted as a pure algorithm ranking. Quick Sort's median read phase was about 1.2 ms lower than Merge Sort and 0.9 ms higher than Heap Sort, while its sort phase was close to Merge Sort. File reading, parsing, memory allocation, validation, and writing materially contribute to end-to-end time.
 
 ## 4. Wall-clock, memory, and I/O measurement definitions
 
@@ -61,9 +61,19 @@ The total-time ranking should not be interpreted as a pure algorithm ranking. Qu
 - `read_wall_ms`, `sort_wall_ms`, and `write_wall_ms` are separately timed phases.
 - `total_wall_ms` includes per-trial allocation, reading/parsing, sorting, validation, and output writing. It excludes initial input generation and final summary-file writing.
 - `input_bytes` and `output_bytes` are CSV file sizes; `total_io_bytes` is their sum. They are logical bytes processed, not physical disk traffic.
-- `process_peak_rss_kb` is the process high-water resident set size (Linux `ru_maxrss`; Windows peak working set). The current implementation runs the three algorithms sequentially in one process, so this is a process-lifetime high-water mark and **must not be compared as an isolated per-algorithm memory measurement**. The maximum observed value in the first run was 10,144 KB (about 9.9 MiB).
+- `process_peak_rss_kb` is the process high-water resident set size (Linux `ru_maxrss`; Windows peak working set). The current implementation runs the three algorithms sequentially in one process, so this is a process-lifetime high-water mark and **must not be compared as an isolated per-algorithm memory measurement**. The maximum observed process high-water value in the latest run was 10,140 KB (about 9.9 MiB).
 
-The first successful run preceded the environment-capture step. A follow-up CI run was configured to preserve the exact compiler, CPU, memory, and runner metadata; update this report with that artifact before final submission.
+Environment captured on 22 December 2026 at 15:26:07 UTC:
+
+- Runner OS: Linux, Ubuntu-based GitHub-hosted `ubuntu-latest`, x86_64.
+- Kernel: `7.0.0-1024-azure`.
+- CPU: Intel Xeon Platinum 8573C, 4 virtual CPUs.
+- Available memory reported by the runner: 15 GiB total; 14 GiB available at capture time.
+- Compiler: GCC 15.2.0.
+- Build flags from the Makefile: `-std=c11 -O2 -Wall -Wextra -Wpedantic`.
+- Random seed: `20261222`.
+
+The run is hosted CI evidence, not a measurement from the student's own computer.
 
 ## 5. Limitations and next steps
 
