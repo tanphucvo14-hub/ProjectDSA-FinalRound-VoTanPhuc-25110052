@@ -25,7 +25,7 @@ int main(int argc, char **argv) {
     }
     if (strcmp(argv[1], "--record-workload") == 0) {
         if (argc < 6) {
-            fprintf(stderr, "Usage: sorting_lab.exe --record-workload <input.csv> <output-prefix> <records>=100000 <repetitions>\\n");
+            fprintf(stderr, "Usage: sorting_lab.exe --record-workload <input.csv> <output-prefix> <records>=100000 <repetitions>\n");
             return 2;
         }
         return runRecordWorkload(argv[2], argv[3], atoi(argv[4]), atoi(argv[5]));
