@@ -1,4 +1,4 @@
-# Week 3 — 100,000-Record CSV Workload: Initial Results
+# Week 3 — 100,000-Record CSV Workload Results
 
 **Workflow:** [CI run 51095445720](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095445720)  
 **Commit tested:** [ea7344d](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/ea7344d016330245d500f5ef3d2f9d49180b0070)  
@@ -31,7 +31,7 @@ The successful CI artifact contains:
 - 9 raw measurement rows and 3 summary rows.
 - Every raw row reports `validated=true`.
 
-Independent inspection of the artifact confirmed that all nine output files contain exactly 100,000 rows, 100,000 unique IDs, and the expected ascending ID order (equivalent to timestamp then ID order). Each input/output CSV is 2,577,823 bytes.
+Independent inspection of the artifact confirmed that all nine output files contain exactly 100,000 rows, 100,000 unique IDs, the expected ascending ID order (equivalent to timestamp then ID order), and exactly the same complete record tuples as the input dataset. Each input/output CSV is 2,577,823 bytes.
 
 Per trial, the reported logical file volume is:
 
