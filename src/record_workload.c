@@ -269,8 +269,8 @@ int runRecordWorkload(const char *input_path, const char *output_prefix,
         return 1;
     }
 
-    fprintf(raw, "algorithm,run,records,seed,read_wall_ms,sort_wall_ms,write_wall_ms,total_wall_ms,input_bytes,output_bytes,total_io_bytes,process_peak_rss_kb,validated\n");
-    fprintf(summary, "algorithm,records,runs,median_total_wall_ms,min_total_wall_ms,max_total_wall_ms,median_read_wall_ms,median_sort_wall_ms,median_write_wall_ms,process_peak_rss_kb,input_bytes,median_output_bytes,validated\n");
+    fprintf(raw, "algorithm,run,records,seed,read_wall_ms,sort_wall_ms,write_wall_ms,total_wall_ms,input_bytes,output_bytes,total_io_bytes,process_peak_rss_kb,algorithm_aux_heap_bytes,validated\n");
+    fprintf(summary, "algorithm,records,runs,median_total_wall_ms,min_total_wall_ms,max_total_wall_ms,median_read_wall_ms,median_sort_wall_ms,median_write_wall_ms,process_peak_rss_kb,algorithm_aux_heap_bytes,input_bytes,median_output_bytes,validated\n");
 
     double *total_times = (double *)malloc((size_t)repetitions * sizeof(double));
     double *read_times = (double *)malloc((size_t)repetitions * sizeof(double));
@@ -375,10 +375,14 @@ int runRecordWorkload(const char *input_path, const char *output_prefix,
             if (run == 1 || total_ms < min_total) min_total = total_ms;
             if (run == 1 || total_ms > max_total) max_total = total_ms;
 
-            fprintf(raw, "%s,%d,%d,%u,%.6f,%.6f,%.6f,%.6f,%lld,%lld,%lld,%ld,true\n",
+            size_t algorithm_aux_heap_bytes =
+                strcmp(record_algorithms[a].name, "Merge") == 0
+                    ? (size_t)record_count * sizeof(int) : 0U;
+            fprintf(raw, "%s,%d,%d,%u,%.6f,%.6f,%.6f,%.6f,%lld,%lld,%lld,%ld,%zu,true\n",
                     record_algorithms[a].name, run, record_count, seed,
                     read_ms, sort_ms, write_ms, total_ms, input_bytes,
-                    output_bytes, input_bytes + output_bytes, current_peak);
+                    output_bytes, input_bytes + output_bytes, current_peak,
+                    algorithm_aux_heap_bytes);
 
             free(records); free(keys); free(seen);
         }
@@ -389,11 +393,14 @@ int runRecordWorkload(const char *input_path, const char *output_prefix,
             double median_sort = median_value(sort_times, repetitions);
             double median_write = median_value(write_times, repetitions);
             double median_output = median_value(output_sizes, repetitions);
-            fprintf(summary, "%s,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%ld,%lld,%.0f,true\n",
+            size_t algorithm_aux_heap_bytes =
+                strcmp(record_algorithms[a].name, "Merge") == 0
+                    ? (size_t)record_count * sizeof(int) : 0U;
+            fprintf(summary, "%s,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%ld,%zu,%lld,%.0f,true\n",
                     record_algorithms[a].name, record_count, repetitions,
                     median_total, min_total, max_total, median_read,
-                    median_sort, median_write, peak_kb, input_bytes,
-                    median_output);
+                    median_sort, median_write, peak_kb,
+                    algorithm_aux_heap_bytes, input_bytes, median_output);
         }
     }
 
