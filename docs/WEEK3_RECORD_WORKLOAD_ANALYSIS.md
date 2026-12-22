@@ -1,8 +1,8 @@
 # Week 3 — 100,000-Record CSV Workload: Initial Results
 
-**Workflow:** [CI run 51095445720](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095010652)  
+**Workflow:** [CI run 51095445720](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095445720)  
 **Commit tested:** [ea7344d](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/ea7344d016330245d500f5ef3d2f9d49180b0070)  
-**Artifact:** [week3-record-workload, artifact 17562054200](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095010652/artifacts/17563045375)  
+**Artifact:** [week3-record-workload, artifact 17562054200](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095445720/artifacts/17562054200)  
 **Artifact digest:** `sha256:3d08bb979ade190abe1b19255daa1c8180c778bca6746a10bd50182bf6961e64`  
 **Retention expiry:** 22 March 2027  
 **Status:** CI build, correctness tests, smoke benchmark, environment capture, and 100,000-record workload all succeeded; local-machine replication remains a follow-up task.
@@ -73,12 +73,12 @@ Environment captured on 22 December 2026 at 15:26:07 UTC:
 - Build flags from the Makefile: `-std=c11 -O2 -Wall -Wextra -Wpedantic`.
 - Random seed: `20261222`.
 
-The run is hosted CI evidence, not a measurement from the student's own computer.
+The run is hosted CI evidence, not a measurement from the student's own computer. The artifact includes `environment.txt` with the full runner snapshot.
 
 ## 5. Limitations and next steps
 
 1. Repeat on the student's local Windows/MinGW environment and preserve the terminal output.
-2. Capture and report exact compiler version, CPU model, available RAM, OS image, and compile flags from the follow-up CI environment artifact.
+2. Repeat the environment capture on the student's local Windows/MinGW machine and report its compiler version, CPU, RAM, OS, and build flags separately.
 3. For algorithm-specific peak memory, isolate each algorithm in its own process or use a documented per-run measurement method. Do not present the current cumulative process high-water mark as per-algorithm memory.
 4. If the assignment requires actual physical I/O counters, add platform-specific counters; the current byte totals represent logical CSV file sizes.
 5. Use additional independent dataset seeds for a stronger statistical comparison while keeping each algorithm matched on the same input.
