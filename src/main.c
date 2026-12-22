@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
         puts("Usage:");
         puts("  sorting_lab.exe --test");
         puts("  sorting_lab.exe --benchmark <raw.csv> <repetitions> [max_size]");
-        puts("  sorting_lab.exe --record-workload <input.csv> <output-prefix> <records>=100000 <repetitions>");
+        puts("  sorting_lab.exe --record-workload <input.csv> <output-prefix> <records>=100000 <repetitions> [seed]");
         puts("  sorting_lab.exe --all");
         puts("max_size: 100, 250, 500, or 1000 (default: 1000)");
         return 0;
@@ -28,7 +28,8 @@ int main(int argc, char **argv) {
             fprintf(stderr, "Usage: sorting_lab.exe --record-workload <input.csv> <output-prefix> <records>=100000 <repetitions>\n");
             return 2;
         }
-        return runRecordWorkload(argv[2], argv[3], atoi(argv[4]), atoi(argv[5]));
+        unsigned int seed = argc >= 7 ? (unsigned int)strtoul(argv[6], NULL, 10) : 20261222U;
+        return runRecordWorkload(argv[2], argv[3], atoi(argv[4]), atoi(argv[5]), seed);
     }
     if (strcmp(argv[1], "--all") == 0) {
         int testResult = runAllTests();
