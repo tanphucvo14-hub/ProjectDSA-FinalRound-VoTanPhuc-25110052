@@ -29,7 +29,7 @@ benchmark: benchmark-full-safe
 record-workload: $(TARGET)
 	mkdir -p results
 	@set -e; for seed in 20261222 20261223 20261224; do \
-	  ./$(TARGET) --record-workload results/log-records-100k-seed-$seed.csv results/week3-record-workload-seed-$seed 100000 3 $seed; \
+	  ./$(TARGET) --record-workload results/log-records-100k-seed-$$seed.csv results/week3-record-workload-seed-$$seed 100000 3 $$seed; \
 	done
 
 clean:
