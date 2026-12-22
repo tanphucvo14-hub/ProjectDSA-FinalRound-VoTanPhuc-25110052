@@ -11,6 +11,7 @@ This log records AI assistance used during development. The student should revie
 | Research planning | Helped locate bibliographic information for Musser's paper and formulate a possible empirical comparison | Read the paper, verify the selected claim, conduct the experiment, and cite the source accurately |
 | Technical writing | Helped draft requirement mapping, self-explanation, complexity notes, and defense preparation | Rewrite/confirm explanations in the student's own understanding and ensure all statements match actual implementation/evidence |
 | Week 3 benchmark analysis (2026-12-22) | Retrieved and analyzed the preserved Week 2 GitHub Actions artifact; calculated row coverage, per-algorithm metrics, runtime rankings, ranking reversals, and contextual Heap/Quick ratios; drafted the initial analysis and execution-plan documents | Independently inspect the raw and summary CSVs, verify calculations, understand the CPU-time and counter limitations, and revise conclusions before submission |
+| Week 3 record workload implementation and validation (2026-12-22) | Assisted with the C implementation design for a deterministic 100,000-record CSV workload, indirect record sorting, phase timing, file-byte accounting, process RSS capture, CI integration, and analysis of the uploaded CI artifact | Review the full C source, understand why this is indirect sorting, verify all record fields and outputs, reproduce the run locally, and explain measurement limitations during defense |
 
 ## AI-use boundaries
 
