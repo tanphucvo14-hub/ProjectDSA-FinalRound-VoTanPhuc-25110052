@@ -19,6 +19,23 @@ jobs:
       - name: Run bounded benchmark smoke test
         run: make benchmark-smoke
 
+      - name: Run 100,000-record CSV workload (Quick, Merge, Heap)
+        run: make record-workload
+
+      - name: Upload Week 3 record workload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: week3-record-workload
+          path: |
+            results/log-records-100k.csv
+            results/week3-record-workload.raw.csv
+            results/week3-record-workload.summary.csv
+            results/week3-record-workload_Quick_run*.csv
+            results/week3-record-workload_Merge_run*.csv
+            results/week3-record-workload_Heap_run*.csv
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Upload smoke benchmark CSV evidence
         uses: actions/upload-artifact@v4
         with:
