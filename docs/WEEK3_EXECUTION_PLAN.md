@@ -14,10 +14,10 @@ Move from Week 2 correctness and bounded benchmark verification to evidence-base
 | ID | Work package | Acceptance evidence | Status |
 |---|---|---|---|
 | W3-01 | Analyze the Week 2 480-trial CSV artifact | 480 raw rows, 96 summary groups, distribution-based comparisons, limitations documented | Initial analysis completed |
-| W3-02 | Design a CSV/log-like workload with at least 100,000 records | Documented record schema, sort key, deterministic generator, data-integrity checks | Pending |
-| W3-03 | Measure realistic workload performance | Wall-clock time, peak memory, I/O metrics, environment and commands recorded | Pending |
-| W3-04 | Validate the selected research claim | Paper claim, method, measured ratios, and limitations documented | Pending |
-| W3-05 | Complete report, AI log, and evidence index | Week 3 report, updated AI Usage Log, evidence directory, passing CI | In progress |
+| W3-02 | Design and run a CSV/log-like workload with at least 100,000 records | Documented record schema, deterministic generator, 100,000 rows, sorted output and record-preservation checks | Initial CI run completed; student local verification pending |
+| W3-03 | Measure realistic workload performance | Wall-clock phases, process peak RSS, logical file-byte counts, environment and commands recorded | Initial metrics captured; environment metadata follow-up and isolated per-algorithm memory measurement pending |
+| W3-04 | Validate the selected research claim | Paper claim, method, measured ratios, and limitations documented | Initial contextual Heap/Quick comparison documented; student review pending |
+| W3-05 | Complete report, AI log, and evidence index | Week 3 report, updated AI Usage Log, evidence directory, passing CI | In progress; local validation and final report remain |
 
 ## Execution rules
 
@@ -35,4 +35,4 @@ The Week 2 artifact has been downloaded and checked. It contains 480 raw trial r
 
 ## Next action
 
-Inspect the existing C data-generation and benchmark interfaces, then design a separate record-level workload so the original integer sorting benchmark remains intact and the new experiment can measure realistic record sorting, memory, and I/O independently.
+Run the workload on the student's local Windows/MinGW setup, capture terminal and environment evidence, then improve the peak-memory methodology so algorithm-specific memory comparisons are not inferred from one process-lifetime high-water mark.
