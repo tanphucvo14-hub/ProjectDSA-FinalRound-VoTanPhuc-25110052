@@ -59,7 +59,7 @@ Detailed results and artifact provenance: [WEEK3_RECORD_WORKLOAD_ANALYSIS.md](WE
 - [1c0287c](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/1c0287caa909216b788246b5e3d2268abe353521) — implement reproducible CSV record workload and resource metrics.
 - [4547b2d](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/4547b2d277372abd31caa8f626482ddf0dd7349d) — run and preserve the 100,000-record workload in CI.
 - [0392178](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/039217893c2b268d2ff6b576927d517c569305a9) — capture compiler and runner environment.
-- [683d774](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-VoTanPhuc-25110052/commit/683d774f17e89c18dcff0f78420c39a64bf372ce) — finalize workload analysis and record-preservation evidence.
+- [683d774](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/683d774f17e89c18dcff0f78420c39a64bf372ce) — finalize workload analysis and record-preservation evidence.
 
 ## 3. Self-review and remaining limitations
 
