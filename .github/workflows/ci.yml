@@ -19,6 +19,20 @@ jobs:
       - name: Run bounded benchmark smoke test
         run: make benchmark-smoke
 
+      - name: Capture runner environment
+        run: |
+          mkdir -p results
+          {
+            echo "UTC timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Runner OS: $(uname -a)"
+            echo "Compiler:"
+            gcc --version
+            echo "CPU:"
+            lscpu
+            echo "Memory:"
+            free -h
+          } > results/environment.txt
+
       - name: Run 100,000-record CSV workload (Quick, Merge, Heap)
         run: make record-workload
 
@@ -27,6 +41,7 @@ jobs:
         with:
           name: week3-record-workload
           path: |
+            results/environment.txt
             results/log-records-100k.csv
             results/week3-record-workload.raw.csv
             results/week3-record-workload.summary.csv
