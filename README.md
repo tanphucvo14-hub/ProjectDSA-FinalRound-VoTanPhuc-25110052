@@ -47,6 +47,7 @@ Required written deliverables:
 - Week 3 execution plan: [docs/WEEK3_EXECUTION_PLAN.md](docs/WEEK3_EXECUTION_PLAN.md).
 - Week 3 initial benchmark analysis: [docs/WEEK3_BENCHMARK_ANALYSIS.md](docs/WEEK3_BENCHMARK_ANALYSIS.md).
 - Week 3 evidence index: [evidence/week-3/README.md](evidence/week-3/README.md).
+- Week 3 100,000-record workload analysis: [docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md](docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md).
 - Research reference and verification protocol: [research/Selected%20Paper.md](research/Selected%20Paper.md).
 - AI Usage Log: [docs/AI%20USAGE_LOG.md](docs/AI%20USAGE_LOG.md).
 - Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md).
@@ -60,7 +61,7 @@ Required written deliverables:
 From the repository root:
 
 ```powershell
-gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Isrc src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c -o sorting_lab.exe
+gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Isrc src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c src/record_workload.c -lpsapi -o sorting_lab.exe
 
 .\sorting_lab.exe --help
 .\sorting_lab.exe --test
@@ -88,6 +89,7 @@ make
 make test
 make benchmark-smoke
 make benchmark
+make record-workload
 ```
 
 ## 4. Benchmark design
@@ -95,12 +97,12 @@ make benchmark
 The full experiment matrix is:
 - 6 algorithms
 - 4 input distributions: random, nearly sorted, reverse sorted, many duplicates
-- 4 sizes: 100, 1,000, 10,000, 100,000
+- 4 safe sizes: 100, 250, 500, 1,000
 - 5 repetitions per cell
 
 Expected full data volume: 96 experiment cells × 5 repetitions = 480 raw trial rows (plus CSV header), and 96 summary rows (plus header).
 
-The benchmark records comparisons, moves, CPU time in milliseconds, seed, and sortedness validation. It writes raw and summary CSV files separately.
+The six-algorithm benchmark records comparisons, moves, CPU time in milliseconds, seed, and sortedness validation. It writes raw and summary CSV files separately. The separate Week 3 record workload handles 100,000 CSV records with Quick, Merge, and Heap Sort, using monotonic wall-clock phase timing, process peak RSS, logical file-byte counts, and record-preservation checks.
 
 ### Measurement definitions and limits
 
@@ -108,7 +110,7 @@ The benchmark records comparisons, moves, CPU time in milliseconds, seed, and so
 - `moves`: writes to array elements; a swap counts as three writes. This is a project-specific convention, not a hardware instruction count.
 - `cpu_time_ms`: C `clock()` process CPU time. It is **not** wall-clock time.
 - The benchmark reuses the same generated base input within each experiment cell and copies it before each trial to keep algorithm inputs equivalent.
-- The current benchmark does not measure peak memory or a real CSV/log workload. Those are outstanding requirements, not completed features.
+- The integer-array benchmark does not measure peak memory or a real CSV/log workload; those are handled by the separate `--record-workload` experiment. The current process peak RSS is a process-lifetime high-water mark, not an isolated per-algorithm peak.
 
 ## 5. Repository structure
 
@@ -119,6 +121,7 @@ src/
   data_generator.c/.h
   test_cases.c/.h
   benchmark.c/.h
+  record_workload.c/.h
 docs/
   REQUIREMENT TRACEABILITY.md
   SELF EXPLANATION.md
@@ -130,10 +133,15 @@ docs/
   WEEK1_PLAN.md
   WEEK1_REPORT.md
   WEEK2_REPORT.md
+  WEEK3_EXECUTION_PLAN.md
+  WEEK3_BENCHMARK_ANALYSIS.md
+  WEEK3_RECORD_WORKLOAD_ANALYSIS.md
   IMPLEMENTATION NOTES.md
 evidence/
   week-1/
   week-2/
+    README.md
+  week-3/
     README.md
 research/
   Selected Paper.md
@@ -145,7 +153,7 @@ README.md
 
 ## 6. Automated checks
 
-GitHub Actions is configured to build with warnings enabled, run correctness tests, and run a bounded smoke benchmark on pushes and pull requests. The verified CI run is [Run #30 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724672317) for commit [2543ed3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/2543ed317a48355058453f13e4ba5acf05ac4d85). See [Test Evidence](docs/TEST_EVIDENCE.md) and the [Week 1 evidence index](evidence/week-1/README.md).
+GitHub Actions is configured to build with warnings enabled, run correctness tests, run a bounded smoke benchmark, capture runner/compiler environment metadata, and execute the 100,000-record CSV workload on pushes and pull requests. The verified CI run is [Run #30 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724672317) for commit [2543ed3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/2543ed317a48355058453f13e4ba5acf05ac4d85). See [Test Evidence](docs/TEST_EVIDENCE.md) and the [Week 1 evidence index](evidence/week-1/README.md).
 
 This CI result is not a substitute for local Windows verification or the full benchmark matrix.
 
@@ -157,7 +165,7 @@ Before submission:
 1. Reconcile every row in [Requirement Traceability Matrix](docs/REQUIREMENT%20TRACEABILITY.md) against the official assignment and rubric.
 2. Run and save actual test evidence.
 3. Run the required experiments and preserve raw data.
-4. Implement the 100,000+ record workload and collect wall-clock, peak-memory, and I/O measurements.
+4. Repeat the 100,000+ record workload locally; refine per-algorithm peak-memory measurement if required, and distinguish logical file bytes from physical I/O counters.
 5. Verify the selected research claim and complete the ranking-reversal analysis.
 6. Complete the report and prepare for the oral/live defense.
 
