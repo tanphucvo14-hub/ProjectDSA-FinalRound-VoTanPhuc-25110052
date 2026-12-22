@@ -10,6 +10,7 @@ This log records AI assistance used during development. The student should revie
 | Benchmark design | Helped design repeated trials, raw CSV output, median/minimum/maximum summaries, and a bounded smoke-test mode | Run experiments on the target machine, preserve raw data, document environment, and interpret results independently |
 | Research planning | Helped locate bibliographic information for Musser's paper and formulate a possible empirical comparison | Read the paper, verify the selected claim, conduct the experiment, and cite the source accurately |
 | Technical writing | Helped draft requirement mapping, self-explanation, complexity notes, and defense preparation | Rewrite/confirm explanations in the student's own understanding and ensure all statements match actual implementation/evidence |
+| Week 3 benchmark analysis (2026-12-22) | Retrieved and analyzed the preserved Week 2 GitHub Actions artifact; calculated row coverage, per-algorithm metrics, runtime rankings, ranking reversals, and contextual Heap/Quick ratios; drafted the initial analysis and execution-plan documents | Independently inspect the raw and summary CSVs, verify calculations, understand the CPU-time and counter limitations, and revise conclusions before submission |
 
 ## AI-use boundaries
 
