@@ -14,8 +14,8 @@ Move from Week 2 correctness and bounded benchmark verification to evidence-base
 | ID | Work package | Acceptance evidence | Status |
 |---|---|---|---|
 | W3-01 | Analyze the Week 2 480-trial CSV artifact | 480 raw rows, 96 summary groups, distribution-based comparisons, limitations documented | Initial analysis completed |
-| W3-02 | Design and run a CSV/log-like workload with at least 100,000 records | Documented record schema, deterministic generator, 100,000 rows, sorted output and record-preservation checks | Initial CI run completed; student local verification pending |
-| W3-03 | Measure realistic workload performance | Wall-clock phases, process peak RSS, logical file-byte counts, environment and commands recorded | Initial metrics and runner environment captured; local Windows replication and isolated per-algorithm memory measurement pending |
+| W3-02 | Design and run a CSV/log-like workload with at least 100,000 records | Documented record schema, deterministic generator, 100,000 rows, sorted output and record-preservation checks | Three-seed CI experiment configured; student local verification pending |
+| W3-03 | Measure realistic workload performance | Wall-clock phases, process peak RSS, logical file-byte counts, environment and commands recorded | Three-seed experiment configured; exact algorithm auxiliary heap allocation added; local Windows replication and per-algorithm process memory remain pending |
 | W3-04 | Validate the selected research claim | Paper claim, method, measured ratios, and limitations documented | Initial contextual Heap/Quick comparison documented; student review pending |
 | W3-05 | Complete report, AI log, and evidence index | Week 3 report, updated AI Usage Log, evidence directory, passing CI | In progress; local validation and final report remain |
 
