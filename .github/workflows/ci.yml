@@ -42,12 +42,12 @@ jobs:
           name: week3-record-workload
           path: |
             results/environment.txt
-            results/log-records-100k.csv
-            results/week3-record-workload.raw.csv
-            results/week3-record-workload.summary.csv
-            results/week3-record-workload_Quick_run*.csv
-            results/week3-record-workload_Merge_run*.csv
-            results/week3-record-workload_Heap_run*.csv
+            results/log-records-100k-seed-*.csv
+            results/week3-record-workload-seed-*.raw.csv
+            results/week3-record-workload-seed-*.summary.csv
+            results/week3-record-workload-seed-*_Quick_run*.csv
+            results/week3-record-workload-seed-*_Merge_run*.csv
+            results/week3-record-workload-seed-*_Heap_run*.csv
           if-no-files-found: error
           retention-days: 90
 
