@@ -49,7 +49,7 @@ static double monotonic_ms(void) {
 #endif
 }
 
-static long peak_memory_kb(void) {
+static long process_peak_rss_kb(void) {
 #ifdef _WIN32
     PROCESS_MEMORY_COUNTERS_EX counters;
     memset(&counters, 0, sizeof(counters));
@@ -270,8 +270,8 @@ int runRecordWorkload(const char *input_path, const char *output_prefix,
         return 1;
     }
 
-    fprintf(raw, "algorithm,run,records,seed,read_wall_ms,sort_wall_ms,write_wall_ms,total_wall_ms,input_bytes,output_bytes,total_io_bytes,peak_memory_kb,validated\n");
-    fprintf(summary, "algorithm,records,runs,median_total_wall_ms,min_total_wall_ms,max_total_wall_ms,median_read_wall_ms,median_sort_wall_ms,median_write_wall_ms,peak_memory_kb,input_bytes,median_output_bytes,validated\n");
+    fprintf(raw, "algorithm,run,records,seed,read_wall_ms,sort_wall_ms,write_wall_ms,total_wall_ms,input_bytes,output_bytes,total_io_bytes,process_peak_rss_kb,validated\n");
+    fprintf(summary, "algorithm,records,runs,median_total_wall_ms,min_total_wall_ms,max_total_wall_ms,median_read_wall_ms,median_sort_wall_ms,median_write_wall_ms,process_peak_rss_kb,input_bytes,median_output_bytes,validated\n");
 
     double *total_times = (double *)malloc((size_t)repetitions * sizeof(double));
     double *read_times = (double *)malloc((size_t)repetitions * sizeof(double));
@@ -365,7 +365,7 @@ int runRecordWorkload(const char *input_path, const char *output_prefix,
             double sort_ms = sort_end - sort_start;
             double write_ms = write_end - write_start;
             double total_ms = total_end - total_start;
-            long current_peak = peak_memory_kb();
+            long current_peak = process_peak_rss_kb();
             if (current_peak > peak_kb) peak_kb = current_peak;
 
             total_times[run - 1] = total_ms;
