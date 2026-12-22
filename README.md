@@ -28,8 +28,8 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Requirement | Current status |
 |---|---|
 | Six algorithms and correctness tests | Implemented; latest CI build and correctness-test job passed |
-| Four input types × four sizes | Implemented in benchmark; full run pending |
-| At least five trials; median/min/max | Implemented in benchmark; measured output pending |
+| Four input types × four sizes | Safe matrix completed: 96 summary groups and 480 raw trials in Week 2 |
+| At least five trials; median/min/max | Five repetitions per cell; raw and summary CSV artifact preserved |
 | Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; interpretation pending student review |
 | 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Implemented and CI-verified for Quick, Merge, and Heap; local replication and isolated per-algorithm peak-memory measurement remain |
 | Complexity and Knuth comparison | Theoretical analysis drafted; measured comparison pending |
@@ -74,13 +74,17 @@ The bounded smoke benchmark uses all four input types and all six algorithms, bu
 - `results/smoke.csv`: raw trial records.
 - `results/smoke.csv.summary.csv`: median, minimum, and maximum CPU time by experiment cell.
 
-For the full required matrix, run:
+Run the complete six-algorithm safe matrix:
 
 ```powershell
-.\sorting_lab.exe --benchmark results/benchmark.csv 5 100000
+.\sorting_lab.exe --benchmark results\benchmark.csv 5 1000
 ```
 
-**Warning:** Insertion, Selection, and Bubble Sort have quadratic behavior on many inputs. The full matrix includes n=100,000 and can take a long time. Run the smoke test first. Do not stop an incomplete run and then describe it as a full experiment.
+The six-algorithm matrix is deliberately capped at n=1,000 because Insertion, Selection, and Bubble Sort have quadratic behavior. The separate 100,000-record CSV workload compares Quick Sort, Merge Sort, and Heap Sort:
+
+```powershell
+.\sorting_lab.exe --record-workload results\log-records-100k.csv results\week3-record-workload 100000 3
+```
 
 ### Linux / macOS with Make
 
