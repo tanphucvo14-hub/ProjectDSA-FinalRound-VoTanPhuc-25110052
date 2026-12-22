@@ -45,6 +45,7 @@ Required written deliverables:
 - Week 2 progress report template: [docs/WEEK2_REPORT.md](docs/WEEK2_REPORT.md) (complete the required student information, actual working hours, narrative of completed work, and next-week plan before course submission).
 - Week 2 verification evidence: [evidence/week-2/README.md](evidence/week-2/README.md).
 - Week 3 execution plan: [docs/WEEK3_EXECUTION_PLAN.md](docs/WEEK3_EXECUTION_PLAN.md).
+- Week 3 progress report draft: [docs/WEEK3_REPORT.md](docs/WEEK3_REPORT.md).
 - Week 3 initial benchmark analysis: [docs/WEEK3_BENCHMARK_ANALYSIS.md](docs/WEEK3_BENCHMARK_ANALYSIS.md).
 - Week 3 evidence index: [evidence/week-3/README.md](evidence/week-3/README.md).
 - Week 3 100,000-record workload analysis: [docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md](docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md).
