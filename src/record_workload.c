@@ -130,10 +130,15 @@ static int load_log_csv(const char *path, int count, LogRecord *records,
     char line[256];
     int row_count = 0;
     int ok = 1;
-    if (fgets(line, sizeof(line), file) == NULL ||
-        strcmp(line, "id,timestamp_ms,severity,message\n") != 0) {
-        fprintf(stderr, "Invalid CSV header in %s.\n", path);
+    if (fgets(line, sizeof(line), file) == NULL) {
+        fprintf(stderr, "Missing CSV header in %s.\n", path);
         ok = 0;
+    } else {
+        line[strcspn(line, "\r\n")] = '\0';
+        if (strcmp(line, "id,timestamp_ms,severity,message") != 0) {
+            fprintf(stderr, "Invalid CSV header in %s.\n", path);
+            ok = 0;
+        }
     }
 
     while (ok && fgets(line, sizeof(line), file) != NULL) {
