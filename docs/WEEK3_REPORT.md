@@ -25,10 +25,10 @@ Detailed analysis: [WEEK3_BENCHMARK_ANALYSIS.md](WEEK3_BENCHMARK_ANALYSIS.md).
 ### 1.2 100,000-record CSV workload
 
 - Added `src/record_workload.c` and `src/record_workload.h`.
-- Added the `--record-workload` command to `src/main.c).
+- Added the `--record-workload` command to `src/main.c.
 - Added a reproducible `make record-workload` target.
 - Generated a shuffled CSV dataset containing 100,000 log-like records with ID, timestamp, severity, and message fields.
-- Implemented indirect record sorting using Quick Sort, Merge Sort, and Heap Sort. The sort key is `(timestamp_ms ASC, id ASC)); the existing algorithms reorder record IDs, and the program writes the complete records in sorted order.
+- Implemented indirect record sorting using Quick Sort, Merge Sort, and Heap Sort. The sort key is `(timestamp_ms ASC, id ASC)`; the existing algorithms reorder record IDs, and the program writes the complete records in sorted order.
 - Added record-preservation and sorted-order validation.
 - Measured read, sort, write, and total wall-clock phases; process peak RSS; and logical input/output file bytes.
 - Integrated the workload and environment capture into GitHub Actions.
@@ -77,7 +77,7 @@ The AI Usage Log was updated to disclose assistance with benchmark analysis, wor
 
 ## 4. Plan for Week 4
 
-1. Reproduce the 100,000-record workload locally on Windows/MinGW and save terminal evidence.
+1. Reproduce the three-seed 100,000-record workload locally on Windows/MinGW and save terminal evidence.
 2. Improve the memory experiment by isolating algorithms or using a documented per-run peak-memory method.
 3. Add independent dataset seeds while keeping input data matched across algorithms.
 4. Add physical I/O measurements only if required by the official rubric and if a reliable platform-specific method is available.
