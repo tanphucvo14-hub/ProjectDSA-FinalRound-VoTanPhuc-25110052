@@ -30,10 +30,10 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Six algorithms and correctness tests | Implemented; latest CI build and correctness-test job passed |
 | Four input types × four sizes | Implemented in benchmark; full run pending |
 | At least five trials; median/min/max | Implemented in benchmark; measured output pending |
-| Peer-reviewed paper and empirical-claim check | Paper selected; empirical check pending |
-| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Not implemented yet |
+| Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; interpretation pending student review |
+| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Not implemented yet; Week 3 design and implementation pending |
 | Complexity and Knuth comparison | Theoretical analysis drafted; measured comparison pending |
-| Ranking reversal analysis | Pending actual benchmark data |
+| Ranking reversal analysis | Initial Quick-vs-Merge reversal identified at n=1,000; see Week 3 benchmark analysis |
 
 Required written deliverables:
 - Problem restatement, design and First-Round continuation summary: [Self-Explanation](docs/SELF%20EXPLANATION.md) and [System Design](docs/SYSTEM_DESIGN.md).
@@ -44,6 +44,9 @@ Required written deliverables:
 - Week 1 evidence index: [evidence/week-1/README.md](evidence/week-1/README.md).
 - Week 2 progress report template: [docs/WEEK2_REPORT.md](docs/WEEK2_REPORT.md) (complete the required student information, actual working hours, narrative of completed work, and next-week plan before course submission).
 - Week 2 verification evidence: [evidence/week-2/README.md](evidence/week-2/README.md).
+- Week 3 execution plan: [docs/WEEK3_EXECUTION_PLAN.md](docs/WEEK3_EXECUTION_PLAN.md).
+- Week 3 initial benchmark analysis: [docs/WEEK3_BENCHMARK_ANALYSIS.md](docs/WEEK3_BENCHMARK_ANALYSIS.md).
+- Week 3 evidence index: [evidence/week-3/README.md](evidence/week-3/README.md).
 - Research reference and verification protocol: [research/Selected%20Paper.md](research/Selected%20Paper.md).
 - AI Usage Log: [docs/AI%20USAGE_LOG.md](docs/AI%20USAGE_LOG.md).
 - Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md).
