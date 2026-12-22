@@ -61,7 +61,7 @@ The total-time ranking should not be interpreted as a pure algorithm ranking. Qu
 - `read_wall_ms`, `sort_wall_ms`, and `write_wall_ms` are separately timed phases.
 - `total_wall_ms` includes per-trial allocation, reading/parsing, sorting, validation, and output writing. It excludes initial input generation and final summary-file writing.
 - `input_bytes` and `output_bytes` are CSV file sizes; `total_io_bytes` is their sum. They are logical bytes processed, not physical disk traffic.
-- `process_peak_rss_kb` is the process high-water resident set size (Linux `ru_maxrss`; Windows peak working set). The current implementation runs the three algorithms sequentially in one process, so this is a process-lifetime high-water mark and **must not be compared as an isolated per-algorithm memory measurement**. The maximum observed process high-water value in the latest run was 10,140 KB (about 9.9 MiB).
+- `process_peak_rss_kb` is the process high-water resident set size (Linux `ru_maxrss`; Windows peak working set). The current implementation runs the three algorithms sequentially in one process, so this is a process-lifetime high-water mark and **must not be compared as an isolated per-algorithm memory measurement**. A separate `algorithm_aux_heap_bytes` field now reports the algorithm-owned heap buffer: Merge Sort allocates `record_count * sizeof(int)` bytes for its temporary array; Quick Sort and Heap Sort allocate no auxiliary heap buffer in these implementations. This excludes recursion stack, shared workload arrays, allocator metadata, and runtime/library overhead; it is not a substitute for isolated process peak RSS. The maximum observed process high-water value in the latest run was 10,140 KB (about 9.9 MiB).
 
 Environment captured on 22 December 2026 at 15:26:07 UTC:
 
@@ -77,11 +77,11 @@ The run is hosted CI evidence, not a measurement from the student's own computer
 
 ## 5. Limitations and next steps
 
-1. Repeat on the student's local Windows/MinGW environment and preserve the terminal output.
+1. Repeat the three-seed workload on the student's local Windows/MinGW environment and preserve the terminal output.
 2. Repeat the environment capture on the student's local Windows/MinGW machine and report its compiler version, CPU, RAM, OS, and build flags separately.
-3. For algorithm-specific peak memory, isolate each algorithm in its own process or use a documented per-run measurement method. Do not present the current cumulative process high-water mark as per-algorithm memory.
+3. For actual per-algorithm peak RSS, isolate each algorithm in its own process. The new auxiliary-heap byte field is an exact source-level allocation measure, but does not measure stack or total resident memory. Do not present cumulative process high-water RSS as per-algorithm memory.
 4. If the assignment requires actual physical I/O counters, add platform-specific counters; the current byte totals represent logical CSV file sizes.
-5. Use additional independent dataset seeds for a stronger statistical comparison while keeping each algorithm matched on the same input.
+5. The workload runner now accepts an explicit seed, and CI is configured to run three independent deterministic seeds (20261222, 20261223, 20261224), with all three algorithms matched on the same generated input within each seed. The latest run's measurements must be appended after CI succeeds.
 6. Retain the raw artifact and avoid editing measured CSV output manually.
 
 ## 6. Reproduction
