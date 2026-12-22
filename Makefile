@@ -1,13 +1,17 @@
 CC ?= gcc
 CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Wpedantic
-SRC = src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c
+ifeq ($(OS),Windows_NT)
+LDLIBS += -lpsapi
+endif
+
+SRC = src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c src/record_workload.c
 TARGET = sorting_lab
 
-.PHONY: all clean test benchmark benchmark-smoke benchmark-full-safe
+.PHONY: all clean test benchmark benchmark-smoke benchmark-full-safe record-workload
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -Isrc $(SRC) -o $(TARGET)
+	$(CC) $(CFLAGS) -Isrc $(SRC) -o $(TARGET) $(LDLIBS)
 
 test: $(TARGET)
 	./$(TARGET) --test
@@ -21,6 +25,10 @@ benchmark-full-safe: $(TARGET)
 	./$(TARGET) --benchmark results/full-safe.csv 5 1000
 
 benchmark: benchmark-full-safe
+
+record-workload: $(TARGET)
+	mkdir -p results
+	./$(TARGET) --record-workload results/log-records-100k.csv results/week3-record-workload 100000 3
 
 clean:
 	rm -f $(TARGET) $(TARGET).exe
