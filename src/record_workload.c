@@ -235,8 +235,7 @@ static double median_value(double *values, int count) {
 }
 
 int runRecordWorkload(const char *input_path, const char *output_prefix,
-                      int record_count, int repetitions) {
-    const unsigned int seed = 20261222U;
+                      int record_count, int repetitions, unsigned int seed) {
     char raw_path[1024], summary_path[1024];
 
     if (input_path == NULL || output_prefix == NULL ||
