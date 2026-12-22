@@ -31,7 +31,7 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Four input types × four sizes | Implemented in benchmark; full run pending |
 | At least five trials; median/min/max | Implemented in benchmark; measured output pending |
 | Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; interpretation pending student review |
-| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Not implemented yet; Week 3 design and implementation pending |
+| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Implemented and CI-verified for Quick, Merge, and Heap; local replication and isolated per-algorithm peak-memory measurement remain |
 | Complexity and Knuth comparison | Theoretical analysis drafted; measured comparison pending |
 | Ranking reversal analysis | Initial Quick-vs-Merge reversal identified at n=1,000; see Week 3 benchmark analysis |
 
@@ -153,7 +153,7 @@ README.md
 
 ## 6. Automated checks
 
-GitHub Actions is configured to build with warnings enabled, run correctness tests, run a bounded smoke benchmark, capture runner/compiler environment metadata, and execute the 100,000-record CSV workload on pushes and pull requests. The verified CI run is [Run #30 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48724672317) for commit [2543ed3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/2543ed317a48355058453f13e4ba5acf05ac4d85). See [Test Evidence](docs/TEST_EVIDENCE.md) and the [Week 1 evidence index](evidence/week-1/README.md).
+GitHub Actions is configured to build with warnings enabled, run correctness tests, run a bounded smoke benchmark, capture runner/compiler environment metadata, and execute the 100,000-record CSV workload on pushes and pull requests. The latest verified CI run is [run 51095445720 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095445720), which passed the build, correctness tests, bounded benchmark, environment capture, and 100,000-record workload. See [Week 3 evidence](evidence/week-3/README.md) and the [Week 3 workload analysis](docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md).
 
 This CI result is not a substitute for local Windows verification or the full benchmark matrix.
 
