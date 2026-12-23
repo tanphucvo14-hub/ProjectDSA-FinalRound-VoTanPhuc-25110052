@@ -5,7 +5,7 @@
 **Student ID:** 25110052  
 **Course:** Data Structures and Algorithms  
 **Reporting period:** Week 3  
-**Actual working time:** [Enter the actual hours personally spent; do not estimate or copy CI runtime.]
+**Actual working time: 10 hours
 
 ## 1. Work completed
 
