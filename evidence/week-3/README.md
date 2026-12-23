@@ -8,7 +8,7 @@ The Week 2 480-trial artifact is available from [GitHub Actions run 50226587513]
 
 ## 2. Week 3 three-seed record workload
 
-<badge>Verified CI artifact</badge>
+**Verified CI artifact**
 
 - Workflow: [run 51101826479](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479)
 - Artifact: [week3-record-workload — 17566630108](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479/artifacts/17566630108)
