@@ -1,10 +1,10 @@
 # Week 3 — 100,000-Record CSV Workload Results
 
-**Latest workflow:** [CI run 51101826479](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479)  
-**Commit tested:** [293c472](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/293c4720aae9401524cc377d7ee57887e1a590a0)  
-**Artifact:** [week3-record-workload, artifact 17566630108](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479/artifacts/17566630108)  
-**Artifact generated:** 22 December 2026, 15:54:06 UTC  
-**Status:** Three-seed CI workload completed successfully: 27 measurements (3 algorithms × 3 seeds × 3 repetitions), all validated.
+**Hosted CI workflow:** [run 51101826479](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479)  
+**CI commit tested:** [293c472](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/293c4720aae9401524cc377d7ee57887e1a590a0)  
+**CI artifact:** [week3-record-workload, artifact 17566630108](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479/artifacts/17566630108)  
+**Local Windows evidence:** [evidence/week-3/windows/](../evidence/week-3/windows/)  
+**Status:** Hosted three-seed CI workload and local Windows workload both completed and validated. Their measurements are reported separately.
 
 ## 1. Workload design
 
@@ -19,32 +19,21 @@ The logical sort key is `(timestamp_ms ASC, id ASC)`. Since timestamp is derived
 
 **Implementation detail:** this is an *indirect record sort*. The full records are stored in an ID-indexed table; the existing integer sorting algorithms reorder an array of record IDs; the program then writes the associated full records in that order. It does not claim that the algorithms move full record structs themselves.
 
-The 100,000-record run compares Quick Sort, Merge Sort, and Heap Sort. Insertion, Selection, and Bubble Sort are not run at this scale because their quadratic growth would make the experiment disproportionately expensive; they remain covered by the bounded six-algorithm benchmark.
+The 100,000-record workload compares Quick Sort, Merge Sort, and Heap Sort. Insertion, Selection, and Bubble Sort are not run at this scale because their quadratic growth would make the experiment disproportionately expensive; they remain covered by the bounded six-algorithm benchmark.
 
-**Dataset qualification:** these are programmatically generated synthetic records, not a downloaded real-world dataset and not a third-party openly licensed dataset. The experiment demonstrates CSV parsing, indirect key sorting, validation, serialization, and resource measurement. If the official rubric strictly requires a real or openly licensed dataset, that part remains incomplete and must be addressed with a documented dataset source and license; do not describe this synthetic workload as real-world data.
+**Dataset qualification:** these are programmatically generated synthetic records, not a downloaded real-world dataset and not a third-party openly licensed dataset. The experiment demonstrates CSV parsing, indirect key sorting, validation, serialization, and resource measurement. If the official rubric strictly requires a real or openly licensed dataset, that part remains incomplete and must be addressed with a documented dataset source and license.
 
-## 2. Validation and data volume
+## 2. Hosted-CI validation and data volume
 
-The latest CI artifact contains:
+The latest CI artifact contains three deterministic shuffled input CSV files (seeds `20261222`, `20261223`, and `20261224`), 27 sorted output CSVs (3 algorithms × 3 seeds × 3 repetitions), 27 raw measurement rows, three per-seed summary files, and an environment snapshot.
 
-- Three deterministic shuffled input CSV files (seeds `20261222`, `20261223`, and `20261224`), each with 100,000 records.
-- 27 sorted output CSVs: 3 algorithms × 3 seeds × 3 repetitions.
-- Three per-seed raw measurement files (9 rows each) and three per-seed summary files.
-- Every raw measurement row reports `validated=true`.
+All 27 raw measurements report `validated=true`. Independent inspection confirmed that each output contains exactly 100,000 rows, 100,000 unique IDs, the expected ascending ID order (equivalent to timestamp then ID order), and the same complete record tuples as its corresponding input dataset. Each input/output CSV is 2,577,823 bytes.
 
-Independent inspection of all 27 output files confirmed that each contains exactly 100,000 rows, 100,000 unique IDs, the expected ascending ID order (equivalent to timestamp then ID order), and the same complete record tuples as its corresponding input dataset. Each input/output CSV is 2,577,823 bytes.
+Per CI trial, reported logical file volume is 2,577,823 bytes read and 2,577,823 bytes written, 5,155,646 bytes total. These are logical CSV file sizes, not physical disk-I/O counters.
 
-Per trial, reported logical file volume is:
+## 3. Hosted-CI three-seed measured results
 
-- Read: 2,577,823 bytes.
-- Written: 2,577,823 bytes.
-- Total logical file bytes: 5,155,646 bytes.
-
-These are file sizes processed by the program, not operating-system physical disk-I/O counters.
-
-## 3. Three-seed measured results
-
-The table below pools all nine repetitions per algorithm across the three seeds. Times are medians in milliseconds, calculated from the 9 raw rows per algorithm rather than by averaging per-seed medians.
+The following table pools all nine repetitions per algorithm across three seeds. Times are medians in milliseconds, calculated from the nine raw rows per algorithm.
 
 | Algorithm | Median read | Median sort | Median write | Median total | Min total | Max total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -60,41 +49,67 @@ Per-seed median total wall-clock times (ms):
 | 20261223 | 35.633 | 38.972 | 34.448 |
 | 20261224 | 33.999 | 33.438 | 37.901 |
 
-Quick Sort has the lowest pooled median sort-phase time in this run (6.778 ms), followed by Merge Sort (7.369 ms) and Heap Sort (8.202 ms). The pooled median total times are close: 35.353 ms for Quick, 35.820 ms for Heap, and 36.675 ms for Merge. The per-seed total-time ordering changes, so these results do not establish a universal winner. The observed differences are preliminary and specific to this generated workload and CI environment.
+Quick Sort has the lowest pooled median sort-phase time in this CI run. The per-seed total-time ordering changes, so these results do not establish a universal winner. File reading, parsing, allocation, validation, and writing contribute materially to end-to-end time.
 
-Total-time ranking is not a pure algorithm ranking. File reading, parsing, memory allocation, validation, and writing materially contribute to end-to-end time. The sort-phase median is the more direct comparison of the sorting stage, but it still reflects this implementation and runner.
+## 4. Local Windows / MSYS2 reproduction
 
-## 4. Wall-clock, memory, and I/O measurement definitions
+The student ran the project from the extracted repository ZIP on Windows PowerShell.
+
+**Build and tests**
+
+- Compiler: GCC 15.2.0 (Rev13, MSYS2 project).
+- Build flags: `-std=c11 -O2 -Wall -Wextra -Wpedantic`, include path `-Isrc`, Windows library `-lpsapi`.
+- GNU Make was not available in the PowerShell PATH, so the equivalent GCC compile command was run directly.
+- Automated tests: **10/10 test groups passed across six algorithms**.
+- No screenshot is included; the observed terminal output was supplied as text.
+
+**Workload command**
+
+```powershell
+.\sorting_lab.exe --record-workload results/log-records-100k.csv results/week3-record-workload 100000 3
+```
+
+- Input: 100,000 generated records, seed `20261222`, 2,677,824 bytes.
+- Repetitions: three each for Quick, Merge, and Heap Sort.
+- Program validation: all nine raw rows report `validated=true`.
+- Independent PowerShell validation: **9/9 output files passed**. Each had exactly 100,000 rows and 100,000 unique IDs; each record's `timestamp_ms`, `severity`, and `message` matched the input record with the same ID; sort order `timestamp_ms ASC, id ASC` was verified.
+
+The raw and summary measurements and independent validation results are committed under [evidence/week-3/windows/](../evidence/week-3/windows/).
+
+### Local Windows results
+
+| Algorithm | Median read (ms) | Median sort (ms) | Median write (ms) | Median total (ms) | Min total (ms) | Max total (ms) | Process peak RSS (KB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Quick Sort | 94.6310 | 8.6411 | 43.5511 | 147.1279 | 143.3741 | 150.8308 | 11,040 |
+| Merge Sort | 94.8102 | 8.7409 | 44.2065 | 148.2127 | 147.1955 | 148.7403 | 11,556 |
+| Heap Sort | 96.0758 | 9.6415 | 44.0431 | 152.5881 | 148.3350 | 153.9031 | 11,560 |
+
+Quick Sort had the lowest median sort and total time in this particular local run. The differences are small and specific to this machine, generated workload, and three repetitions; they do not establish a universal ranking. These Windows measurements must not be pooled with hosted Linux measurements because the operating systems, hardware, runtime, and measurement environments differ.
+
+The maximum process high-water RSS was 11,560 KB. Each summary row reports a process-lifetime high-water mark observed during sequential algorithm runs; it is not an isolated per-algorithm peak-memory measurement. Input and output sizes were each 2,677,824 bytes, giving 5,355,648 logical CSV bytes per trial. These are file sizes, not physical disk traffic.
+
+## 5. Measurement definitions and limitations
 
 - Wall-clock timing uses `CLOCK_MONOTONIC` on Linux and Query Performance Counter on Windows.
 - `read_wall_ms`, `sort_wall_ms`, and `write_wall_ms` are separately timed phases.
 - `total_wall_ms` includes per-trial allocation, reading/parsing, sorting, validation, and output writing. It excludes initial input generation and final summary-file writing.
 - `input_bytes` and `output_bytes` are CSV file sizes; `total_io_bytes` is their sum. They are logical bytes processed, not physical disk traffic.
-- `process_peak_rss_kb` is the process high-water resident set size (Linux `ru_maxrss`; Windows peak working set). The three algorithms run sequentially in one process, so this is a process-lifetime high-water mark and **must not be compared as an isolated per-algorithm memory measurement**.
-- `algorithm_aux_heap_bytes` reports the algorithm-owned heap buffer: Merge Sort allocates 400,000 bytes for its temporary integer array at 100,000 records; Quick Sort and Heap Sort allocate no auxiliary heap buffer in these implementations. This excludes recursion stack, shared workload arrays, allocator metadata, and runtime/library overhead; it is not total memory use.
+- `process_peak_rss_kb` is the process high-water resident set size. Since algorithms run sequentially in one process, it cannot be attributed to an individual algorithm.
+- The CI artifact's `algorithm_aux_heap_bytes` reports algorithm-owned heap buffers only; it is not total memory use.
 
-The maximum process high-water RSS observed across the latest artifact was 10,148 KB (about 9.9 MiB). This process-wide value cannot be attributed to one algorithm.
+**Hosted CI environment:** GitHub-hosted Linux `ubuntu-latest`, AMD EPYC 9V45, 4 vCPUs, 15 GiB RAM, GCC 15.2.0, flags `-std=c11 -O2 -Wall -Wextra -Wpedantic`.
 
-Environment captured in the artifact on 22 December 2026 at 15:54:03 UTC:
+**Local Windows environment:** Windows PowerShell and GCC 15.2.0 from MSYS2. The exact CPU model and Windows build number were not captured in the supplied terminal output, so they are intentionally not asserted here.
 
-- Runner: GitHub-hosted Linux `ubuntu-latest`, x86_64; kernel `7.0.0-1024-azure`.
-- CPU: AMD EPYC 9V45, 4 virtual CPUs.
-- Memory: 15 GiB total; 14 GiB available at capture time.
-- Compiler: GCC 15.2.0.
-- Build flags: `-std=c11 -O2 -Wall -Wextra -Wpedantic`.
+## 6. Limitations and next steps
 
-This is hosted-CI evidence, not a measurement from the student's own computer. The artifact contains `environment.txt` with the runner snapshot.
-
-## 5. Limitations and next steps
-
-1. Reproduce the three-seed workload on the student's local Windows/MinGW environment and preserve terminal output and environment details.
+1. Confirm whether the rubric accepts a synthetic log-like workload. If it explicitly requires a real or openly licensed dataset, add one with documented provenance and license.
 2. For actual per-algorithm peak RSS, isolate each algorithm in its own process or use a documented per-run measurement method. Do not present cumulative process high-water RSS as per-algorithm memory.
-3. If the official rubric requires physical I/O counters, add platform-specific counters; current byte totals represent logical CSV file sizes.
-4. Confirm whether the rubric accepts a synthetic log-like workload. If it explicitly requires a real or openly licensed dataset, add one with documented provenance and license before claiming R5 is fully satisfied.
-5. The selected Musser paper's empirical comparison remains contextual; this project does not implement Introsort or replicate the paper's historical experiment.
-6. Retain raw artifact files unchanged and base future claims on reproducible runs.
+3. If the rubric requires physical I/O counters, add platform-specific counters; current byte totals represent logical CSV file sizes.
+4. The selected Musser paper's empirical comparison remains contextual; this project does not implement Introsort or replicate the paper's historical experiment.
+5. Retain raw measurements unchanged and base future claims on reproducible runs.
 
-## 6. Reproduction
+## 7. Hosted-CI reproduction
 
 From the repository root:
 
@@ -105,5 +120,3 @@ make record-workload
 ```
 
 The CI workflow runs 100,000 records for Quick, Merge, and Heap Sort with three deterministic seeds and three repetitions per algorithm/seed. It uploads raw metrics, summaries, generated input/output CSVs, and environment details as an artifact.
-
-The student should review the C implementation, explain indirect sorting and measurement boundaries, and verify the local environment before using these results in the course report.
