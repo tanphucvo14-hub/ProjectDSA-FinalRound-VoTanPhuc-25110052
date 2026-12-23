@@ -1,0 +1,27 @@
+Windows Record Workload Validation
+Date: 2026-12-23
+Platform: Windows PowerShell
+Compiler: GCC 15.2.0 (MSYS2, Rev13)
+Build flags: -std=c11 -O2 -Wall -Wextra -Wpedantic
+Input: results/log-records-100k.csv
+Input size: 2,677,824 bytes
+Records per output: 100,000
+Seed: 20261222
+Algorithms: Quick, Merge, Heap
+Repetitions: 3 per algorithm
+Output files independently checked: 9
+Passed: 9
+Failed: 0
+
+Independent validation criteria:
+- Exactly 100,000 rows per output
+- Unique record IDs
+- No unknown or missing IDs
+- Each output record's timestamp_ms, severity, and message match the input record with the same ID
+- timestamp_ms is ascending
+- id is ascending when timestamps are equal
+
+The C program's own raw metrics also report validated=true for all nine runs.
+PowerShell's independent verification passed all nine output files.
+
+Result: PASS (9/9)
