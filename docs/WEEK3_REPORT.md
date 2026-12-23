@@ -83,12 +83,31 @@ The Windows `process_peak_rss_kb` value is a process-lifetime high-water mark ac
 
 ## 2. Commit and workflow evidence
 
+The following commits provide a traceable record of the Week 3 implementation, experiments, and evidence updates. Commit identifiers are formatted as Markdown links.
+
+### Core implementation and hosted experiments
+
 - [81cd67e](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/81cd67e13947ce0341fea20e52595db107b63977) — add evidence-based Week 2 benchmark analysis.
 - [1c0287c](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/1c0287caa909216b788246b5e3d2268abe353521) — implement reproducible CSV record workload and resource metrics.
 - [4547b2d](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/4547b2d277372abd31caa8f626482ddf0dd7349d) — run and preserve the 100,000-record workload in CI.
 - [0392178](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/039217893c2b268d2ff6b576927d517c569305a9) — capture compiler and runner environment.
 - [683d774](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/683d774f17e89c18dcff0f78420c39a64bf372ce) — finalize initial workload analysis and record-preservation evidence.
-- [293c472](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/293c4720aae9401524cc377d7ee57887e1a590a0) — latest three-seed workload and CI update.
+- [293c472](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/293c4720aae9401524cc377d7ee57887e1a590a0) — update the three-seed workload and CI experiment.
+
+### Local Windows verification and evidence
+
+- [214e2e0](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/214e2e02c331c6f12ba6b13b5f183925714ca4d6) — add Windows raw workload measurements.
+- [bdd3152](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/bdd3152f534a0f9a5f0ce7542ea47740681143e4) — add Windows summary metrics.
+- [073454e](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/073454e530606e8f73cf06e93777bf9152811d8b) — add per-output independent validation results.
+- [1e9b11e](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/1e9b11e801762c9857cf5e61b430f0d75e0e7296) — add the Windows validation report.
+- [6356909](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/6356909d5b3f450355131305f8a2ff4a733c2136) — document the Windows workload analysis separately from Linux CI.
+- [67d831f](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/67d831f752b2814fb0b1a24aa4699c6e7f3346a7) — disclose local Windows verification and evidence documentation.
+- [e708651](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/e708651ec1957a6981015ab5e31cb4fcdf9b133e) — mark local Windows Week 3 workload verification complete.
+
+GitHub Actions evidence:
+- [Build and test run](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479)
+- [100,000-record workload artifact](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479/artifacts/17566630108)
+
 
 ## 3. Self-review and remaining limitations
 
