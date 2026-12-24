@@ -59,7 +59,7 @@ Runner environment: GitHub-hosted Linux `ubuntu-latest`, AMD EPYC 9V45, 4 vCPUs,
 
 ### 1.4 Previous local Windows / MSYS2 verification (pre-15-column source)
 
-The student downloaded and extracted the repository ZIP, compiled the project locally with GCC 15.2.0 (MSYS2) and the Windows `-lpsapi` library, then ran the automated test suite.
+The student downloaded and extracted the revised repository ZIP, compiled the project locally with GCC 15.2.0 (MSYS2) and the Windows `-lpsapi` library, then ran the automated test suite.
 
 - Unit tests: **10/10 test groups passed across six sorting algorithms**.
 - Workload command: `sorting_lab.exe --record-workload results/log-records-100k.csv results/week3-record-workload 100000 3`.
@@ -95,15 +95,37 @@ Pooled medians across nine hosted Linux measurements per algorithm:
 | Merge Sort | 19.9663 | 7.2602 | 9.8609 | 37.7524 | 1,536,231 | 3,337,856 |
 | Heap Sort | 19.9252 | 8.6003 | 9.8757 | 38.9297 | 3,019,651 | 4,725,297 |
 
-These are hosted Linux results and must not be mixed with the earlier Windows measurements. The previously committed Windows raw CSVs were produced by the old 14-column source; a new local Windows run on the revised source is still required before replacing that evidence.
+These are hosted Linux results and must not be mixed with the earlier Windows measurements. The previously committed Windows raw CSVs were produced by the old 14-column source; the new local Windows rerun is recorded below and must replace the old Windows evidence after independent output validation.
+
+
+### 1.6 Revised local Windows workload (15-column source, 24 December 2026)
+
+The student rebuilt and ran the revised source locally on Windows using the same generated 100,000-record input seed, `20261222`, with five repetitions each for Quick, Merge, and Heap Sort.
+
+- Unit tests: **10/10 test groups passed across six algorithms**.
+- Workload: **100,000 records × 5 repetitions × 3 algorithms = 15 measurements**.
+- Input file: `results/log-records-100k.csv`, 2,677,824 bytes.
+- Raw CSV: `results/week3-final-15col.raw.csv`.
+- Summary CSV: `results/week3-final-15col.summary.csv`.
+- PowerShell raw-file inspection: **15 columns, 15 measurements, zero invalid rows**, and both `comparisons` and `moves` fields present.
+- Generated output files: 15 (five each for Quick, Merge, and Heap Sort), each reported as 2,677,824 bytes.
+- Independent validation of all 15 output files: **pending** until the per-file validation script has been run and its results reviewed.
+
+Local Windows summary medians:
+
+| Algorithm | Median total time (ms) |
+|---|---:|
+| Quick Sort | 147.8251 |
+| Merge Sort | 148.9185 |
+| Heap Sort | 151.6151 |
+
+These measurements belong to the local Windows environment and must not be pooled with hosted Linux CI results. The raw and summary CSVs have been generated locally but are not yet represented by committed Windows evidence in the repository. The student must preserve the generated raw files unchanged and add the validation evidence only after the independent checks pass.
 
 ## 2. Explanation of the Week 3 commit timeline
 
-The work was not started on 22 December. During Week 3, I worked on the project on my personal laptop, including source-code development, debugging, local compilation, testing, workload execution, and reviewing the generated results. However, I did not consistently commit and push each completed part while working. I accumulated several changes locally and uploaded them to GitHub in batches on 22–23 December.
+I worked on the project locally on my personal laptop on 21, 22, and 23 December 2026. I did not commit and push each completed part consistently. In particular, I worked locally on 21 December but did not create a corresponding GitHub commit that day; I then pushed accumulated changes in concentrated batches on 22–23 December. The GitHub timestamps therefore show when changes were committed and pushed, not the complete timeline of local work.
 
-Therefore, the GitHub timestamps show when changes were committed and pushed, not the full start-to-finish timeline of the work performed on my laptop. I understand that this does not satisfy the course expectation that the repository should let the instructor monitor progress continuously. I also failed to explain this commit pattern in the original Week 3 report, even though I had received feedback about it in Week 2. That omission was my responsibility.
-
-I do not claim that the Git history proves daily progress, and I will not alter timestamps or reconstruct unsupported daily activity. For Week 4, I will divide the work into daily deliverables and push meaningful, verified changes as they are completed. The day-by-day plan is recorded in [WEEK4_EXECUTION_PLAN.md](WEEK4_EXECUTION_PLAN.md).
+I acknowledge that this prevented the lecturer from monitoring progress continuously. I also did not respond promptly and clearly to the lecturer's earlier Week 2 feedback, and I did not demonstrate the requested improvement before the Week 3 submission. I should have communicated the situation and corrected my workflow earlier. This was my responsibility. I will not alter timestamps, invent daily activities, or infer working hours from GitHub history. For Week 4, I will use daily deliverables and push meaningful, verified changes as they are completed. The dated plan is in [WEEK4_EXECUTION_PLAN.md](WEEK4_EXECUTION_PLAN.md). The day-by-day plan is recorded in [WEEK4_EXECUTION_PLAN.md](WEEK4_EXECUTION_PLAN.md).
 
 ## 3. Commit and workflow evidence
 
@@ -139,7 +161,7 @@ GitHub Actions evidence:
 2. The record sort is indirect: the algorithms sort record IDs, not complete record structs in-place.
 3. Process peak RSS is a cumulative process high-water mark and cannot be used to rank per-algorithm memory use.
 4. I/O metrics count logical CSV file bytes, not physical disk operations.
-5. Local Windows/MinGW build, unit tests, and the earlier workload were completed, but those Windows raw CSVs predate the 15-column correction and must be regenerated from the revised source before resubmission. The updated hosted CI workload has passed.
+5. The earlier Windows evidence used the 14-column source and must not be presented as the revised local run. A new Windows run on 24 December used the 15-column source and produced 15 raw measurements and 15 output files; independent per-file validation is still pending. The updated hosted CI workload has passed.
 6. The latest hosted CI workload has three seeds and three repetitions per seed (nine measurements per algorithm when pooled). The new local Windows run should use at least five repetitions per algorithm. These results do not establish universal performance claims.
 7. The selected Musser paper is used for context; the current implementation is not Introsort and does not reproduce the paper's experiment.
 8. The local Windows evidence is based on terminal text supplied by the student; no screenshot or unobserved hardware details are claimed.
@@ -156,4 +178,4 @@ The AI Usage Log discloses assistance with benchmark analysis, workload implemen
 
 ## 6. AI usage disclosure
 
-ChatGPT assisted with analysis of the Week 2 benchmark artifact, design and implementation of the Week 3 record workload, CI integration, artifact inspection, calculations, and documentation. The student ran the local Windows build, tests, and workload and supplied the resulting terminal output; ChatGPT assisted with organizing and documenting the reported evidence. The student is responsible for reviewing the source code, understanding the experiments, and ensuring submitted explanations reflect their own understanding.
+ChatGPT assisted with analysis of the Week 2 benchmark artifact, design and implementation of the Week 3 record workload, CI integration, artifact inspection, calculations, and documentation. The student ran the local Windows build, tests, and revised 100,000-record workload and supplied the resulting terminal output; ChatGPT assisted with organizing the validation procedure and documenting the reported evidence. The independent 15-file validation is not claimed as complete until its output is reviewed. The student is responsible for reviewing the source code, understanding the experiments, and ensuring submitted explanations reflect their own understanding.
