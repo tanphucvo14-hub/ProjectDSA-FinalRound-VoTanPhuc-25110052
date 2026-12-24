@@ -57,7 +57,7 @@ The maximum process high-water RSS was 10,148 KB. This is a process-lifetime pea
 
 Runner environment: GitHub-hosted Linux `ubuntu-latest`, AMD EPYC 9V45, 4 vCPUs, 15 GiB RAM, GCC 15.2.0, flags `-std=c11 -O2 -Wall -Wextra -Wpedantic`.
 
-### 1.4 Local Windows / MSYS2 verification
+### 1.4 Previous local Windows / MSYS2 verification (pre-15-column source)
 
 The student downloaded and extracted the repository ZIP, compiled the project locally with GCC 15.2.0 (MSYS2) and the Windows `-lpsapi` library, then ran the automated test suite.
 
@@ -80,6 +80,22 @@ Local Windows median results:
 Quick Sort had the lowest median sort and total time in this particular Windows run. The differences are small and specific to this machine, generated workload, and three repetitions; they do not establish a universal ranking. Windows results are reported separately from Linux CI results and must not be pooled with them.
 
 The Windows `process_peak_rss_kb` value is a process-lifetime high-water mark across sequential runs, not isolated per-algorithm memory. The byte counts are logical CSV file sizes, not physical disk-I/O counters. The local terminal output was supplied as text; no screenshot is claimed or included.
+
+### 1.5 Revised 15-column workload CSV and hosted CI verification
+
+The raw workload writer was updated to export the `comparisons` and `moves` counters already returned by `SortStats`. The revised raw CSV has exactly 15 columns. See [commit 45ecb1a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/45ecb1ad6857779a358a65a111ccf6ecf4e893db).
+
+The revised source passed [GitHub Actions run #126](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51549969109). The [CI artifact](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51549969109/artifacts/17752648772) contains 27 raw measurements across three seeds, three algorithms, and three repetitions per seed. All 27 rows have 15 fields and report `validated=true`; all 27 generated outputs passed independent checks for 100,000 rows, unique IDs, ascending IDs, and exact record preservation. The raw CSVs are committed in [evidence/week-3/ci/](../evidence/week-3/ci/).
+
+Pooled medians across nine hosted Linux measurements per algorithm:
+
+| Algorithm | Median read (ms) | Median sort (ms) | Median write (ms) | Median total (ms) | Median comparisons | Median moves |
+|---|---:|---:|---:|---:|---:|---:|
+| Quick Sort | 21.4810 | 7.4069 | 9.8378 | 39.0835 | 2,880,871 | 4,413,873 |
+| Merge Sort | 19.9663 | 7.2602 | 9.8609 | 37.7524 | 1,536,231 | 3,337,856 |
+| Heap Sort | 19.9252 | 8.6003 | 9.8757 | 38.9297 | 3,019,651 | 4,725,297 |
+
+These are hosted Linux results and must not be mixed with the earlier Windows measurements. The previously committed Windows raw CSVs were produced by the old 14-column source; a new local Windows run on the revised source is still required before replacing that evidence.
 
 ## 2. Explanation of the Week 3 commit timeline
 
@@ -123,8 +139,8 @@ GitHub Actions evidence:
 2. The record sort is indirect: the algorithms sort record IDs, not complete record structs in-place.
 3. Process peak RSS is a cumulative process high-water mark and cannot be used to rank per-algorithm memory use.
 4. I/O metrics count logical CSV file bytes, not physical disk operations.
-5. Local Windows/MinGW build, unit tests, 100,000-record workload, and independent output validation have now been completed and documented separately from hosted Linux CI.
-6. Three seeds and three repetitions provide preliminary evidence, not universal performance claims.
+5. Local Windows/MinGW build, unit tests, and the earlier workload were completed, but those Windows raw CSVs predate the 15-column correction and must be regenerated from the revised source before resubmission. The updated hosted CI workload has passed.
+6. The latest hosted CI workload has three seeds and three repetitions per seed (nine measurements per algorithm when pooled). The new local Windows run should use at least five repetitions per algorithm. These results do not establish universal performance claims.
 7. The selected Musser paper is used for context; the current implementation is not Introsort and does not reproduce the paper's experiment.
 8. The local Windows evidence is based on terminal text supplied by the student; no screenshot or unobserved hardware details are claimed.
 
