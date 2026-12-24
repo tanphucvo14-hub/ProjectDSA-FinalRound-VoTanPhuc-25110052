@@ -81,7 +81,15 @@ Quick Sort had the lowest median sort and total time in this particular Windows 
 
 The Windows `process_peak_rss_kb` value is a process-lifetime high-water mark across sequential runs, not isolated per-algorithm memory. The byte counts are logical CSV file sizes, not physical disk-I/O counters. The local terminal output was supplied as text; no screenshot is claimed or included.
 
-## 2. Commit and workflow evidence
+## 2. Explanation of the Week 3 commit timeline
+
+The work was not started on 22 December. During Week 3, I worked on the project on my personal laptop, including source-code development, debugging, local compilation, testing, workload execution, and reviewing the generated results. However, I did not consistently commit and push each completed part while working. I accumulated several changes locally and uploaded them to GitHub in batches on 22–23 December.
+
+Therefore, the GitHub timestamps show when changes were committed and pushed, not the full start-to-finish timeline of the work performed on my laptop. I understand that this does not satisfy the course expectation that the repository should let the instructor monitor progress continuously. I also failed to explain this commit pattern in the original Week 3 report, even though I had received feedback about it in Week 2. That omission was my responsibility.
+
+I do not claim that the Git history proves daily progress, and I will not alter timestamps or reconstruct unsupported daily activity. For Week 4, I will divide the work into daily deliverables and push meaningful, verified changes as they are completed. The day-by-day plan is recorded in [WEEK4_EXECUTION_PLAN.md](WEEK4_EXECUTION_PLAN.md).
+
+## 3. Commit and workflow evidence
 
 The following commits provide a traceable record of the Week 3 implementation, experiments, and evidence updates. Commit identifiers are formatted as Markdown links.
 
@@ -109,7 +117,7 @@ GitHub Actions evidence:
 - [100,000-record workload artifact](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51101826479/artifacts/17566630108)
 
 
-## 3. Self-review and remaining limitations
+## 4. Self-review and remaining limitations
 
 1. The workload currently uses generated synthetic records. Confirm whether this satisfies the official rubric; if a real/openly licensed dataset is mandatory, add one and document its source and license.
 2. The record sort is indirect: the algorithms sort record IDs, not complete record structs in-place.
@@ -122,7 +130,7 @@ GitHub Actions evidence:
 
 The AI Usage Log discloses assistance with benchmark analysis, workload implementation, CI integration, artifact inspection, and documentation. The student is responsible for reviewing the implementation and being able to explain and defend these design choices.
 
-## 4. Plan for Week 4
+## 5. Plan for Week 4
 
 1. Confirm the exact dataset requirement in the official rubric; if required, use a real/openly licensed dataset with documented provenance.
 2. Improve memory measurement by isolating algorithms or using a documented per-run peak-memory method.
@@ -130,6 +138,6 @@ The AI Usage Log discloses assistance with benchmark analysis, workload implemen
 4. Finalize empirical analysis, requirement traceability, test evidence, and oral-defense notes.
 5. Continue making meaningful commits throughout the week.
 
-## 5. AI usage disclosure
+## 6. AI usage disclosure
 
 ChatGPT assisted with analysis of the Week 2 benchmark artifact, design and implementation of the Week 3 record workload, CI integration, artifact inspection, calculations, and documentation. The student ran the local Windows build, tests, and workload and supplied the resulting terminal output; ChatGPT assisted with organizing and documenting the reported evidence. The student is responsible for reviewing the source code, understanding the experiments, and ensuring submitted explanations reflect their own understanding.
