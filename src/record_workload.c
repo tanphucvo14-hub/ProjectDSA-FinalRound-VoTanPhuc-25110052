@@ -269,7 +269,7 @@ int runRecordWorkload(const char *input_path, const char *output_prefix,
         return 1;
     }
 
-    fprintf(raw, "algorithm,run,records,seed,read_wall_ms,sort_wall_ms,write_wall_ms,total_wall_ms,input_bytes,output_bytes,total_io_bytes,process_peak_rss_kb,algorithm_aux_heap_bytes,validated\n");
+    fprintf(raw, "algorithm,run,records,seed,read_wall_ms,sort_wall_ms,write_wall_ms,total_wall_ms,input_bytes,output_bytes,total_io_bytes,process_peak_rss_kb,comparisons,moves,validated\n");
     fprintf(summary, "algorithm,records,runs,median_total_wall_ms,min_total_wall_ms,max_total_wall_ms,median_read_wall_ms,median_sort_wall_ms,median_write_wall_ms,process_peak_rss_kb,algorithm_aux_heap_bytes,input_bytes,median_output_bytes,validated\n");
 
     double *total_times = (double *)malloc((size_t)repetitions * sizeof(double));
@@ -375,14 +375,11 @@ int runRecordWorkload(const char *input_path, const char *output_prefix,
             if (run == 1 || total_ms < min_total) min_total = total_ms;
             if (run == 1 || total_ms > max_total) max_total = total_ms;
 
-            size_t algorithm_aux_heap_bytes =
-                strcmp(record_algorithms[a].name, "Merge") == 0
-                    ? (size_t)record_count * sizeof(int) : 0U;
-            fprintf(raw, "%s,%d,%d,%u,%.6f,%.6f,%.6f,%.6f,%lld,%lld,%lld,%ld,%zu,true\n",
+            fprintf(raw, "%s,%d,%d,%u,%.6f,%.6f,%.6f,%.6f,%lld,%lld,%lld,%ld,%llu,%llu,true\n",
                     record_algorithms[a].name, run, record_count, seed,
                     read_ms, sort_ms, write_ms, total_ms, input_bytes,
                     output_bytes, input_bytes + output_bytes, current_peak,
-                    algorithm_aux_heap_bytes);
+                    stats.comparisons, stats.moves);
 
             free(records); free(keys); free(seen);
         }
