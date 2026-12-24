@@ -20,6 +20,17 @@ The run is independently accessible from the GitHub Actions link above. A concis
 
 **Scope limitation:** this CI run verifies compilation, the automated correctness-test command, and a bounded smoke benchmark. It does not prove that the complete 480-trial benchmark, the 100,000-record real-world workload, peak-memory measurement, or local Windows verification has been completed.
 
+## Latest Week 3 15-column workload CI verification
+
+- **Workflow run:** [Run #126 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51549969109)
+- **Tested commit:** [45ecb1a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/45ecb1ad6857779a358a65a111ccf6ecf4e893db)
+- **Artifact:** [week3-record-workload — 17752648772](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51549969109/artifacts/17752648772)
+- **Build/tests:** build with warnings, correctness tests, and bounded smoke benchmark passed; the 100,000-record workload and artifact upload succeeded.
+- **Raw CSV:** three seeds, three algorithms, three repetitions per seed; 27 rows total, exactly 15 fields per row, including `comparisons` and `moves`.
+- **Output validation:** 27/27 outputs independently checked for 100,000 rows, unique IDs, ascending IDs, and exact record preservation.
+
+The committed raw files are in [evidence/week-3/ci/](../evidence/week-3/ci/). This is hosted Linux evidence. The student's Windows environment must still rerun the revised source before local Windows evidence is updated.
+
 ## Local Windows verification
 
 The GitHub Actions result does not replace testing on the student's Windows machine. Run these commands in PowerShell from the repository root:

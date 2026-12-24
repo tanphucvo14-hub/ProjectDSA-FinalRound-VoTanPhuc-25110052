@@ -31,7 +31,7 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Four input types × four sizes | Safe matrix completed: 96 summary groups and 480 raw trials in Week 2 |
 | At least five trials; median/min/max | Five repetitions per cell; raw and summary CSV artifact preserved |
 | Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; interpretation pending student review |
-| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Implemented and CI-verified for Quick, Merge, and Heap; local replication and isolated per-algorithm peak-memory measurement remain |
+| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Revised 15-column raw CSV exports timings, process peak RSS, logical I/O, comparisons, and moves; hosted CI run #126 passed. Local Windows rerun on revised source remains required; dataset is synthetic and RSS is process-wide |
 | Complexity and Knuth comparison | Theoretical analysis drafted; measured comparison pending |
 | Ranking reversal analysis | Initial Quick-vs-Merge reversal identified at n=1,000; see Week 3 benchmark analysis |
 
@@ -46,6 +46,9 @@ Required written deliverables:
 - Week 2 verification evidence: [evidence/week-2/README.md](evidence/week-2/README.md).
 - Week 3 execution plan: [docs/WEEK3_EXECUTION_PLAN.md](docs/WEEK3_EXECUTION_PLAN.md).
 - Week 3 progress report draft: [docs/WEEK3_REPORT.md](docs/WEEK3_REPORT.md).
+- Week 3 resubmission explanation: [docs/WEEK3_RESUBMISSION.md](docs/WEEK3_RESUBMISSION.md).
+- Day-by-day Week 4 plan: [docs/WEEK4_EXECUTION_PLAN.md](docs/WEEK4_EXECUTION_PLAN.md).
+- Latest 15-column raw CSVs: [evidence/week-3/ci/](evidence/week-3/ci/).
 - Week 3 initial benchmark analysis: [docs/WEEK3_BENCHMARK_ANALYSIS.md](docs/WEEK3_BENCHMARK_ANALYSIS.md).
 - Week 3 evidence index: [evidence/week-3/README.md](evidence/week-3/README.md).
 - Week 3 100,000-record workload analysis: [docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md](docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md).
@@ -170,7 +173,7 @@ Before submission:
 1. Reconcile every row in [Requirement Traceability Matrix](docs/REQUIREMENT%20TRACEABILITY.md) against the official assignment and rubric.
 2. Run and save actual test evidence.
 3. Run the required experiments and preserve raw data.
-4. Repeat the 100,000+ record workload locally; refine per-algorithm peak-memory measurement if required, and distinguish logical file bytes from physical I/O counters.
+4. Repeat the revised 15-column 100,000-record workload locally on Windows with at least five repetitions per algorithm; preserve raw CSV and validation evidence. Refine per-algorithm peak-memory measurement if required, and distinguish logical file bytes from physical I/O counters.
 5. Verify the selected research claim and complete the ranking-reversal analysis.
 6. Complete the report and prepare for the oral/live defense.
 
