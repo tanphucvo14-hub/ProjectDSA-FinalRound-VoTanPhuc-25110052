@@ -1,0 +1,4 @@
+algorithm,records,runs,median_total_wall_ms,min_total_wall_ms,max_total_wall_ms,median_read_wall_ms,median_sort_wall_ms,median_write_wall_ms,process_peak_rss_kb,algorithm_aux_heap_bytes,input_bytes,median_output_bytes,validated
+Quick,100000,5,147.825100,144.572900,185.600300,93.515800,8.483200,42.617300,11168,0,2677824,2677824,true
+Merge,100000,5,148.918500,144.927800,153.869000,96.304700,8.957300,43.086200,11564,400000,2677824,2677824,true
+Heap,100000,5,151.615100,146.550500,152.944800,95.352800,9.683800,44.651600,11564,0,2677824,2677824,true
