@@ -15,7 +15,7 @@ The Week 2 480-trial artifact is available from [GitHub Actions run 50226587513]
 - Schema: exactly 15 columns, including `comparisons` and `moves`.
 - Validation: 27/27 raw rows report `validated=true`; 27/27 outputs passed independent record-preservation checks.
 
-The CI raw CSVs are hosted Linux measurements. The local Windows CSVs below are from the previous 14-column version and must be regenerated from the revised source before resubmission.
+The CI raw CSVs are hosted Linux measurements. The historical Windows CSVs in the section below are from the previous 14-column version and are retained only as historical evidence. A revised local Windows run was completed on 24 December 2026; see section 4A. Its new raw/summary files and independent validation report still need to be committed after output validation.
 
 ## 3. Previous Week 3 three-seed record workload — hosted CI
 
@@ -52,6 +52,21 @@ Local Windows median results:
 | Heap Sort | 9.6415 | 152.5881 | 11,560 |
 
 These are local Windows measurements and must be interpreted separately from hosted Linux CI measurements. The Windows process peak RSS is a process-lifetime high-water mark across sequential algorithm runs, not isolated per-algorithm memory. The input and output byte counts are logical CSV file sizes, not physical disk-I/O counters.
+
+
+## 4A. Revised local Windows run — 24 December 2026 (15-column source)
+
+The student rebuilt the revised source and ran the 100,000-record workload locally on Windows with five repetitions each for Quick, Merge, and Heap Sort.
+
+- Unit tests: 10/10 groups passed across six algorithms.
+- Input: 100,000 generated records, seed `20261222`, 2,677,824 bytes.
+- Raw measurements: 15 rows and exactly 15 columns; `comparisons` and `moves` are present.
+- Program validation: zero raw rows had `validated` other than `true`.
+- Output generation: 15 CSV files were created, five per algorithm; each listed output file was 2,677,824 bytes.
+- Median total wall time: Quick 147.8251 ms; Merge 148.9185 ms; Heap 151.6151 ms.
+- Independent per-file validation: pending. Do not interpret the generated-file count or program validation field as a substitute for independent validation.
+
+The revised local raw and summary CSVs currently exist in the student's local `results/` directory. They have not yet been committed to this evidence folder. Once the 15 outputs pass independent checks, preserve the raw CSV unchanged and add the raw/summary files plus the validation CSV/report here. The terminal output was supplied as text; no screenshot is claimed.
 
 ## 5. Related analysis and report
 
