@@ -5,7 +5,7 @@
 **Student ID:** 25110052  
 **Course:** Data Structures and Algorithms  
 **Reporting period:** Week 3  
-**Actual working time: 10 hours
+**Actual working time:** [enter an accurate total based on your own records; do not infer it from GitHub timestamps]
 
 ## 1. Work completed
 
