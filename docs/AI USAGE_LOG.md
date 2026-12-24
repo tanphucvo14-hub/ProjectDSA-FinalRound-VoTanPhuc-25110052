@@ -31,3 +31,6 @@ This log records AI assistance used during development. The student should revie
 - [ ] Add the dates and tools actually used, if the course policy requires them.
 - [ ] Confirm the final policy interpretation with the course instructions.
 - [ ] Be prepared to explain which work was AI-assisted and how it was validated.
+
+
+| Revised Week 3 Windows rerun and output-validation workflow (2026-12-24) | Assisted with sequencing PowerShell commands, interpreting the revised 15-column raw CSV check, and preparing an independent validation procedure for the 15 generated output files | Student compiled and ran the current source, ran the 10/10 unit-test suite, executed the 100,000-record workload with five repetitions per algorithm, and supplied terminal output. The supplied output confirms 15 raw columns, 15 measurements, zero invalid rows, both operation-counter fields, and 15 generated output files. The independent per-file validation script has been prepared but its execution result has not yet been supplied; do not record the 15 outputs as independently passed until the validation report exists.
