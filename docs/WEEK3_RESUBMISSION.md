@@ -6,11 +6,11 @@
 
 ## 1. Explanation of the Week 3 commit timeline
 
-The work was not started on 22 December. During Week 3, I worked on the project on my personal laptop, including source-code development, debugging, local compilation, testing, workload execution, and reviewing the generated results. However, I did not consistently commit and push each completed part while working. I accumulated several changes locally and uploaded them to GitHub in batches on 22–23 December.
+The work was not started on 22 December. I confirm that I worked on the project locally on my personal laptop on 21, 22, and 23 December 2026. This included development, debugging, compilation, testing, workload execution, and reviewing generated results. However, I did not consistently commit and push each completed part while working. In particular, I worked locally on 21 December but did not create a corresponding GitHub commit that day. I accumulated changes locally and pushed them in concentrated batches on 22–23 December.
 
-Therefore, the GitHub timestamps show when changes were committed and pushed, not the full start-to-finish timeline of the work performed on my laptop. I understand that this does not satisfy the course expectation that the repository should let the instructor monitor progress continuously. I also failed to explain this commit pattern in the original Week 3 report, even though I had received feedback about it in Week 2. That omission was my responsibility.
+Therefore, the GitHub timestamps show when changes were committed and pushed, not the full timeline of local work. I acknowledge that my commit practice did not give the lecturer a continuous view of progress. I also did not respond promptly and clearly to the lecturer's earlier Week 2 feedback, and I did not demonstrate the requested improvement before the Week 3 submission. I should have communicated the situation and corrected my workflow earlier. This was my responsibility.
 
-I do not claim that the Git history proves daily progress, and I will not alter timestamps or reconstruct unsupported daily activity. For Week 4, I will divide the work into daily deliverables and push meaningful, verified changes as they are completed.
+I will not alter commit timestamps or invent a day-by-day history. The dates above describe the working days I can confirm; I am not claiming a specific number of hours or assigning unsupported tasks to individual dates. For Week 4, I will use daily deliverables and push meaningful, verified changes as they are completed.
 
 ## 2. CSV raw-measurement schema correction
 
@@ -36,7 +36,7 @@ The revised raw CSV has exactly these 15 columns:
 
 The previous raw file contained 14 columns and did not export `comparisons` or `moves`, even though the sorting API returns these counters in `SortStats`. The revised raw schema records both counters and retains the timing, memory, I/O, reproducibility, and validation fields. The auxiliary-heap estimate is not included in the raw CSV because it is not a measurement of total peak memory. The summary CSV remains a separate derived file.
 
-**Verification status:** source change committed as [45ecb1a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/45ecb1ad6857779a358a65a111ccf6ecf4e893db). The corresponding CI run and regenerated local Windows CSV must pass before this correction is described as fully verified.
+**Verification status:** source change committed as [45ecb1a](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/45ecb1ad6857779a358a65a111ccf6ecf4e893db). The revised Windows run on 24 December 2026 completed with 100,000 records and five repetitions per algorithm. The raw file was independently inspected in PowerShell and confirmed to have 15 columns, 15 measurements, zero rows with validated other than true, and both comparisons and moves fields. Fifteen output files were generated (five each for Quick, Merge, and Heap Sort). Independent per-file verification of row count, ordering, unique IDs, and full record preservation is the remaining local evidence step; do not mark that step complete until its validation report is produced.
 
 ## 3. Corrective actions
 
