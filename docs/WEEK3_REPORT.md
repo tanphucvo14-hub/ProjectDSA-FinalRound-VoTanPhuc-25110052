@@ -119,7 +119,7 @@ Local Windows summary medians:
 | Merge Sort | 148.9185 |
 | Heap Sort | 151.6151 |
 
-These measurements belong to the local Windows environment and must not be pooled with hosted Linux CI results. The raw and summary CSVs have been generated locally but are not yet represented by committed Windows evidence in the repository. The student must preserve the generated raw files unchanged and add the validation evidence only after the independent checks pass.
+These measurements belong to the local Windows environment and must not be pooled with hosted Linux CI results. The raw and summary CSVs are now committed in the repository: [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv) and [summary CSV](../evidence/week-3/windows/week3-final-15col.summary.csv). The raw-file schema and measurement rows were inspected locally; independent per-output validation remains pending and is not claimed as complete.
 
 ## 2. Explanation of the Week 3 commit timeline
 
@@ -161,7 +161,7 @@ GitHub Actions evidence:
 2. The record sort is indirect: the algorithms sort record IDs, not complete record structs in-place.
 3. Process peak RSS is a cumulative process high-water mark and cannot be used to rank per-algorithm memory use.
 4. I/O metrics count logical CSV file bytes, not physical disk operations.
-5. The earlier Windows evidence used the 14-column source and must not be presented as the revised local run. A new Windows run on 24 December used the 15-column source and produced 15 raw measurements and 15 output files; independent per-file validation is still pending. The updated hosted CI workload has passed.
+5. The earlier Windows evidence used the old 13-column source and must not be presented as the revised local run. The revised Windows run on 24 December used the 15-column source and produced 15 raw measurements and 15 output files. The committed [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv) and [summary CSV](../evidence/week-3/windows/week3-final-15col.summary.csv) are available in the Windows evidence folder. Independent per-file validation remains pending. The updated hosted CI workload has passed.
 6. The latest hosted CI workload has three seeds and three repetitions per seed (nine measurements per algorithm when pooled). The new local Windows run should use at least five repetitions per algorithm. These results do not establish universal performance claims.
 7. The selected Musser paper is used for context; the current implementation is not Introsort and does not reproduce the paper's experiment.
 8. The local Windows evidence is based on terminal text supplied by the student; no screenshot or unobserved hardware details are claimed.
