@@ -2,7 +2,7 @@
 
 **Project:** Sorting Algorithm Laboratory — Final Round  
 **Student:** Vo Tan Phuc (25110052)  
-**Planning period:** 25–31 December 2026  
+**Planning period:** 28 December 2026 – 3 January 2027  
 **Purpose:** Make progress observable through small, meaningful, verifiable daily deliverables.
 
 ## Execution rules
@@ -19,13 +19,13 @@
 
 | Date | Work package | Expected deliverable | Verification / commit point |
 |---|---|---|---|
-| Fri, 25 Dec | Complete independent validation of the revised 100,000-record Windows workload; inspect all 15 outputs | Per-file validation CSV and validation report | Commit the actual validation script/results only after all checks run; disclose any failed output |
-| Sat, 26 Dec | Review the raw 15-column schema, summary calculations, and operation-counter definitions | Schema note and reviewed raw/summary evidence | Check 15 header fields, 15 measurements, five runs per algorithm, and consistency with `SortStats`; commit verified documentation |
-| Sun, 27 Dec | Audit workload resource measurements and limitations | Updated workload analysis covering process RSS and logical I/O | Verify every claim against source and CSV; commit the analysis correction |
-| Mon, 28 Dec | Revisit the selected research paper and identify the exact claim relevant to the project | Paper-claim verification note with citation and method | Confirm the claim from the paper itself; do not imply the project reproduces Introsort |
-| Tue, 29 Dec | Compare theoretical complexity with measured comparisons/moves and the Knuth discussion | Revised complexity/empirical comparison section | Reconcile counter definitions with implementation; commit after checking calculations |
-| Wed, 30 Dec | Audit requirement traceability, Self-Explanation, AI Usage Log, and oral-defense notes | Consistent documentation set and defense outline | Cross-check each statement against source, test output, and evidence; commit the reviewed set |
-| Thu, 31 Dec | Rebuild from a clean checkout and perform final submission audit | Final checklist, working evidence links, and course-site Markdown | Run build/tests; verify repository links and disclose anything still pending; commit only actual final corrections |
+| Mon, 28 Dec | Verify the selected Musser paper's bibliographic record, abstract claim, and relevance to this project | Updated source-verification note in `research/Selected Paper.md` | Confirm the claim from the publisher record and paper; distinguish Musser's historical result from this project's measurements; completed in the 28 Dec commit |
+| Tue, 29 Dec | Finalize independent validation evidence for the revised 100,000-record Windows workload | Per-file validation CSV and validation report for all 15 generated outputs | Verify 100,000 rows, unique IDs, ascending order, and full record preservation; upload the actual results and commit |
+| Wed, 30 Dec | Audit workload resource measurements and limitations | Updated analysis of process RSS, logical I/O, and phase timing | Verify each statement against source and raw CSV; do not describe file sizes as physical disk-I/O counters |
+| Thu, 31 Dec | Compare theoretical complexity with measured comparisons and moves, including the Knuth discussion | Revised complexity / empirical comparison section | Reconcile counter definitions with implementation; calculate only from preserved raw data |
+| Fri, 1 Jan | Review dataset provenance and the synthetic-workload limitation against the project rubric | Dataset provenance and rubric-gap note | State clearly whether a real/openly licensed dataset is required; do not describe synthetic records as real-world data |
+| Sat, 2 Jan | Audit requirement traceability, Self-Explanation, AI Usage Log, and oral-defense notes | Consistent documentation set and defense outline | Cross-check every claim against source, test output, and evidence; commit reviewed changes |
+| Sun, 3 Jan | Rebuild from a clean checkout and perform final submission audit | Final checklist, working evidence links, and course-site Markdown | Run build/tests; verify repository links and disclose anything still pending; commit only actual final corrections |
 
 ## Daily progress record
 
@@ -33,19 +33,19 @@ Complete each row after the work is actually performed. Do not pre-fill future o
 
 | Date | Actual work completed | Evidence / commit link | Blocker or next action |
 |---|---|---|---|
-| 25 Dec | Pending | Pending | Pending |
-| 26 Dec | Pending | Pending | Pending |
-| 27 Dec | Pending | Pending | Pending |
-| 28 Dec | Pending | Pending | Pending |
+| 28 Dec | Verified the selected paper's bibliographic metadata, the abstract's 2–5× historical comparison, and the Introsort depth-limit / Heap Sort fallback claim. Clarified that this project does not implement Introsort and that its own ratio analysis remains pending. | [Selected paper verification](../research/Selected%20Paper.md) — included in the 28 Dec commit | Analyze the project's own preserved measurements separately; do not claim replication |
 | 29 Dec | Pending | Pending | Pending |
 | 30 Dec | Pending | Pending | Pending |
 | 31 Dec | Pending | Pending | Pending |
+| 1 Jan | Pending | Pending | Pending |
+| 2 Jan | Pending | Pending | Pending |
+| 3 Jan | Pending | Pending | Pending |
 
 ## Acceptance criteria
 
 - The 100,000-record raw CSV contains exactly 15 columns and exports comparison and move counters.
 - At least five repetitions are available for each of Quick, Merge, and Heap Sort.
-- All output files are independently checked for row count, unique IDs, ordering, and full record preservation.
+- All revised Windows output files are independently checked for row count, unique IDs, ordering, and full record preservation, with the validation evidence committed.
 - Build and unit tests pass on a clean checkout.
 - Week 4 report and repository status distinguish completed, pending, and limited requirements honestly.
 - The commit history reflects real work as it is completed; timestamps are never altered.
