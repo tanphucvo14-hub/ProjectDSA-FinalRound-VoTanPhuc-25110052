@@ -104,7 +104,21 @@ The raw and summary measurements and independent validation results are committe
 
 Quick Sort had the lowest median sort and total time in this particular local run. The differences are small and specific to this machine, generated workload, and three repetitions; they do not establish a universal ranking. These Windows measurements must not be pooled with hosted Linux measurements because the operating systems, hardware, runtime, and measurement environments differ.
 
-The maximum process high-water RSS was 11,560 KB. Each summary row reports a process-lifetime high-water mark observed during sequential algorithm runs; it is not an isolated per-algorithm peak-memory measurement. Input and output sizes were each 2,677,824 bytes, giving 5,355,648 logical CSV bytes per trial. These are file sizes, not physical disk traffic.
+The maximum process high-water RSS was 11,560 KB in this earlier three-repetition run. Each summary row reports a process-lifetime high-water mark observed during sequential algorithm runs; it is not an isolated per-algorithm peak-memory measurement. Input and output sizes were each 2,677,824 bytes, giving 5,355,648 logical CSV bytes per trial. These are file sizes, not physical disk traffic.
+
+### Revised local Windows run — five repetitions (2026-12-24)
+
+The revised 15-column source was rerun locally with five repetitions per algorithm. The preserved raw file is [week3-final-15col.raw.csv](../evidence/week-3/windows/week3-final-15col.raw.csv), and the summary is [week3-final-15col.summary.csv](../evidence/week-3/windows/week3-final-15col.summary.csv). The raw file contains 15 measurement rows (five each for Quick, Merge, and Heap), all with 100,000 records, seed `20261222`, 15 fields, and `validated=true`.
+
+| Algorithm | Median read (ms) | Median sort (ms) | Median write (ms) | Median total (ms) | Min total (ms) | Max total (ms) | Process peak RSS (KB) | Auxiliary algorithm heap (bytes) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Quick | 93.5158 | 8.4832 | 42.6173 | 147.8251 | 144.5729 | 185.6003 | 11,168 | 0 |
+| Merge | 96.3047 | 8.9573 | 43.0862 | 148.9185 | 144.9278 | 153.8690 | 11,564 | 400,000 |
+| Heap | 95.3528 | 9.6838 | 44.6516 | 151.6151 | 146.5505 | 152.9448 | 11,564 | 0 |
+
+Each input and output CSV is 2,677,824 bytes, so `total_io_bytes` is 5,355,648 logical bytes per trial. The reported process peak RSS rises from 11,168 KB in the Quick rows to 11,564 KB in later rows because the Windows `PeakWorkingSetSize` counter is a process-lifetime high-water mark; it is not reset between algorithms. The 400,000-byte Merge auxiliary allocation is its `n * sizeof(int)` temporary merge buffer only, not the full process memory footprint.
+
+**Validation status:** the program's internal record check reports `validated=true` for all 15 measurements. This is not a substitute for the planned independent per-file validation of all 15 generated output CSVs. That separate validation evidence remains pending and must not be inferred from the raw flag alone.
 
 ## 6. Measurement definitions and limitations
 
@@ -112,8 +126,10 @@ The maximum process high-water RSS was 11,560 KB. Each summary row reports a pro
 - `read_wall_ms`, `sort_wall_ms`, and `write_wall_ms` are separately timed phases.
 - `total_wall_ms` includes per-trial allocation, reading/parsing, sorting, validation, and output writing. It excludes initial input generation and final summary-file writing.
 - `input_bytes` and `output_bytes` are CSV file sizes; `total_io_bytes` is their sum. They are logical bytes processed, not physical disk traffic.
-- `process_peak_rss_kb` is the process high-water resident set size. Since algorithms run sequentially in one process, it cannot be attributed to an individual algorithm.
-- The CI artifact's `algorithm_aux_heap_bytes` reports algorithm-owned heap buffers only; it is not total memory use.
+- `process_peak_rss_kb` is sampled after each output is written and reports the process high-water resident set size (Windows `PeakWorkingSetSize`; Linux `ru_maxrss`). It is cumulative for the process lifetime. Since algorithms run sequentially in one process, a later algorithm can inherit a peak reached during an earlier algorithm; it cannot be attributed to an individual algorithm.
+- `algorithm_aux_heap_bytes` reports only the algorithm-owned auxiliary heap buffer: the Merge Sort temporary integer array (`n * sizeof(int)`); Quick Sort and Heap Sort allocate no algorithm-specific heap buffer in these implementations. It excludes shared workload allocations (`LogRecord[]`, key array, seen array), runtime/library overhead, and total process memory.
+- `total_wall_ms` starts before per-trial allocation and ends after output writing and file-size inspection. It includes allocation, CSV loading/parsing, sorting, validation, and output writing. Input generation and final summary CSV writing are outside this per-trial total.
+- `read_wall_ms` covers CSV loading/parsing; `sort_wall_ms` surrounds the sorting function call; `write_wall_ms` includes output serialization, close, and output-file size inspection.
 
 **Hosted CI environment:** GitHub-hosted Linux `ubuntu-latest`, AMD EPYC 9V45, 4 vCPUs, 15 GiB RAM, GCC 15.2.0, flags `-std=c11 -O2 -Wall -Wextra -Wpedantic`.
 

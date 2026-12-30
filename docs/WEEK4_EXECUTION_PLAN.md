@@ -35,7 +35,7 @@ Complete each row after the work is actually performed. Do not pre-fill future o
 |---|---|---|---|
 | 28 Dec | Verified the selected paper's bibliographic metadata, the abstract's 2–5× historical comparison, and the Introsort depth-limit / Heap Sort fallback claim. Clarified that this project does not implement Introsort and that its own ratio analysis remains pending. | [Selected paper verification](../research/Selected%20Paper.md) — included in the 28 Dec commit | Analyze the project's own preserved measurements separately; do not claim replication |
 | 29 Dec | Pending | Pending | Pending |
-| 30 Dec | Pending | Pending | Pending |
+| 30 Dec | Audited `src/record_workload.c`, the revised 15-column Windows raw/summary CSVs, and the existing workload analysis. Clarified the phase-timing boundaries, process-lifetime RSS semantics, logical file-byte accounting, and the limited scope of `algorithm_aux_heap_bytes`. Added the five-repetition Windows results and an explicit caveat that independent validation of all 15 output files is still pending. | [Workload analysis](WEEK3_RECORD_WORKLOAD_ANALYSIS.md) and [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv) — included in the 30 Dec commit | Complete independent validation of the 15 generated Windows output files; do not treat `validated=true` as independent evidence |
 | 31 Dec | Pending | Pending | Pending |
 | 1 Jan | Pending | Pending | Pending |
 | 2 Jan | Pending | Pending | Pending |

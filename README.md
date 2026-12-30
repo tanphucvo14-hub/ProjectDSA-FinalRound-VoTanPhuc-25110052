@@ -31,7 +31,7 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Four input types × four sizes | Safe matrix completed: 96 summary groups and 480 raw trials in Week 2 |
 | At least five trials; median/min/max | Five repetitions per cell; raw and summary CSV artifact preserved |
 | Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; interpretation pending student review |
-| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Revised 15-column raw CSV exports timings, process peak RSS, logical I/O, comparisons, and moves; hosted CI run #126 passed. Local Windows rerun on revised source completed on 2026-12-24 with 15 measurements and five repetitions per algorithm; independent output validation and committing the new Windows evidence remain pending. Dataset is synthetic and RSS is process-wide |
+| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Revised 15-column raw CSV exports timings, process peak RSS, logical I/O, comparisons, and moves; hosted CI run #126 passed. Local Windows rerun on revised source completed on 2026-12-24 with 15 measurements and five repetitions per algorithm; revised raw and summary CSVs are committed. Independent validation of all 15 generated Windows output files remains pending. Dataset is synthetic and RSS is process-wide |
 | Complexity and Knuth comparison | Theoretical analysis drafted; measured comparison pending |
 | Ranking reversal analysis | Initial Quick-vs-Merge reversal identified at n=1,000; see Week 3 benchmark analysis |
 
