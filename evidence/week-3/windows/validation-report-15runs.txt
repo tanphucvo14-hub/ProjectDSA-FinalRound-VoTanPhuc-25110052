@@ -1,0 +1,163 @@
+WEEK 3 - INDEPENDENT OUTPUT VALIDATION
+======================================
+Input file: .\results\log-records-100k.csv
+Expected input records: 100000
+Output files found: 15
+
+File: week3-final-15col_Heap_run1.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Heap_run2.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Heap_run3.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Heap_run4.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Heap_run5.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Merge_run1.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Merge_run2.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Merge_run3.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Merge_run4.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Merge_run5.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Quick_run1.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Quick_run2.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Quick_run3.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Quick_run4.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+File: week3-final-15col_Quick_run5.csv
+Rows: 100000 / 100000
+Duplicate IDs: 0
+Missing IDs: 0
+Unknown IDs: 0
+Content mismatches: 0
+Timestamp ascending: True
+ID ascending on timestamp ties: True
+Status: PASS
+
+SUMMARY
+=======
+Total output files: 15
+PASS: 15
+FAIL: 0
+
+OVERALL RESULT: PASS
