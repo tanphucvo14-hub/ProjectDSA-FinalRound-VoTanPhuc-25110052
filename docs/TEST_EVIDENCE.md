@@ -119,3 +119,6 @@ The CI smoke benchmark is not the full experiment matrix. Do not treat it as com
 ## Latest main-branch CI verification — 2 January 2027
 
 The documentation updates on the current `main` branch triggered GitHub Actions [run #168](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/53226885745), which completed successfully on commit `e8f5a0f`. This run executes the current build, correctness tests, bounded benchmark smoke test, and hosted 100,000-record workload. It verifies the hosted Ubuntu environment, not the student's local Windows environment.
+
+
+The subsequent documentation-only audit changes also passed [GitHub Actions run #187](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/53227313661). The workflow includes the build, correctness tests, smoke benchmark, and hosted 100,000-record workload. It does not replace the student's fresh local clean-checkout verification.
