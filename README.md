@@ -54,7 +54,8 @@ Required written deliverables:
 - Week 3 100,000-record workload analysis: [docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md](docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md).
 - Research reference and verification protocol: [research/Selected%20Paper.md](research/Selected%20Paper.md).
 - AI Usage Log: [docs/AI%20USAGE_LOG.md](docs/AI%20USAGE_LOG.md).
-- Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md).
+- Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md) and [10-question defense self-quiz](docs/DEFENSE_QA.md).
+- Rubric readiness audit: [docs/RUBRIC_READINESS_AUDIT.md](docs/RUBRIC_READINESS_AUDIT.md).
 
 **Important:** source code being present does not prove that tests passed. No benchmark result, test PASS, workload metric, or research conclusion should be reported until it has been produced and checked. The course assessment rubric was supplied separately on 2 January 2027. See [Rubric Readiness Audit](docs/RUBRIC_READINESS_AUDIT.md) and the updated [Requirement Traceability Matrix](docs/REQUIREMENT%20TRACEABILITY.md).
 
