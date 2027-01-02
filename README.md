@@ -30,9 +30,9 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Six algorithms and correctness tests | Implemented; latest CI build and correctness-test job passed |
 | Four input types × four sizes | Safe matrix completed: 96 summary groups and 480 raw trials in Week 2 |
 | At least five trials; median/min/max | Five repetitions per cell; raw and summary CSV artifact preserved |
-| Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; interpretation pending student review |
+| Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; student must review the interpretation and source passage |
 | 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Revised 15-column raw CSV exports timings, process peak RSS, logical I/O, comparisons, and moves; hosted CI run #126 passed. Local Windows rerun on revised source completed on 2026-12-24 with 15 measurements and five repetitions per algorithm; revised raw and summary CSVs are committed. Independent validation completed: 15/15 output files passed; dataset is synthetic and RSS is process-wide |
-| Complexity and Knuth comparison | Theoretical bounds documented; measured operation counts and timing are available in the Week 2 benchmark and Week 3 record-workload artifacts; Knuth comparison still needs a carefully defined discussion |
+| Complexity and Knuth comparison | Theoretical bounds and measured Week 2/Week 3 comparisons documented; exact Knuth page and operation-count definition still require student verification |
 | Ranking reversal analysis | Initial Quick-vs-Merge reversal identified at n=1,000; see Week 3 benchmark analysis |
 
 Required written deliverables:
@@ -40,12 +40,13 @@ Required written deliverables:
 - Self-Explanation for every requirement: [docs/SELF%20EXPLANATION.md](docs/SELF%20EXPLANATION.md).
 - Complexity analysis and Knuth discussion: [docs/COMPLEXITY%20ANALYSIS.md](docs/COMPLEXITY%20ANALYSIS.md).
 - Final empirical analysis template: [docs/FINAL%20ANALYSIS.md](docs/FINAL%20ANALYSIS.md).
-- Test evidence: [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
+- Test evidence (canonical detailed index): [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md).
 - Week 1 evidence index: [evidence/week-1/README.md](evidence/week-1/README.md).
 - Week 2 progress report template: [docs/WEEK2_REPORT.md](docs/WEEK2_REPORT.md) (complete the required student information, actual working hours, narrative of completed work, and next-week plan before course submission).
 - Week 2 verification evidence: [evidence/week-2/README.md](evidence/week-2/README.md).
 - Week 3 execution plan: [docs/WEEK3_EXECUTION_PLAN.md](docs/WEEK3_EXECUTION_PLAN.md).
 - Week 3 progress report draft: [docs/WEEK3_REPORT.md](docs/WEEK3_REPORT.md).
+- Week 4 catch-up/status report: [docs/WEEK4_REPORT.md](docs/WEEK4_REPORT.md).
 - Week 3 resubmission explanation: [docs/WEEK3_RESUBMISSION.md](docs/WEEK3_RESUBMISSION.md).
 - Day-by-day Week 4 plan: [docs/WEEK4_EXECUTION_PLAN.md](docs/WEEK4_EXECUTION_PLAN.md).
 - Latest 15-column raw CSVs: [evidence/week-3/ci/](evidence/week-3/ci/).
