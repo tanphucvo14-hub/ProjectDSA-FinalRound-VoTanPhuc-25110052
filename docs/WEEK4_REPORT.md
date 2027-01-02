@@ -92,3 +92,14 @@ AI-generated wording is not a substitute for the student's own teach-back or ref
 2. Verify the current main-branch evidence links and inspect the final report set.
 3. Complete only the corrections supported by actual test output or source evidence.
 4. Reserve the remaining preparation time for unaided oral-defense and live-modification practice.
+
+## 7. Week 4 teach-back — student must complete in own words
+
+The rubric's Week 4 individual section expects self-quiz answers, a realistic statement of what would be changed with two more weeks, and a mapping of requirements to code locations. The repository supplies prompts and references, but the student must write and verify the answers personally.
+
+- **Self-quiz:** review each question in [DEFENSE_QA.md](DEFENSE_QA.md), correct any inaccuracies, and answer without reading the reference answer.
+- **Two more weeks:** explain what would be prioritized (for example, dataset provenance if required, isolated memory measurement, additional adversarial tests, or deeper research comparison) and justify the order. Select only changes the student can explain.
+- **Requirement map:** use [REQUIREMENT TRACEABILITY.md](REQUIREMENT%20TRACEABILITY.md) and add a short verbal explanation of how each requirement maps to the relevant source file, test, report, or evidence artifact.
+- **Hardest issue:** identify the most difficult actual bug or dead end, how it was found, what evidence confirmed the fix, and what would be done differently.
+
+No first-person student reflection has been fabricated in this report.
