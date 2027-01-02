@@ -52,7 +52,7 @@ Week 2 focused on reviewing the six-algorithm implementation, strengthening corr
 - **Correctness result:** 10/10 test groups passed across all six algorithms.
 - **Smoke benchmark output:** raw and summary CSV files were preserved in the `week2-smoke-benchmark` workflow artifact (30-day retention).
 - **Local Windows build and tests:** pending at the end of Week 2; subsequently completed on 24 December 2026 (see Week 3 report and Test Evidence).
-- **Bounded benchmark smoke test:** [Pending actual execution and CSV evidence.]
+- **Bounded benchmark smoke test:** completed in the Week 2 GitHub Actions run linked above; raw and summary CSVs were preserved in the `week2-smoke-benchmark` artifact. The full 480-trial benchmark is a separate experiment documented below.
 - **Full 480-trial safe benchmark:** completed successfully in [GitHub Actions run #1](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513). The workflow verified 480 raw trials, 96 summary groups, six algorithms, four input distributions, four sizes (100, 250, 500, 1,000), and five repetitions per combination. Random seed: `1797568923`.
 - **Benchmark CSV evidence:** [Download the raw and summary CSV artifact](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513/artifacts/17195337243) (90-day retention).
 - **100,000+ record CSV/log workload and resource measurements:** Not completed in this reporting period.
