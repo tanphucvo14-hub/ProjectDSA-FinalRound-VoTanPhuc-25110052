@@ -109,7 +109,7 @@ The student rebuilt and ran the revised source locally on Windows using the same
 - Summary CSV: `results/week3-final-15col.summary.csv`.
 - PowerShell raw-file inspection: **15 columns, 15 measurements, zero invalid rows**, and both `comparisons` and `moves` fields present.
 - Generated output files: 15 (five each for Quick, Merge, and Heap Sort), each reported as 2,677,824 bytes.
-- Independent validation of all 15 output files: **pending** until the per-file validation script has been run and its results reviewed.
+- Independent validation of all 15 output files was subsequently completed on 30 December 2026; see Section 1.7 and the committed validation CSV/report.
 
 Local Windows summary medians:
 
@@ -119,7 +119,21 @@ Local Windows summary medians:
 | Merge Sort | 148.9185 |
 | Heap Sort | 151.6151 |
 
-These measurements belong to the local Windows environment and must not be pooled with hosted Linux CI results. The raw and summary CSVs are now committed in the repository: [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv) and [summary CSV](../evidence/week-3/windows/week3-final-15col.summary.csv). The raw-file schema and measurement rows were inspected locally; independent per-output validation remains pending and is not claimed as complete.
+These measurements belong to the local Windows environment and must not be pooled with hosted Linux CI results. The raw and summary CSVs are committed in the repository: [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv) and [summary CSV](../evidence/week-3/windows/week3-final-15col.summary.csv). The independent per-output validation was subsequently completed and is documented in Section 1.7.
+
+
+### 1.7 Independent validation of all 15 revised Windows outputs — 30 December 2026
+
+The 15 generated output CSVs from the revised five-repetition Windows workload were independently checked against the 100,000-record input. The committed validation results show:
+
+- 15 output files checked: five each for Quick, Merge, and Heap Sort.
+- Every output contained exactly 100,000 rows.
+- Duplicate IDs: 0; missing IDs: 0; unknown IDs: 0; content mismatches: 0.
+- Timestamp ascending: PASS for all files.
+- ID ascending on equal timestamps: PASS for all files.
+- Overall result: **15/15 PASS; 0 FAIL**.
+
+Evidence: [output-validation-15runs.csv](../evidence/week-3/windows/output-validation-15runs.csv) and [validation-report-15runs.txt](../evidence/week-3/windows/validation-report-15runs.txt). These checks establish output ordering and record preservation; they do not establish benchmark performance superiority.
 
 ## 2. Explanation of the Week 3 commit timeline
 
@@ -161,7 +175,7 @@ GitHub Actions evidence:
 2. The record sort is indirect: the algorithms sort record IDs, not complete record structs in-place.
 3. Process peak RSS is a cumulative process high-water mark and cannot be used to rank per-algorithm memory use.
 4. I/O metrics count logical CSV file bytes, not physical disk operations.
-5. The earlier Windows evidence used the old 13-column source and must not be presented as the revised local run. The revised Windows run on 24 December used the 15-column source and produced 15 raw measurements and 15 output files. The committed [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv) and [summary CSV](../evidence/week-3/windows/week3-final-15col.summary.csv) are available in the Windows evidence folder. Independent per-file validation remains pending. The updated hosted CI workload has passed.
+5. The earlier Windows evidence used the old 14-column source and must not be presented as the revised local run. The revised Windows run on 24 December used the 15-column source and produced 15 raw measurements and 15 output files. The committed [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv), [summary CSV](../evidence/week-3/windows/week3-final-15col.summary.csv), [15-output validation CSV](../evidence/week-3/windows/output-validation-15runs.csv), and [validation report](../evidence/week-3/windows/validation-report-15runs.txt) document the revised run. All 15 outputs passed independent validation on 30 December.
 6. The latest hosted CI workload has three seeds and three repetitions per seed (nine measurements per algorithm when pooled). The new local Windows run should use at least five repetitions per algorithm. These results do not establish universal performance claims.
 7. The selected Musser paper is used for context; the current implementation is not Introsort and does not reproduce the paper's experiment.
 8. The local Windows evidence is based on terminal text supplied by the student; no screenshot or unobserved hardware details are claimed.
@@ -178,4 +192,4 @@ The AI Usage Log discloses assistance with benchmark analysis, workload implemen
 
 ## 6. AI usage disclosure
 
-ChatGPT assisted with analysis of the Week 2 benchmark artifact, design and implementation of the Week 3 record workload, CI integration, artifact inspection, calculations, and documentation. The student ran the local Windows build, tests, and revised 100,000-record workload and supplied the resulting terminal output; ChatGPT assisted with organizing the validation procedure and documenting the reported evidence. The independent 15-file validation is not claimed as complete until its output is reviewed. The student is responsible for reviewing the source code, understanding the experiments, and ensuring submitted explanations reflect their own understanding.
+ChatGPT assisted with analysis of the Week 2 benchmark artifact, design and implementation of the Week 3 record workload, CI integration, artifact inspection, calculations, and documentation. The student ran the local Windows build, tests, and revised 100,000-record workload and supplied the resulting terminal output; ChatGPT assisted with organizing the validation procedure and documenting the reported evidence. The independent 15-file validation was completed and the 15/15 PASS evidence was committed on 30 December. ChatGPT assisted with the validation procedure and documentation; the student supplied the terminal results. The student is responsible for reviewing the source code, understanding the experiments, and ensuring submitted explanations reflect their own understanding.
