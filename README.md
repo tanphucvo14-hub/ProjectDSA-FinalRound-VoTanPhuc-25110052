@@ -163,7 +163,7 @@ README.md
 
 ## 6. Automated checks
 
-GitHub Actions is configured to build with warnings enabled, run correctness tests, run a bounded smoke benchmark, capture runner/compiler environment metadata, and execute the 100,000-record CSV workload on pushes and pull requests. The latest verified CI run is [run 51095445720 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51095445720), which passed the build, correctness tests, bounded benchmark, environment capture, and 100,000-record workload. See [Week 3 evidence](evidence/week-3/README.md) and the [Week 3 workload analysis](docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md).
+GitHub Actions is configured to build with warnings enabled, run correctness tests, run a bounded smoke benchmark, capture runner/compiler environment metadata, and execute the 100,000-record CSV workload on pushes and pull requests. The latest verified CI run at the 2 January 2027 repository audit is [run #191 — successful](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/53227391056), which passed the build, correctness tests, bounded benchmark, environment capture, and 100,000-record workload. See [Week 3 evidence](evidence/week-3/README.md) and the [Week 3 workload analysis](docs/WEEK3_RECORD_WORKLOAD_ANALYSIS.md).
 
 This CI result is not a substitute for local Windows verification or the full benchmark matrix.
 
