@@ -34,3 +34,5 @@ This log records AI assistance used during development. The student should revie
 - [ ] Add the dates and tools actually used, if the course policy requires them.
 - [ ] Confirm the final policy interpretation with the course instructions.
 - [ ] Be prepared to explain which work was AI-assisted and how it was validated.
+
+| Week 4 rubric and repository audit (2027-01-02) | Compared the supplied 12-page assessment rubric with the repository's README, requirement matrix, complexity notes, oral-defense guide, Week 3 evidence index, revised 15-column Windows raw/summary CSVs, and 15-output independent validation report. Identified stale documentation and created a rubric-readiness audit; updated traceability and defense/evidence notes to reflect the verified 15/15 result. | Student must review the audit and every changed document, verify the links and claims against the repository, understand all measured values and limitations, and write the personal reflection/teach-back in their own words. This audit does not prove unaided defense readiness. |
