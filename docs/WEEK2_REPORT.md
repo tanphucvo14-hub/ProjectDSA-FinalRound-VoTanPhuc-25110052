@@ -57,7 +57,7 @@ Week 2 focused on reviewing the six-algorithm implementation, strengthening corr
 - **Benchmark CSV evidence:** [Download the raw and summary CSV artifact](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/50226587513/artifacts/17195337243) (90-day retention).
 - **100,000+ record CSV/log workload and resource measurements:** Not completed in this reporting period.
 
-The expanded unit-test summary was confirmed by GitHub Actions: 10/10 test groups passed across six algorithms. This confirms the CI environment only; local Windows verification remains pending.
+The expanded unit-test summary was confirmed by GitHub Actions: 10/10 test groups passed across six algorithms. This statement describes the Week 2 reporting-period status. Subsequent local Windows/MSYS2 verification was completed on 24 December 2026; see the later Week 3 report and [Test and Build Evidence](TEST%20EVIDENCE.md).
 
 ## 4. Next week's plan
 
