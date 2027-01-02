@@ -118,7 +118,7 @@ The revised 15-column source was rerun locally with five repetitions per algorit
 
 Each input and output CSV is 2,677,824 bytes, so `total_io_bytes` is 5,355,648 logical bytes per trial. The reported process peak RSS rises from 11,168 KB in the Quick rows to 11,564 KB in later rows because the Windows `PeakWorkingSetSize` counter is a process-lifetime high-water mark; it is not reset between algorithms. The 400,000-byte Merge auxiliary allocation is its `n * sizeof(int)` temporary merge buffer only, not the full process memory footprint.
 
-**Validation status:** the program's internal record check reports `validated=true` for all 15 measurements. This is not a substitute for the planned independent per-file validation of all 15 generated output CSVs. That separate validation evidence remains pending and must not be inferred from the raw flag alone.
+**Independent validation status (30 December 2026):** all 15 generated output CSVs were independently checked against the 100,000-record input. Each contained exactly 100,000 rows; duplicate IDs, missing IDs, unknown IDs, and content mismatches were all zero; timestamp order and ID tie-break order passed. Overall result: **15/15 PASS**. Evidence: [output-validation-15runs.csv](../evidence/week-3/windows/output-validation-15runs.csv) and [validation-report-15runs.txt](../evidence/week-3/windows/validation-report-15runs.txt). This independent check is separate from the program's internal `validated=true` field.
 
 ## 6. Measurement definitions and limitations
 
