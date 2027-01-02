@@ -193,3 +193,15 @@ The AI Usage Log discloses assistance with benchmark analysis, workload implemen
 ## 6. AI usage disclosure
 
 ChatGPT assisted with analysis of the Week 2 benchmark artifact, design and implementation of the Week 3 record workload, CI integration, artifact inspection, calculations, and documentation. The student ran the local Windows build, tests, and revised 100,000-record workload and supplied the resulting terminal output; ChatGPT assisted with organizing the validation procedure and documenting the reported evidence. The independent 15-file validation was completed and the 15/15 PASS evidence was committed on 30 December. ChatGPT assisted with the validation procedure and documentation; the student supplied the terminal results. The student is responsible for reviewing the source code, understanding the experiments, and ensuring submitted explanations reflect their own understanding.
+
+
+## Individual teach-back — student completion required
+
+Before course submission, the student must explain in their own words:
+
+1. Why the 100,000-record workload sorts integer record IDs indirectly rather than moving complete record structs.
+2. What the 15/15 independent validation proves, and what it does not prove about performance.
+3. Why process-lifetime peak RSS and logical file-byte counts must not be presented as per-algorithm peak memory or physical disk I/O.
+4. One design decision or bug from Week 3 and how it was diagnosed and verified.
+
+These are prompts, not completed student answers. The student must supply the explanation based on personal understanding.
