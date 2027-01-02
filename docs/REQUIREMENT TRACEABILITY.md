@@ -39,9 +39,9 @@ Appendix B's SORT question family also includes hand-tracing a sort, explaining 
 
 1. Verify the exact Knuth edition/page and align its comparison-count/data-movement definitions with the project's instrumentation; do not claim numerical equivalence without matching definitions.
 2. Reconcile the original assignment's dataset requirement with the synthetic-data limitation and add a licensed external dataset only if the brief requires it.
-3. Student must complete/verify all weekly own-words teach-back sections, actual working-time statements, and course-site submissions.
-4. Student must review the AI log and write the personal reflection in their own words.
-5. Student must practice the 12–15 minute unaided oral defense and live modification. The rubric sets a defense floor of 12/30; documents cannot replace this.
+3. Student must complete/verify all weekly own-words teach-back sections, actual working-time statements, and course-site submissions; Week 1 specifically requires a handwritten 5–8 element trace.
+4. Student must identify the concrete Week 2 AI output weakness/change and how it was discovered, review the AI log, and write the personal reflection in their own words.
+5. Confirm the Week 3 optimization attempt required by the rubric, including what was changed or rejected and what measurements support it. Student must then practice the 12–15 minute unaided oral defense and live modification. The rubric sets a defense floor of 12/30; documents cannot replace this.
 6. Perform a clean-checkout build/test and final repository audit; hosted CI is passing but is not a local Windows verification.
 
 ## E. Evidence policy
