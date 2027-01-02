@@ -43,7 +43,7 @@ This is a contextual comparison of this repository's median-of-three three-way Q
 - The publisher abstract and an accessible copy of the paper confirm the selected 2–5× Heap Sort versus Quick Sort statement and the depth-limit / Heap Sort fallback mechanism.
 - The 2–5× figure is reported by Musser for the historical context of the paper. It must not be described as a guaranteed ratio or as a result measured by this project.
 - The current project contains separate Quick Sort and Heap Sort implementations, not the hybrid Introsort algorithm.
-- The project's own empirical ratio analysis remains pending; it must be calculated from preserved raw measurements and interpreted with the workload and platform limitations above.
+- The project's own contextual ratio analysis is documented in `docs/WEEK3_BENCHMARK_ANALYSIS.md` and `docs/FINAL ANALYSIS.md`. Three of the four n=1,000 ratios fall within the historical 2–5× range; the reverse-sorted case is 1.16×. This is not a replication and must be interpreted with the implementation, workload, and platform limitations above.
 
 Sources:
 - [Wiley publisher record and abstract](https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291097-024X%28199708%2927%3A8%3C983%3A%3AAID-SPE117%3E3.0.CO%3B2-%23)
