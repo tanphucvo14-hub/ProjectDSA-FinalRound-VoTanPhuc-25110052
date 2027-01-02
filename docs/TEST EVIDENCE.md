@@ -1,3 +1,5 @@
+> **Canonical test-evidence index:** this shorter file is retained for compatibility. Use [TEST_EVIDENCE.md](TEST_EVIDENCE.md) for the maintained detailed build, CI, and local Windows evidence. The older Week 1/Week 2 links below are historical snapshots.
+
 # Test and Build Evidence
 
 This page indexes recorded build and correctness-test evidence. It does not replace running the commands from a clean checkout before final submission.
