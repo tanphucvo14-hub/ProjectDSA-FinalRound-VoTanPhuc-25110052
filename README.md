@@ -31,8 +31,8 @@ The project README's Final-Round requirements are mapped in [Requirement Traceab
 | Four input types × four sizes | Safe matrix completed: 96 summary groups and 480 raw trials in Week 2 |
 | At least five trials; median/min/max | Five repetitions per cell; raw and summary CSV artifact preserved |
 | Peer-reviewed paper and empirical-claim check | Paper selected; contextual Heap/Quick timing ratios calculated from the Week 2 artifact; interpretation pending student review |
-| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Revised 15-column raw CSV exports timings, process peak RSS, logical I/O, comparisons, and moves; hosted CI run #126 passed. Local Windows rerun on revised source completed on 2026-12-24 with 15 measurements and five repetitions per algorithm; revised raw and summary CSVs are committed. Independent validation of all 15 generated Windows output files remains pending. Dataset is synthetic and RSS is process-wide |
-| Complexity and Knuth comparison | Theoretical analysis drafted; measured comparison pending |
+| 100,000+ CSV/log record workload; wall-clock, peak memory, I/O | Revised 15-column raw CSV exports timings, process peak RSS, logical I/O, comparisons, and moves; hosted CI run #126 passed. Local Windows rerun on revised source completed on 2026-12-24 with 15 measurements and five repetitions per algorithm; revised raw and summary CSVs are committed. Independent validation completed: 15/15 output files passed; dataset is synthetic and RSS is process-wide |
+| Complexity and Knuth comparison | Theoretical bounds documented; measured operation counts and timing are available in the Week 2 benchmark and Week 3 record-workload artifacts; Knuth comparison still needs a carefully defined discussion |
 | Ranking reversal analysis | Initial Quick-vs-Merge reversal identified at n=1,000; see Week 3 benchmark analysis |
 
 Required written deliverables:
@@ -56,7 +56,7 @@ Required written deliverables:
 - AI Usage Log: [docs/AI%20USAGE_LOG.md](docs/AI%20USAGE_LOG.md).
 - Oral/live defense preparation: [docs/ORAL%20DEFENSE.md](docs/ORAL%20DEFENSE.md).
 
-**Important:** source code being present does not prove that tests passed. No benchmark result, test PASS, workload metric, or research conclusion should be reported until it has been produced and checked. The official `final_project/README.md` grading rubric was not present in this repository during the current audit; rubric-specific scoring must be reconciled when that file is available.
+**Important:** source code being present does not prove that tests passed. No benchmark result, test PASS, workload metric, or research conclusion should be reported until it has been produced and checked. The course assessment rubric was supplied separately on 2 January 2027. See [Rubric Readiness Audit](docs/RUBRIC_READINESS_AUDIT.md) and the updated [Requirement Traceability Matrix](docs/REQUIREMENT%20TRACEABILITY.md).
 
 ## 3. Build and run
 
@@ -173,8 +173,8 @@ Before submission:
 1. Reconcile every row in [Requirement Traceability Matrix](docs/REQUIREMENT%20TRACEABILITY.md) against the official assignment and rubric.
 2. Run and save actual test evidence.
 3. Run the required experiments and preserve raw data.
-4. Preserve the revised local Windows 15-column 100,000-record workload (completed 2026-12-24 with five repetitions per algorithm); finish independent validation of all 15 output files and commit the raw CSV, summary, and validation evidence. Refine per-algorithm peak-memory measurement if required, and distinguish logical file bytes from physical I/O counters.
-5. Verify the selected research claim and complete the ranking-reversal analysis.
+4. Preserve the revised local Windows 15-column 100,000-record workload (completed 2026-12-24 with five repetitions per algorithm); its raw CSV, summary, and independent 15/15 validation evidence are committed under `evidence/week-3/windows/`. Keep process-wide RSS and logical file-byte limitations explicit.
+5. Review the selected research claim and contextual comparison; the n=1,000 Quick/Merge ranking reversal is already documented in the Week 2 benchmark analysis.
 6. Complete the report and prepare for the oral/live defense.
 
 Do not fabricate evidence or claim unfinished work is complete.
