@@ -95,7 +95,7 @@ Pooled medians across nine hosted Linux measurements per algorithm:
 | Merge Sort | 19.9663 | 7.2602 | 9.8609 | 37.7524 | 1,536,231 | 3,337,856 |
 | Heap Sort | 19.9252 | 8.6003 | 9.8757 | 38.9297 | 3,019,651 | 4,725,297 |
 
-These are hosted Linux results and must not be mixed with the earlier Windows measurements. The previously committed Windows raw CSVs were produced by the old 14-column source; the new local Windows rerun is recorded below and must replace the old Windows evidence after independent output validation.
+These are hosted Linux results and must not be mixed with the Windows measurements. The earlier Windows raw CSVs were produced by the old 14-column source and are superseded by the revised 15-column local Windows run documented in Section 1.6 and the independent 15-output validation in Section 1.7.
 
 
 ### 1.6 Revised local Windows workload (15-column source, 24 December 2026)
