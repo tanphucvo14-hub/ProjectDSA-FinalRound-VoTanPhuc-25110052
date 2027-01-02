@@ -46,9 +46,9 @@ The Appendix B SORT question family includes hand-tracing a sort, explaining wor
 2. Completed: updated oral-defense notes and added a ten-question project-specific self-quiz.
 3. Completed: updated requirement traceability against the supplied rubric.
 4. Completed: populated measured complexity discussion from preserved data, keeping Week 2 CPU time separate from Week 3 wall-clock workload measurements. Student must still verify exact Knuth source/page and operation-count definitions.
-5. Partially complete: Week 4 status report added; Week 2/Week 3 reports exist. The Week 1 repository file is only a supplementary technical snapshot, not proof of the course-site report. Student must verify all course-site submissions and write own-words teach-back sections and actual working-time statements.
+5. Partially complete: Week 4 status report and rubric-specific teach-back prompts added; Week 2/Week 3 reports exist. The Week 1 repository file is only a supplementary technical snapshot, not proof of the course-site report. Student must verify course-site submissions, add the required Week 1 hand trace if not already submitted, and write all own-words teach-back sections and actual working-time statements.
 6. Outstanding: student must perform unaided defense and live-modification practice. The rubric awards 30 points to D and imposes a 12/30 defense floor.
-7. Outstanding: student must review all AI-log entries and write the reflection in their own words.
+7. Outstanding: student must review all AI-log entries, explain one concrete AI weakness/correction, and write the reflection in their own words.
 
 ## 5. Evidence integrity and limitations
 
