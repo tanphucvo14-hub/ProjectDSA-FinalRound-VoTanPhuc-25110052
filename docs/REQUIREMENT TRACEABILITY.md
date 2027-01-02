@@ -1,45 +1,50 @@
-# Requirement Traceability Matrix
+# Requirement Traceability Matrix — Rubric Alignment
 
-**Purpose:** Map each published Final-Round requirement to implementation, evidence, and remaining work. This matrix reflects the project README and the deliverables excerpt supplied by the student. The separate grading rubric at `final_project/README.md` was not present in this repository when this audit was performed; rubric-specific weights must be added when that source is provided.
+**Basis:** DSA Final Project - Assessment Rubric (LLM-Era Edition), supplied on 2 January 2027, together with the project's documented Final-Round requirements.  
+**Purpose:** Connect each rubric criterion to repository evidence and identify work still requiring verification. Statuses below are documentary findings, not a claim of final marks.
 
-## A. Final-Round technical requirements
+## A. Rubric components
 
-| ID | Requirement | Implementation / location | Verification evidence | Status |
-|---|---|---|---|---|
-| R1 | Six algorithms: Insertion, Selection, Bubble (early exit), Quick, Merge, Heap | `src/sorting_algorithms.c/.h` | [Successful GitHub Actions run #8](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/48553348202) | Implemented; CI test step passed |
-| R2 | Four input classes and sizes 100, 1k, 10k, 100k | `src/data_generator.c`, `src/benchmark.c` | CI smoke test passed up to n=1,000; full CSV pending | Implemented; full matrix not yet run |
-| R3 | At least five trials per experiment cell; median/min/max | `src/benchmark.c` creates raw CSV and `.summary.csv` | CI smoke benchmark passed; full CSV and summary pending | Implemented; full required matrix not yet run |
-| R4 | One peer-reviewed paper and verification of one empirical claim | `research/selected_paper.md` | Citation and proposed reproducible experiment | Paper selected; experiment pending |
-| R5 | Realistic workload of at least 100,000 CSV/log records; wall-clock, peak memory, I/O | `src/record_workload.c`; 15-column raw CSV includes phase timings, process peak RSS, logical I/O bytes, comparisons, moves, and validation | [CI run #126](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51549969109), [committed raw CSVs](../evidence/week-3/ci/), [artifact](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/51549969109/artifacts/17752648772) | Hosted synthetic workload verified; local Windows rerun on revised source pending; real/open dataset provenance and isolated per-algorithm RSS remain limitations |
-| R6 | Complexity analysis and measured constant-factor / operation-count comparison, including Knuth | `docs/COMPLEXITY_ANALYSIS.md` | Completed analysis plus measured data | Theory documented; empirical comparison pending |
-| R7 | Identify and explain at least one ranking reversal across input types | `docs/FINAL_ANALYSIS.md` (to be completed) | Derived from measured summary CSV | Pending data |
+| Component | Points | Criterion | Repository evidence | Current status |
+|---|---:|---|---|---|
+| A. Weekly reports | 30 | A1 real progress (2.0), A2 own-words teach-back (2.5), A3 critical AI use (1.5), A4 syllabus linkage (1.0), A5 completeness/timeliness (0.5) per week | Four weekly reports, dated commits, test/benchmark artifacts, individual explanations, AI log | Final audit required: check all four reports, individual teach-back sections, dates, links, and actual student reflection |
+| B. Final product | 25 | B1 correctness/completeness (8), B2 implementation/complexity (7), B3 experiments/tests/evidence (6), B4 code/docs/repository (4) | `src/`, `Makefile`, `docs/COMPLEXITY ANALYSIS.md`, benchmark CSVs, test and workload evidence | Six algorithms and experiment infrastructure documented; measured complexity discussion and stale-document cleanup remain |
+| C. Syllabus alignment | 10 | C1 mapped concepts (5), C2 terminology/techniques (3), C3 appropriate depth (2) | Sorting Lab mapping in Appendix A; Self-Explanation and complexity notes | Explicitly map and explain best/average/worst case, stability, Quick Sort pivot/partition, and comparison counting |
+| D. Individual oral defense & live modification | 30 | D1 code walkthrough (8), D2 live modification (10), D3 concepts/syllabus (8), D4 trade-offs/AI critique (4) | `docs/ORAL DEFENSE.md`, source and test suite | Preparation material exists; actual unaided competence must be demonstrated by the student |
+| E. AI transparency & reflection | 5 | E1 AI log quality (3), E2 reflection (2) | `docs/AI USAGE_LOG.md` | Log exists; student must review entries and add a specific reflection in their own words |
 
-## B. Submission deliverables
+## B. Sorting Lab syllabus mapping
 
-| Deliverable | Location | Evidence / acceptance condition | Status |
-|---|---|---|---|
-| Source code | `src/` | Builds with documented compiler | Implemented; CI/local run pending |
-| Build/run instructions | Root `README.md`, `Makefile` | Commands work on target machine | Documented; local verification pending |
-| Problem restatement | `docs/SELF_EXPLANATION.md` | Scope and constraints accurately restated | Drafted |
-| Design | `docs/SYSTEM_DESIGN.md` | Design matches actual implementation and flags missing modules | Existing design; update needed after workload implementation |
-| First-Round continuation summary | `docs/SELF_EXPLANATION.md`, `docs/IMPLEMENTATION_NOTES.md` | Differences and inherited parts explained | Drafted |
-| Self-Explanation for every requirement | `docs/SELF_EXPLANATION.md` | Every R-ID answered: what, why, how verified, limitation | Drafted; student must review and personalize |
-| Complexity analysis | `docs/COMPLEXITY_ANALYSIS.md` | Best/average/worst time and space for actual variants; Knuth comparison | Theory draft; measured discussion pending |
-| Test evidence | `docs/TEST_EVIDENCE.md` | Actual terminal output / CI run URL, no fabricated PASS | Pending successful run |
-| Research references | `research/selected_paper.md` | Peer-reviewed citation, DOI, claim, test protocol | Selected; empirical verification pending |
-| AI Usage Log | `docs/AI_USAGE_LOG.md` | Honest record of AI support and student verification | Drafted; student must validate |
-| Oral/live defense readiness | `docs/ORAL_DEFENSE.md` | Student can explain design, complexity, tests, results, limitations | Preparation guide drafted |
+Appendix A maps this project to **Sorting (L3–L4)** and **Complexity (L2)**. Required concepts:
+- Best, average, and worst cases.
+- Stability.
+- Quick Sort partition and pivot choice.
+- Comparison counting.
 
-## C. Critical gaps before submission
+Appendix B's SORT question family also includes hand-tracing a sort, explaining worst-case inputs using the project's measurements, identifying stability from code, and live changes to pivot selection, sort direction, or a secondary key.
 
-1. Implement the CSV/log record workload and measure wall-clock time, peak memory, and I/O on the student's Windows environment.
-2. Run the automated build and correctness tests; save the actual output and CI run URL.
-3. Run the benchmark in manageable stages, then the required full matrix if feasible. Preserve raw and summary CSVs.
-4. Analyze the actual measurements, including at least one observed ranking reversal. Do not invent a reversal.
-5. Verify the selected paper's empirical claim with a clearly stated comparison and limitations.
-6. Obtain and inspect the official `final_project/README.md` rubric; this repository did not contain that file at audit time.
-7. Student must read, understand, and be able to explain every submitted code and report section.
+## C. Verified technical evidence
 
-## D. Evidence policy
+| Requirement / claim | Implementation or evidence | Current status |
+|---|---|---|
+| Six algorithms | Insertion, Selection, Bubble with early exit, Quick (median-of-three, three-way partition), Merge, Heap; see root README and `src/sorting_algorithms.c` | Implemented; rebuild and rerun tests from clean checkout before final submission |
+| Week 2 benchmark | `docs/WEEK3_BENCHMARK_ANALYSIS.md`: 480 raw trials, 96 summary groups, five repetitions per cell | Documented with a preserved GitHub Actions artifact link |
+| Ranking reversal | At n=1,000, Quick is faster than Merge on random and duplicate-heavy inputs; Merge is faster on nearly-sorted and reverse-sorted inputs in the recorded run | Measured, environment-specific result; do not generalize |
+| Revised Windows record workload | `evidence/week-3/windows/week3-final-15col.raw.csv` and `week3-final-15col.summary.csv`; 100,000 records, seed 20261222, five runs per Quick/Merge/Heap, 15-column schema | Present on main |
+| Independent output validation | `evidence/week-3/windows/output-validation-15runs.csv` and `validation-report-15runs.txt` | 15/15 PASS; each file has 100,000 rows, zero duplicate/missing/unknown IDs and content mismatches, expected ordering |
+| Complexity analysis | `docs/COMPLEXITY ANALYSIS.md` | Theoretical bounds and counter conventions documented; measured discussion needs completion |
+| Workload caveats | Workload analysis and raw/summary CSVs | Synthetic dataset; process-wide high-water RSS; logical file-byte counts must be disclosed |
 
-A source file proves that a feature was implemented; it does not prove that the feature ran correctly. A benchmark design proves planned coverage; it does not prove that measurements were collected. Only attach PASS labels, measured values, screenshots, and conclusions after the corresponding command or experiment has actually completed.
+## D. Outstanding work
+
+1. Complete measured complexity discussion using preserved benchmark data, keeping CPU-time benchmark and CSV workload wall-clock results separate.
+2. Reconcile every requirement in the assignment brief with implementation and evidence.
+3. Check the completeness and consistency of all four weekly reports and their individual teach-back sections.
+4. Update any remaining stale documentation and verify all links.
+5. Have the student review the AI log and write the reflection in their own words.
+6. Practice the 12–15 minute unaided oral defense and live modification. The rubric sets a defense floor of 12/30; a polished repository cannot replace this.
+7. Perform a clean-checkout build/test and final repository audit.
+
+## E. Evidence policy
+
+A source file proves implementation, not successful execution. A benchmark plan does not prove measurements were collected. Only report test results, benchmark values, screenshots, and conclusions supported by preserved outputs. Do not fabricate commit history, work time, datasets, or student explanations.
