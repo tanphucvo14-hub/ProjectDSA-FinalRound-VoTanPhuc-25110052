@@ -29,32 +29,31 @@ The run is independently accessible from the GitHub Actions link above. A concis
 - **Raw CSV:** three seeds, three algorithms, three repetitions per seed; 27 rows total, exactly 15 fields per row, including `comparisons` and `moves`.
 - **Output validation:** 27/27 outputs independently checked for 100,000 rows, unique IDs, ascending IDs, and exact record preservation.
 
-The committed raw files are in [evidence/week-3/ci/](../evidence/week-3/ci/). This is hosted Linux evidence. The student's Windows environment must still rerun the revised source before local Windows evidence is updated.
+The committed raw files are in [evidence/week-3/ci/](../evidence/week-3/ci/). This is hosted Linux evidence. The revised local Windows run was completed on 24 December 2026 and independently validated on 30 December 2026; see the section below and the committed 15-output validation evidence.
 
-## Local Windows verification
+## Local Windows / MSYS2 verification — 24 December 2026
 
-The GitHub Actions result does not replace testing on the student's Windows machine. Run these commands in PowerShell from the repository root:
+The student supplied terminal output showing a local GCC 15.2.0 build and **10/10 test groups passed across six algorithms**. The revised source was compiled with:
 
 ```powershell
-gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Isrc src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c -o sorting_lab.exe
+gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Isrc src/main.c src/sorting_algorithms.c src/data_generator.c src/test_cases.c src/benchmark.c src/record_workload.c -o sorting_lab.exe -lpsapi
 .\sorting_lab.exe --test
-New-Item -ItemType Directory -Force results
-.\sorting_lab.exe --benchmark results/smoke.csv 5 1000
 ```
 
-Attach a screenshot or copy the complete terminal output below after execution.
+The same revised build ran the 100,000-record workload with five repetitions each for Quick, Merge, and Heap Sort. The raw CSV contains 15 rows and 15 columns. Independent validation was completed on 30 December 2026:
 
-### Local build output
+- 15 output CSVs checked; each contained 100,000 rows.
+- Zero duplicate IDs, missing IDs, unknown IDs, and content mismatches.
+- Timestamp ascending and ID tie-break ordering passed for all files.
+- Overall result: **15/15 PASS**.
 
-_Pending student evidence._
+Evidence:
+- [15-column raw CSV](../evidence/week-3/windows/week3-final-15col.raw.csv)
+- [15-column summary CSV](../evidence/week-3/windows/week3-final-15col.summary.csv)
+- [Independent validation CSV](../evidence/week-3/windows/output-validation-15runs.csv)
+- [Detailed validation report](../evidence/week-3/windows/validation-report-15runs.txt)
 
-### Local test output
-
-_Pending student evidence._
-
-### Smoke benchmark output
-
-_Pending student evidence._
+No terminal screenshot is claimed. The local run is documented from the student's supplied terminal text. A fresh clean-checkout local run is still recommended before the 4 January defense; do not represent the historical 24 December run as a new run on 2 January.
 
 ## Test coverage implemented
 
@@ -101,7 +100,7 @@ The Week 2 test runner was extended in the following commits:
 - [52e1660](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/52e1660a5c5e17d161d7f3ffb7e864eb249440d5): adds an independent `qsort` reference copy to the benchmark and verifies exact element preservation as well as sorted order.
 - [f865dd3](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/commit/f865dd3125289461cb8a3e6822188321ca94bb85): improves benchmark failure diagnostics to report whether the output preserved the input elements.
 
-The expanded unit-test runner is expected to report 10/10 test groups across six algorithms when all checks pass. This expected count is not itself a test result; the latest GitHub Actions run and/or local terminal output must be checked before reporting PASS.
+The expanded unit-test runner reported 10/10 test groups across six algorithms in the recorded Week 2 CI run and the supplied local Windows run. The latest repository CI result is tracked separately below; an expected count is not itself a test result.
 
 See [Week 2 Evidence](../evidence/week-2/README.md) for the change list and commands.
 
@@ -115,3 +114,8 @@ For the complete matrix with five repetitions:
 - Summary file: `results/benchmark.csv.summary.csv`.
 
 The CI smoke benchmark is not the full experiment matrix. Do not treat it as completion of the required 480-trial experiment. Record partial or interrupted runs honestly.
+
+
+## Latest main-branch CI verification — 2 January 2027
+
+The documentation updates on the current `main` branch triggered GitHub Actions [run #168](https://github.com/tanphucvo14-hub/ProjectDSA-FinalRound-VoTanPhuc-25110052/actions/runs/53226885745), which completed successfully on commit `e8f5a0f`. This run executes the current build, correctness tests, bounded benchmark smoke test, and hosted 100,000-record workload. It verifies the hosted Ubuntu environment, not the student's local Windows environment.
