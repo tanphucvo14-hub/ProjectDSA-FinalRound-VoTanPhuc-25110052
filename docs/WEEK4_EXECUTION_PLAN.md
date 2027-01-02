@@ -49,3 +49,12 @@ Complete each row after the work is actually performed. Do not pre-fill future o
 - Build and unit tests pass on a clean checkout.
 - Week 4 report and repository status distinguish completed, pending, and limited requirements honestly.
 - The commit history reflects real work as it is completed; timestamps are never altered.
+
+
+## Catch-up and status clarification — 2 January 2027
+
+The independent validation task originally planned for 29 December was completed on 30 December. The revised 15-output Windows validation evidence is committed in `evidence/week-3/windows/`: `output-validation-15runs.csv` and `validation-report-15runs.txt`, with 15/15 PASS. This supersedes the earlier plan text that described independent validation as pending.
+
+On 2 January, the work was consolidated into a rubric-readiness audit because the oral defense/reporting date is 4 January. The repository audit identified stale documentation and created `docs/RUBRIC_READINESS_AUDIT.md`; updated traceability, oral-defense, and Week 3 evidence documentation; and added this activity to the AI Usage Log. This is a catch-up audit, not a claim that every planned Day 3/Day 4 item is complete.
+
+**Still required before the defense:** complete measured complexity discussion; verify all four weekly reports and individual teach-back sections; perform a clean-checkout build/test; review AI-log accuracy and add the student's own reflection; practice the unaided live modification and code walkthrough.
