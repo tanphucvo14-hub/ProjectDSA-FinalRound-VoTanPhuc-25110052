@@ -27,33 +27,54 @@ Specific implementation questions:
 
 - What does the `comparisons` counter include and exclude?
 - What exactly does `moves` count?
-- Why is `clock()` CPU time rather than wall-clock time?
-- Why do we need at least five trials and report median/min/max?
+- Why is `clock()` CPU time rather than wall-clock time in the integer-array benchmark?
+- Why do we need repeated trials and report median/min/max?
 - How are all algorithms given equivalent input data?
 - What causes a ranking reversal between input distributions?
 - Why must raw trial data be preserved?
+- How do the CSV workload's read, sort, write, and total wall-clock phases differ from the integer-array benchmark's CPU-time measurement?
 
-## 4. Research questions
+## 4. 100,000-record CSV workload
+
+The repository implements a synthetic CSV/log-like workload with 100,000 records. The program sorts integer record IDs indirectly using the logical key `(timestamp_ms ASC, id ASC)`, then writes the corresponding complete records.
+
+The revised local Windows workload uses seed `20261222` and five repetitions each for Quick, Merge, and Heap Sort. Its raw CSV has 15 columns, including comparisons and moves. The preserved summary reports median total wall times of 147.8251 ms (Quick), 148.9185 ms (Merge), and 151.6151 ms (Heap).
+
+Independent validation evidence covers 15 generated output files. Each has 100,000 rows, zero duplicate/missing/unknown IDs, zero content mismatches, and the expected ordering. Overall result: 15/15 PASS.
+
+Limitations to explain accurately:
+- The workload data is synthetic, not an external real-world/openly licensed dataset.
+- `process_peak_rss_kb` is a process-lifetime high-water mark across sequential runs, not isolated per-algorithm RSS.
+- Input/output byte counts are logical file sizes, not physical disk-I/O counters.
+- Output validation proves record preservation and ordering, not performance superiority.
+
+## 5. Research questions
 
 - What problem does Musser's Introsort address?
 - How does introspection use Heap Sort as a fallback?
 - Why is this project's Quick Sort comparison not a direct replication of Introsort?
 - What experimental differences prevent a simple one-to-one comparison with a 1997 paper?
 
-## 5. Limitations to acknowledge
+## 6. Live modification practice
 
-- The current real CSV/log workload is not implemented.
-- Wall-clock, peak-memory, and I/O measurements for that workload are not yet available.
-- The full benchmark and ranking-reversal analysis require actual data.
-- The project must not claim test success without a captured local or CI run.
+The rubric's SORT task family includes:
+- Change the pivot rule and predict the effect on comparisons before running.
+- Make the sort descending.
+- Sort records by a second key while preserving stability.
+- Diagnose a flipped comparison or index bound using tests and a hand trace.
 
-## 6. Defense checklist
+Practice these changes on a separate working copy or branch. Do not modify the submitted main branch during rehearsal unless the change is intentionally adopted, tested, and documented.
 
-- [ ] Can build the project from a clean checkout.
-- [ ] Can run all tests and explain each test group.
-- [ ] Can demonstrate a small benchmark and open both CSV outputs.
-- [ ] Can explain the operation-counter definitions.
-- [ ] Can explain each algorithm's complexity and memory usage.
-- [ ] Can explain the selected paper and the proposed empirical check.
-- [ ] Can state what is incomplete and why.
-- [ ] Can explain all AI-assisted work in the AI Usage Log.
+## 7. Defense checklist
+
+- [ ] Build the project from a clean checkout.
+- [ ] Run all tests and explain each test group.
+- [ ] Demonstrate a small benchmark and open both CSV outputs.
+- [ ] Explain the operation-counter definitions.
+- [ ] Explain each algorithm's complexity, stability, and memory usage.
+- [ ] Explain the selected paper and distinguish it from this project's implementation.
+- [ ] Reproduce and explain the 100,000-record workload and its 15/15 independent validation.
+- [ ] State dataset and resource-measurement limitations accurately.
+- [ ] Explain the hardest bug or dead end encountered.
+- [ ] Explain all AI-assisted work recorded in the AI Usage Log.
+- [ ] Complete a live modification without AI or web search, as required by the rubric.
