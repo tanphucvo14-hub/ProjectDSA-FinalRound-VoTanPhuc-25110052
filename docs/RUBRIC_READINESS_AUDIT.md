@@ -11,8 +11,8 @@
 | A. Weekly reports | 30 | Four dated weekly reports, incremental evidence, individual teach-back, AI verification, syllabus linkage | Reports and evidence exist in parts, but the complete four-week submission set and individual teach-back sections need a final check. |
 | B. Final product | 25 | Correctness/completeness, implementation and derived complexity, reproducible experiments, code quality and repository | Six algorithms and test/benchmark infrastructure exist. The 100,000-record workload is independently validated on Windows. Some documentation is stale; full requirement coverage still needs reconciliation with the assignment brief. |
 | C. Syllabus alignment | 10 | Explicit mapping to sorting and complexity concepts, correct terminology, explainable implementation | The project maps to Sorting L3–L4 and Complexity L2. The mapping and teach-back should explicitly cover best/average/worst cases, stability, Quick Sort pivot/partition, and comparison counting. |
-| D. Individual oral defense and live modification | 30 | 12–15 minute individual interview; code walkthrough, unaided modification, closed-book concepts, AI critique | Preparation notes exist, but readiness is not proven by a document. Student must practice unaided code tracing and live changes. |
-| E. AI transparency and reflection | 5 | Complete log across four weeks and specific reflection | AI log exists and includes substantial entries. It requires a current entry for the 2 January audit and a student-authored reflection/review. |
+| D. Individual oral defense and live modification | 30 | 12–15 minute individual interview; code walkthrough, unaided modification, closed-book concepts, AI critique | Preparation notes and a ten-question project-specific self-quiz now exist. Readiness is not proven by documents; student must practice unaided code tracing and live changes. |
+| E. AI transparency and reflection | 5 | Complete log across four weeks and specific reflection | AI log exists and now includes the 2 January audit entry. Student-authored reflection and final accuracy review remain outstanding. |
 
 ## 2. Sorting-lab syllabus alignment
 
@@ -36,9 +36,9 @@ The Appendix B SORT question family includes hand-tracing a sort, explaining wor
 | 100,000-record Windows workload | `evidence/week-3/windows/week3-final-15col.raw.csv` and summary CSV; 15 raw measurements, five per Quick/Merge/Heap | Present on main |
 | Independent Windows output validation | `output-validation-15runs.csv` and `validation-report-15runs.txt`; 15 files, each 100,000 rows, zero duplicate/missing/unknown IDs or content mismatches, sorted order PASS | Present on main; 15/15 PASS |
 | Workload measurement caveats | Synthetic records; process-wide high-water RSS; logical file-byte counts | Must remain explicit in the report |
-| Complexity and Knuth | `docs/COMPLEXITY_ANALYSIS.md` contains theoretical bounds and counter definitions, but measured section is still marked pending | Incomplete documentation |
+| Complexity and Knuth | `docs/COMPLEXITY_ANALYSIS.md` contains theoretical bounds, counter definitions, and measured Week 2/Week 3 discussion; a page-specific Knuth accounting comparison still needs student verification | Incomplete documentation |
 | Oral defense | `docs/ORAL_DEFENSE.md` contains questions, but its limitations section still incorrectly says the real CSV workload is not implemented | Stale; update required |
-| AI log | `docs/AI_USAGE_LOG.md` contains dated development entries and student verification responsibilities | Add current audit entry and student reflection |
+| AI log | `docs/AI_USAGE_LOG.md` contains dated development entries and student verification responsibilities | Current audit entry added; student reflection remains outstanding |
 
 ## 4. Corrections required before submission
 
