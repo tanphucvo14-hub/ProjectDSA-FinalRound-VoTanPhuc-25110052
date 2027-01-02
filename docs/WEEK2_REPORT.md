@@ -70,3 +70,14 @@ The expanded unit-test summary was confirmed by GitHub Actions: 10/10 test group
 ## 5. Self-review
 
 The main improvement in Week 2 is stronger correctness assurance: benchmark results are now checked against a reference output rather than relying only on the fact that the result appears sorted. The remaining major challenges are collecting the full benchmark dataset and implementing the realistic record-level workload. These will be addressed in Week 3, with raw evidence retained in the repository.
+
+
+## Individual teach-back — student completion required
+
+Before course submission, the student must answer these prompts in their own words, based on the actual code and evidence:
+
+1. Explain one correctness improvement made to the benchmark and how the reference output detects lost or duplicated values.
+2. Explain why the full six-algorithm benchmark is capped at n=1,000 and how the 480-trial matrix is structured.
+3. Identify one result or assumption that was checked independently rather than accepted from AI output.
+
+Do not submit these prompts as completed answers. Add the student's own explanation and verify it against the source and CI artifact.
