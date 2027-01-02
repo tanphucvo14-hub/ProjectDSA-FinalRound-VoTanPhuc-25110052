@@ -8,8 +8,8 @@
 
 | Component | Weight | Evidence expected | Current audit finding |
 |---|---:|---|---|
-| A. Weekly reports | 30 | Four dated weekly reports, incremental evidence, individual teach-back, AI verification, syllabus linkage | Reports and evidence exist in parts, but the complete four-week submission set and individual teach-back sections need a final check. |
-| B. Final product | 25 | Correctness/completeness, implementation and derived complexity, reproducible experiments, code quality and repository | Six algorithms and test/benchmark infrastructure exist. The 100,000-record workload is independently validated on Windows. Some documentation is stale; full requirement coverage still needs reconciliation with the assignment brief. |
+| A. Weekly reports | 30 | Four dated weekly reports, incremental evidence, individual teach-back, AI verification, syllabus linkage | Week 2 and Week 3 repository reports exist; Week 4 status report was added on 2 January. Week 1 file is explicitly a supplementary technical snapshot, not the official course-site report. Verify course-site submissions and complete own-words teach-back sections. |
+| B. Final product | 25 | Correctness/completeness, implementation and derived complexity, reproducible experiments, code quality and repository | Six algorithms and test/benchmark infrastructure exist. The 100,000-record workload is independently validated on Windows. Documentation has been reconciled on 2 January; original assignment brief still needs checking for any external dataset/provenance requirement. |
 | C. Syllabus alignment | 10 | Explicit mapping to sorting and complexity concepts, correct terminology, explainable implementation | The project maps to Sorting L3–L4 and Complexity L2. The mapping and teach-back should explicitly cover best/average/worst cases, stability, Quick Sort pivot/partition, and comparison counting. |
 | D. Individual oral defense and live modification | 30 | 12–15 minute individual interview; code walkthrough, unaided modification, closed-book concepts, AI critique | Preparation notes and a ten-question project-specific self-quiz now exist. Readiness is not proven by documents; student must practice unaided code tracing and live changes. |
 | E. AI transparency and reflection | 5 | Complete log across four weeks and specific reflection | AI log exists and now includes the 2 January audit entry. Student-authored reflection and final accuracy review remain outstanding. |
@@ -37,18 +37,18 @@ The Appendix B SORT question family includes hand-tracing a sort, explaining wor
 | Independent Windows output validation | `output-validation-15runs.csv` and `validation-report-15runs.txt`; 15 files, each 100,000 rows, zero duplicate/missing/unknown IDs or content mismatches, sorted order PASS | Present on main; 15/15 PASS |
 | Workload measurement caveats | Synthetic records; process-wide high-water RSS; logical file-byte counts | Must remain explicit in the report |
 | Complexity and Knuth | `docs/COMPLEXITY_ANALYSIS.md` contains theoretical bounds, counter definitions, and measured Week 2/Week 3 discussion; a page-specific Knuth accounting comparison still needs student verification | Incomplete documentation |
-| Oral defense | `docs/ORAL_DEFENSE.md` contains questions, but its limitations section still incorrectly says the real CSV workload is not implemented | Stale; update required |
+| Oral defense | `docs/ORAL DEFENSE.md` and `docs/DEFENSE_QA.md` describe the implemented synthetic CSV workload and its limitations | Documentation updated; unaided student practice remains outstanding |
 | AI log | `docs/AI_USAGE_LOG.md` contains dated development entries and student verification responsibilities | Current audit entry added; student reflection remains outstanding |
 
 ## 4. Corrections required before submission
 
-1. Remove stale statements that independent validation of the revised Windows 15-output workload is pending.
-2. Update the oral-defense notes to describe the implemented synthetic CSV workload accurately and retain its dataset/resource-measurement limitations.
-3. Update the requirement traceability matrix so it reflects the supplied rubric and current evidence rather than the earlier state of the repository.
-4. Complete the measured section of the complexity analysis from preserved benchmark data; distinguish the Week 2 integer-array CPU-time benchmark from the Week 3 CSV workload wall-clock measurements.
-5. Verify the final report and four weekly reports, including individual teach-back sections, dates, evidence links, and actual working-time statements.
-6. Prepare and practice the individual defense. The rubric awards 30 points to D and imposes a 12/30 defense floor; documentation alone cannot satisfy this criterion.
-7. Student must review all AI-log entries and write the reflection in their own words.
+1. Completed: reconciled stale statements about the revised Windows 15-output validation; all 15 outputs passed independent checks.
+2. Completed: updated oral-defense notes and added a ten-question project-specific self-quiz.
+3. Completed: updated requirement traceability against the supplied rubric.
+4. Completed: populated measured complexity discussion from preserved data, keeping Week 2 CPU time separate from Week 3 wall-clock workload measurements. Student must still verify exact Knuth source/page and operation-count definitions.
+5. Partially complete: Week 4 status report added; Week 2/Week 3 reports exist. The Week 1 repository file is only a supplementary technical snapshot, not proof of the course-site report. Student must verify all course-site submissions and write own-words teach-back sections and actual working-time statements.
+6. Outstanding: student must perform unaided defense and live-modification practice. The rubric awards 30 points to D and imposes a 12/30 defense floor.
+7. Outstanding: student must review all AI-log entries and write the reflection in their own words.
 
 ## 5. Evidence integrity and limitations
 
