@@ -65,7 +65,11 @@ The rubric's SORT task family includes:
 
 Practice these changes on a separate working copy or branch. Do not modify the submitted main branch during rehearsal unless the change is intentionally adopted, tested, and documented.
 
-## 7. Defense checklist
+## 7. Ten-question self-quiz
+
+Use [DEFENSE_QA.md](DEFENSE_QA.md) for ten project-specific practice questions and concise reference answers. The student should verify the answers against the source and practice explaining them without reading.
+
+## 8. Defense checklist
 
 - [ ] Build the project from a clean checkout.
 - [ ] Run all tests and explain each test group.
