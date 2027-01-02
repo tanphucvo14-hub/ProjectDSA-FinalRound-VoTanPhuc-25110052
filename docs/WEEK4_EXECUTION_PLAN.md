@@ -57,4 +57,7 @@ The independent validation task originally planned for 29 December was completed
 
 On 2 January, the work was consolidated into a rubric-readiness audit because the oral defense/reporting date is 4 January. The repository audit identified stale documentation and created `docs/RUBRIC_READINESS_AUDIT.md`; updated traceability, oral-defense, and Week 3 evidence documentation; and added this activity to the AI Usage Log. This is a catch-up audit, not a claim that every planned Day 3/Day 4 item is complete.
 
-**Still required before the defense:** complete measured complexity discussion; verify all four weekly reports and individual teach-back sections; perform a clean-checkout build/test; review AI-log accuracy and add the student's own reflection; practice the unaided live modification and code walkthrough.
+**Still required before the defense:** verify the measured complexity discussion and Knuth counter definitions; verify all four weekly reports and individual teach-back sections; perform a clean-checkout build/test; review AI-log accuracy and add the student's own reflection; practice the unaided live modification and code walkthrough.
+
+
+The measured discussion is now populated in `docs/COMPLEXITY ANALYSIS.md` and `docs/FINAL ANALYSIS.md` using the preserved Week 2 and Week 3 data. A project-specific ten-question practice set is available in `docs/DEFENSE_QA.md`. These documents still require the student's own review and unaided practice; they do not constitute a completed defense.
